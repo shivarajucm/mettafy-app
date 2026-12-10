@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -22,6 +24,9 @@ import '../../../engage/data/engage_api.dart';
 import '../../../engage/presentation/shared/engage_cards.dart';
 import '../../../../core/i18n/i18n.dart';
 import '../../../safety/data/crisis_line.dart';
+import 'come_back_cards.dart' show FollowUpReplies;
+import 'daily_moment.dart'
+    show MomentCard, homeMomentProvider, moodReply, moodTierProvider;
 
 /// "Good morning, Asha" / "Good afternoon, …" / "Good evening, …" for the
 /// local time; just "Good evening" when no name was given.
@@ -68,10 +73,14 @@ class HomeLeadCard extends ConsumerWidget {
   }
 }
 
-/// "Steadier evenings" — brand gradient hero with the week ring.
+/// "Steadier evenings" — brand gradient hero with the week's mood strip.
+/// Days without a check-in are a quiet outline, never "missed".
 class WeekHeroCard extends ConsumerWidget {
-  const WeekHeroCard({super.key, this.wide = false});
+  const WeekHeroCard({super.key, this.wide = false, this.stacked = false});
   final bool wide;
+
+  /// Wide card in a narrow column: strip under the copy.
+  final bool stacked;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -79,12 +88,6 @@ class WeekHeroCard extends ConsumerWidget {
     final t = context.type;
     final l = context.l10n;
     final soft = Colors.white.withValues(alpha: .85);
-    final ring = MfProgressRing(
-      value: w.checkIns / w.days,
-      size: wide ? 96 : 72,
-      onImage: true,
-      label: l.homeCheckInsThisWeek(w.checkIns, w.days),
-    );
 
     final copy = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -126,54 +129,163 @@ class WeekHeroCard extends ConsumerWidget {
       ],
     );
 
+    final stats = Wrap(
+      spacing: wide ? 32 : 24,
+      runSpacing: 12,
+      crossAxisAlignment: WrapCrossAlignment.end,
+      children: [
+        stat('${w.checkIns}', l.homeStatCheckIns),
+        stat(l.homeMinutes(w.practiceMinutes), l.homeStatPractice),
+        stat(w.averageSleep, l.homeStatAverageSleep),
+      ],
+    );
+
+    final insights = MfButton(
+      label: l.homeSeeInsights,
+      variant: MfButtonVariant.glass,
+      size: MfButtonSize.dense,
+      onPressed: () => context.go(Routes.insights),
+    );
+
+    final strip = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(l.homeWeekMoodDays, style: t.caption.copyWith(color: soft)),
+        const SizedBox(height: 8),
+        WeekMoodStrip(week: w, height: wide ? 110 : 84),
+      ],
+    );
+
     return MfArtPanel(
       art: MfArt.brand,
       radius: 24,
-      padding: EdgeInsets.all(wide ? 32 : 20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
+      padding: EdgeInsets.all(wide ? 28 : 20),
+      child: wide
+          ? Builder(
+              builder: (context) {
+                final left = Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [copy, const SizedBox(height: 24), stats],
+                );
+                final right = Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    strip,
+                    const SizedBox(height: 14),
+                    Align(alignment: AlignmentDirectional.centerEnd, child: insights),
+                  ],
+                );
+                if (stacked) {
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [left, const SizedBox(height: 24), right],
+                  );
+                }
+                return Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(flex: 4, child: left),
+                    const SizedBox(width: 28),
+                    Expanded(flex: 3, child: right),
+                  ],
+                );
+              },
+            )
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                copy,
+                const SizedBox(height: 16),
+                strip,
+                const SizedBox(height: 16),
+                stats,
+                const SizedBox(height: 12),
+                Align(alignment: AlignmentDirectional.centerEnd, child: insights),
+              ],
+            ),
+    );
+  }
+}
+
+/// Seven days, oldest first: a bar for each check-in (taller and brighter
+/// for a better mood), a small outline for a day without one.
+class WeekMoodStrip extends StatelessWidget {
+  const WeekMoodStrip({super.key, required this.week, this.height = 96});
+  final WeekOverview week;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final days = week.moodWeek;
+    return Container(
+      height: height,
+      padding: const EdgeInsets.fromLTRB(10, 10, 10, 6),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: .1),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.end,
         children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 420),
-                  child: copy,
+          for (var i = 0; i < days.length; i++)
+            Expanded(
+              child: Semantics(
+                label: l.homeWeekDayMood(
+                  i < week.labels.length ? week.labels[i] : '',
+                  days[i] == null
+                      ? l.homeWeekNoCheckIn
+                      : Mood.values[(days[i]!.round() - 1).clamp(0, 4)].label,
                 ),
-              ),
-              const SizedBox(width: 16),
-              ring,
-            ],
-          ),
-          SizedBox(height: wide ? 32 : 16),
-          Wrap(
-            spacing: wide ? 32 : 24,
-            runSpacing: 12,
-            crossAxisAlignment: WrapCrossAlignment.end,
-            children: [
-              if (wide)
-                stat(
-                  l.homeCountOfTotal(w.checkIns, w.days),
-                  l.homeStatCheckIns,
+                child: ExcludeSemantics(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      Builder(
+                        builder: (context) {
+                          final m = days[i];
+                          final room = math.max(height - 40, 14.0);
+                          final h = m == null
+                              ? 12.0
+                              : (room * (.25 + .15 * m)).clamp(14.0, room);
+                          return AnimatedContainer(
+                            duration: context.motion(MfMotion.chart),
+                            curve: MfMotion.enter,
+                            width: 14,
+                            height: h,
+                            decoration: BoxDecoration(
+                              color: m == null
+                                  ? Colors.transparent
+                                  : Colors.white.withValues(
+                                      alpha: (.4 + m * .12).clamp(0, 1),
+                                    ),
+                              border: m == null
+                                  ? Border.all(
+                                      color: Colors.white.withValues(alpha: .4),
+                                      width: 1.5,
+                                    )
+                                  : null,
+                              borderRadius: BorderRadius.circular(7),
+                            ),
+                          );
+                        },
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        i < week.labels.length ? week.labels[i] : '',
+                        maxLines: 1,
+                        overflow: TextOverflow.clip,
+                        style: context.type.caption.copyWith(
+                          color: Colors.white.withValues(alpha: .85),
+                          fontSize: 11,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              stat(l.homeMinutes(w.practiceMinutes), l.homeStatPractice),
-              stat(w.averageSleep, l.homeStatAverageSleep),
-            ],
-          ),
-          if (!wide) ...[
-            const SizedBox(height: 12),
-            Align(
-              alignment: AlignmentDirectional.centerEnd,
-              child: MfButton(
-                label: l.homeSeeInsights,
-                variant: MfButtonVariant.glass,
-                size: MfButtonSize.dense,
-                onPressed: () => context.go(Routes.insights),
               ),
             ),
-          ],
         ],
       ),
     );
@@ -717,6 +829,26 @@ class MoodCheckCard extends ConsumerWidget {
               }
             },
           ),
+          // Home answers back, and the page below re-tunes to the mood.
+          Semantics(
+            liveRegion: true,
+            child: AnimatedSize(
+              duration: context.motion(MfMotion.component),
+              alignment: Alignment.topCenter,
+              child: switch (moodReply(ref.watch(moodTierProvider))) {
+                null => const SizedBox(width: double.infinity),
+                final reply => Padding(
+                  padding: const EdgeInsetsDirectional.fromSTEB(4, 12, 4, 0),
+                  child: Text(
+                    reply,
+                    style: context.type.bodySmall.copyWith(
+                      color: context.mf.deep,
+                    ),
+                  ),
+                ),
+              },
+            ),
+          ),
         ],
       ),
     );
@@ -725,10 +857,13 @@ class MoodCheckCard extends ConsumerWidget {
 
 /// ── Today's routine ───────────────────────────────────────────────────────
 class TodayRoutineCard extends ConsumerWidget {
-  const TodayRoutineCard({super.key, this.web = false});
+  const TodayRoutineCard({super.key, this.web = false, this.featured = false});
 
   /// Web variant: "Daily activity plan" with a count badge and replace/skip.
   final bool web;
+
+  /// Opens with today's moment (mood-tuned) above the other rows.
+  final bool featured;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -736,6 +871,7 @@ class TodayRoutineCard extends ConsumerWidget {
     final items = ref.watch(todayRoutineProvider);
     final status = ref.watch(routineStatusProvider);
     final done = items.where((r) => r.done).length;
+    final momentId = featured ? ref.watch(homeMomentProvider).activity?.id : null;
 
     if (items.isEmpty && status.loading) {
       return const MfSkeletonCard();
@@ -770,8 +906,9 @@ class TodayRoutineCard extends ConsumerWidget {
                   MfBadge(
                     context.l10n.homeDoneCount(done, items.length),
                     tone: MfTone.primary,
-                  )
-                else
+                  ),
+                if (web) const SizedBox(width: 12),
+                if (!web || featured)
                   MfLink(
                     context.l10n.homeSeeAll,
                     onTap: () => context.go(Routes.routine),
@@ -779,8 +916,14 @@ class TodayRoutineCard extends ConsumerWidget {
               ],
             ),
             const SizedBox(height: 8),
+            if (featured) ...[
+              const SizedBox(height: 8),
+              const MomentCard(wide: true, showOthers: false),
+              const SizedBox(height: 8),
+            ],
             for (var i = 0; i < items.length; i++)
-              _RoutineRow(item: items[i], index: i, web: web),
+              if (items[i].activity.id != momentId)
+                _RoutineRow(item: items[i], index: i, web: web),
             if (items.isEmpty)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 12),
@@ -1138,10 +1281,20 @@ class CompanionPromptCard extends ConsumerWidget {
             ],
           ),
           const SizedBox(height: 16),
-          Text(
-            followUp?.text ?? l.homeCompanionPrompt,
-            style: context.type.body.copyWith(color: c.tx2),
-          ),
+          if (followUp != null) ...[
+            Text(
+              l.homeFollowEyebrow.toUpperCase(),
+              style: context.type.eyebrow.copyWith(color: c.pri),
+            ),
+            const SizedBox(height: 6),
+            Text(followUp.text, style: context.type.cardTitle),
+            const SizedBox(height: 12),
+            FollowUpReplies(followUp: followUp),
+          ] else
+            Text(
+              l.homeCompanionPrompt,
+              style: context.type.body.copyWith(color: c.tx2),
+            ),
           const SizedBox(height: 16),
           MfOption(
             label: followUp == null

@@ -323,5 +323,13 @@
   "wellFindProfessionalSub": "Conselheiros e psicólogos com horários esta semana",
   "wellNeedHelpNow": "Precisa de ajuda agora?",
   "wellNeedHelpNowSub": "Apoio gratuito e imediato, a qualquer hora",
-  "wellMettafyDisclaimer": "O Mettafy apoia o bem-estar. Ele não faz diagnósticos nem tratamentos."
+  "wellMettafyDisclaimer": "O Mettafy apoia o bem-estar. Ele não faz diagnósticos nem tratamentos.",
+  "wellFeelNow": "Como você se sente agora?",
+  "wellFeelBefore": "Antes, você disse: {mood}.",
+  "wellFeelUp": "De {before} para {after}.",
+  "wellFeelUpBody": "Alguns minutos fizeram diferença hoje. Isso é seu.",
+  "wellFeelSame": "Seu humor ficou estável. Reservar esse tempo conta, seja qual for o sentimento.",
+  "wellFeelLow": "Obrigado pela sinceridade. Alguns dias são pesados, e você não precisa carregar isso sem apoio.",
+  "wellFeelThanks": "Obrigado. Isso ajuda o Mettafy a aprender o que funciona para você.",
+  "wellNewStar": "Uma nova estrela no seu céu"
 }

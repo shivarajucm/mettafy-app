@@ -1,12 +1,15 @@
 """/engage: Home extras (welcome path, milestone, weekly recap, companion
-follow-up, programme day), check-in reflection and programmes."""
+follow-up, programme day, sky, pattern, note to tomorrow-you, company),
+check-in reflection and programmes."""
 
 from datetime import date
+from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, StringConstraints
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.ai.safety import crisis_resources, screen
 from app.core.db import get_db
 from app.core.deps import consumer_only
 from app.core.i18n import language_for
@@ -40,6 +43,35 @@ class Seen(BaseModel):
 @router.post("/milestones/seen", status_code=204)
 async def milestone_seen(body: Seen, user: User = Depends(consumer_only), db: AsyncSession = Depends(get_db)):
     await S.mark_seen(db, user.id, body.key)
+    await db.commit()
+
+
+class NoteIn(BaseModel):
+    text: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=280)]
+    day: date | None = None  # the person's local today
+
+
+@router.post("/note")
+async def save_note(body: NoteIn, user: User = Depends(consumer_only), db: AsyncSession = Depends(get_db)):
+    """A note to tomorrow-you, shown on Home the next day. Screened for
+    safety before storage, like check-in notes; the note is still saved."""
+    from app.modules.safety.service import record_safety_event
+
+    tier = screen(body.text).tier
+    safety = None
+    if tier == 1:
+        await record_safety_event(db, user_id=user.id, source="note", tier=1, trigger="keyword_screen")
+        safety = {"tier": 1, "resources": crisis_resources()}
+    elif tier == 2:
+        safety = {"tier": 2, "resources": crisis_resources()}
+    for_day = S.save_note(user, body.text, _day(body.day, user))
+    await db.commit()
+    return {"for_day": for_day, "safety": safety}
+
+
+@router.delete("/note", status_code=204)
+async def delete_note(user: User = Depends(consumer_only), db: AsyncSession = Depends(get_db)):
+    S.delete_note(user)
     await db.commit()
 
 

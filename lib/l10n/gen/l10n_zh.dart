@@ -5789,6 +5789,272 @@ class L10nZh extends L10n {
   String get homeYesterday => '昨天';
 
   @override
+  String get homeSkyNoteWaiting => '昨晚你写给自己的小纸条，就在下面等你。';
+
+  @override
+  String homeSkyPracticeWeek(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes 分钟',
+    );
+    return '本周练习了 $_temp0。点点滴滴，都在累积。';
+  }
+
+  @override
+  String homeSkyCheckInsWeek(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 天',
+    );
+    return '本周你有 $_temp0打了卡。';
+  }
+
+  @override
+  String get homeSkyFresh => '今天，迈出一小步就够了。';
+
+  @override
+  String get homeSkyCaredToday => '今天你已经为自己留出了时间。';
+
+  @override
+  String get homeMoodReplyLow => '谢谢你告诉我。今天就简单一点、温柔一点吧。';
+
+  @override
+  String get homeMoodReplyOkay => '谢谢你来打卡。这里有一个让你安稳下来的小练习。';
+
+  @override
+  String get homeMoodReplyHigh => '真好。让这份感觉停留得久一点吧。';
+
+  @override
+  String get homeSupportStripTitle => '想找人聊聊吗？';
+
+  @override
+  String get homeSupportStripBody => '免费、保密的支持随时都在。';
+
+  @override
+  String get homeSupportStripAction => '支持';
+
+  @override
+  String get homeMomentEyebrow => '今天属于你的片刻';
+
+  @override
+  String get homeMomentWhyLow => '心里沉重的时候，小小的、稳稳的就好。没有对错之分。';
+
+  @override
+  String get homeMomentWhyHigh => '停下来留意一下，美好的时刻会停留得更久。';
+
+  @override
+  String get homeMomentDone => '今天的已完成。再多做一点，都是额外的收获。';
+
+  @override
+  String get homeMomentBegin => '开始';
+
+  @override
+  String get homeMomentOtherIdeas => '其他建议';
+
+  @override
+  String get homeMomentFewerIdeas => '收起建议';
+
+  @override
+  String get homeMomentOrIfYouPrefer => '或者，如果你更想';
+
+  @override
+  String get homeMomentAllDone => '今天的计划已完成。再多做一点，都是额外的收获。';
+
+  @override
+  String get homeMomentExplore => '浏览练习';
+
+  @override
+  String get homeSkyTitle => '你的星空';
+
+  @override
+  String get homeSkyStay => '星星会一直都在。';
+
+  @override
+  String homeSkyMoments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '至今已有 $count 个关爱自己的片刻',
+      zero: '离你的第一颗星，只差一个片刻',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeSkyNext(int next) {
+    return '每次练习和打卡都会点亮一颗星。满 $next 颗星时，会形成一个新的星座。';
+  }
+
+  @override
+  String homeSkyLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 颗星',
+    );
+    return '$_temp0，每一颗代表一个关爱自己的片刻';
+  }
+
+  @override
+  String get homeFollowEyebrow => '接着上次聊的';
+
+  @override
+  String get homeFollowBetter => '比我想的要好';
+
+  @override
+  String get homeFollowStill => '还在心上';
+
+  @override
+  String get homeFollowTalk => '聊一聊';
+
+  @override
+  String get homeFollowBetterReply => '很高兴事情比你担心的要好。下次可以记起这一点。';
+
+  @override
+  String get homeFollowStillReply => '没关系。先放下几分钟可能会有帮助，或者我们可以聊一聊。';
+
+  @override
+  String get homePatternEyebrow => '你的规律正在形成';
+
+  @override
+  String get homePatternBadge => '什么最能帮到你 · 即将推出';
+
+  @override
+  String homePatternBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 次',
+    );
+    return '再打卡 $_temp0，你的第一个规律就会出现在这里，比如哪种练习能让你的傍晚轻松一些。';
+  }
+
+  @override
+  String get homePatternReadyTitle => '你的第一个规律已经出来了';
+
+  @override
+  String get homePatternReadyBody => '从你自己的打卡中，看看什么常常让你的日子更好一些。';
+
+  @override
+  String get homeThoughtEyebrow => '今日一念';
+
+  @override
+  String get homeThoughtAnother => '换一个';
+
+  @override
+  String get homeThought1Head => '说出来，就好驾驭了。';
+
+  @override
+  String get homeThought1Body => '把感受说成话，它可能就显得小一点了。';
+
+  @override
+  String get homeThought2Head => '休息也是功课的一部分。';
+
+  @override
+  String get homeThought2Body => '现在停一停，是为了之后能继续走下去。';
+
+  @override
+  String get homeThought3Head => '呼吸一直与你同在。';
+
+  @override
+  String get homeThought3Body => '慢慢地呼气，能帮身体安定下来。';
+
+  @override
+  String get homeThought4Head => '小事也算数。';
+
+  @override
+  String get homeThought4Body => '对自己温柔两分钟，也是温柔。';
+
+  @override
+  String get homeThought5Head => '情绪是过客。';
+
+  @override
+  String get homeThought5Body => '它们来了，待一会儿，然后离开。';
+
+  @override
+  String get homeThought6Head => '做自己的朋友。';
+
+  @override
+  String get homeThought6Body => '假如一位朋友过了和你一样的一天，你会对对方说些什么？试着把这些话也说给自己听。';
+
+  @override
+  String get homeThought7Head => '留意一件好事。';
+
+  @override
+  String get homeThought7Body => '不必是大事。一杯热饮、一句暖心的话、一小片天空。';
+
+  @override
+  String get homeNoteEyebrowWrite => '写给明天的自己';
+
+  @override
+  String get homeNoteEyebrowRead => '昨晚的一张小纸条';
+
+  @override
+  String get homeNotePrompt => '给早上的自己留一句温柔的话';
+
+  @override
+  String get homeTomorrowNoteHint => '今天你应付过来了。慢慢来。';
+
+  @override
+  String get homeNoteSave => '留到明天';
+
+  @override
+  String get homeNoteSaved => '已保存。你醒来时，它会在这里等你。';
+
+  @override
+  String get homeNoteChange => '重新写一张';
+
+  @override
+  String homeNoteWritten(String time) {
+    return '你写于 $time';
+  }
+
+  @override
+  String get homeNoteNotSaved => '纸条没有保存成功，请再试一次。';
+
+  @override
+  String get homeRhythmTitle => '你希望什么时候收到一句轻轻的问候？';
+
+  @override
+  String get homeRhythmBody => '只在你选的时间，每天最多两次。随时可以在设置中更改。';
+
+  @override
+  String get homeRhythmMornings => '早上';
+
+  @override
+  String get homeRhythmEvenings => '晚上';
+
+  @override
+  String get homeRhythmBoth => '都要';
+
+  @override
+  String get homeRhythmNotNow => '暂不';
+
+  @override
+  String get homeRhythmSaved => '好了。随时可以在设置中更改时间。';
+
+  @override
+  String get homeRhythmOff => '不发送问候。你随时打开，Mettafy 都在。';
+
+  @override
+  String homeCompany(int count) {
+    return '过去一小时里，有 $count 人和 Mettafy 一起度过了平静的片刻';
+  }
+
+  @override
+  String get homeWeekMoodDays => '你打卡那几天的心情';
+
+  @override
+  String homeWeekDayMood(String day, String mood) {
+    return '$day：$mood';
+  }
+
+  @override
+  String get homeWeekNoCheckIn => '当天无记录';
+
+  @override
   String get insRangeWeek => '周';
 
   @override
@@ -10018,4 +10284,32 @@ class L10nZh extends L10n {
 
   @override
   String get wellMettafyDisclaimer => 'Mettafy 帮助你照顾身心健康，但不提供诊断或治疗。';
+
+  @override
+  String get wellFeelNow => '你现在感觉怎么样？';
+
+  @override
+  String wellFeelBefore(String mood) {
+    return '之前你说的是：$mood。';
+  }
+
+  @override
+  String wellFeelUp(String before, String after) {
+    return '从$before到$after。';
+  }
+
+  @override
+  String get wellFeelUpBody => '今天这几分钟带来了变化。这份收获属于你。';
+
+  @override
+  String get wellFeelSame => '你的状态很平稳。无论感受如何，花这点时间都是有意义的。';
+
+  @override
+  String get wellFeelLow => '谢谢你的坦诚。有些日子很沉重，你不必独自承受。';
+
+  @override
+  String get wellFeelThanks => '谢谢。这能帮 Mettafy 了解什么对你有用。';
+
+  @override
+  String get wellNewStar => '你的星空里多了一颗新星';
 }

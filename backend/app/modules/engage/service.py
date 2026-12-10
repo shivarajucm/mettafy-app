@@ -8,6 +8,11 @@ guilt-based. No streaks, nothing that can be lost.
 * Companion follow-up: picks up the last conversation by its title.
 * Check-in reflection: today against the person's usual, plus one practice.
 * Programmes: multi-day, at the person's pace (programmes.py).
+* Your sky: total moments (practices + check-ins); it only grows.
+* Pattern taking shape: days of check-ins towards a usual range (trends consent).
+* Note to tomorrow-you: a short note the person reads the next day.
+* Company: how many people practised in the last hour, only when it is
+  a real count of at least COMPANY_MIN (never small, never invented).
 
 Text is server-side and translated (app/locales, `engage.*` keys)."""
 
@@ -27,6 +32,11 @@ from .models import Enrolment, Milestone
 DEFAULT_OFFSET_MIN = 330  # India, the launch market
 WELCOME_DAYS = 7
 COMPANION_FOLLOWUP_DAYS = 10
+COMPANY_MIN = 20  # never show a small number of people
+COMPANY_WINDOW = timedelta(minutes=60)
+NOTE_KEY = "note_to_tomorrow"
+SKY_STEPS = (10, 25, 50, 100, 150, 200, 300, 400, 500)
+SKY_STEP_AFTER = 250  # past the last step, every 250
 
 
 # ── Local time ──────────────────────────────────────────────────────────────
@@ -365,6 +375,64 @@ async def recommendations(db: AsyncSession, user: User, today: date) -> dict[str
     return recommend(normalise_goals((user.profile or {}).get("goals")), await _screening_goals(db, user, today))
 
 
+# ── Your sky, pattern, note, company ───────────────────────────────────────
+def sky_next(moments: int) -> int:
+    """The next constellation strictly above `moments`."""
+    for n in SKY_STEPS:
+        if n > moments:
+            return n
+    last = SKY_STEPS[-1]
+    return last + ((moments - last) // SKY_STEP_AFTER + 1) * SKY_STEP_AFTER
+
+
+def sky(f: dict) -> dict:
+    """Total effort only: practices that counted plus check-ins. Never goes down."""
+    moments = int(f["practices"]) + int(f["checkins"])
+    return {"moments": moments, "next": sky_next(moments)}
+
+
+async def pattern(db: AsyncSession, user: User, *, trends: bool) -> dict | None:
+    """Days of check-ins towards the person's usual range (needs `trends`)."""
+    if not trends:
+        return None
+    from app.modules.checkins.models import CheckIn
+    from app.modules.insights.engine import BASELINE_MIN_DAYS
+
+    days = await db.scalar(select(func.count(func.distinct(CheckIn.day))).where(CheckIn.user_id == user.id)) or 0
+    return {"days": min(days, BASELINE_MIN_DAYS), "needed": BASELINE_MIN_DAYS, "ready": days >= BASELINE_MIN_DAYS}
+
+
+def note(user: User, today: date) -> dict:
+    """The note to tomorrow-you: readable on the day it was written for."""
+    n = (user.profile or {}).get(NOTE_KEY) or {}
+    for_day = n.get("for_day")
+    read = None
+    if for_day == today.isoformat() and n.get("text"):
+        read = {"text": n["text"], "written_at": n.get("written_at")}
+    return {"read": read, "saved_for_tomorrow": for_day == (today + timedelta(days=1)).isoformat()}
+
+
+def save_note(user: User, text: str, day: date) -> str:
+    """Stores the note for the day after `day`; returns that day (ISO)."""
+    for_day = (day + timedelta(days=1)).isoformat()
+    user.profile = {**(user.profile or {}),
+                    NOTE_KEY: {"text": text, "for_day": for_day, "written_at": utcnow().isoformat()}}
+    return for_day
+
+
+def delete_note(user: User) -> None:
+    user.profile = {k: v for k, v in (user.profile or {}).items() if k != NOTE_KEY}
+
+
+async def company(db: AsyncSession) -> dict | None:
+    """People who started a practice in the last hour; null below COMPANY_MIN."""
+    from app.modules.wellness.models import PracticeSession
+
+    count = await db.scalar(select(func.count(func.distinct(PracticeSession.user_id))).where(
+        PracticeSession.started_at >= utcnow() - COMPANY_WINDOW)) or 0
+    return {"count": count} if count >= COMPANY_MIN else None
+
+
 # ── Home bundle ─────────────────────────────────────────────────────────────
 async def home(db: AsyncSession, user: User, today: date | None = None) -> dict:
     from app.modules.consent.models import Purpose
@@ -384,6 +452,10 @@ async def home(db: AsyncSession, user: User, today: date | None = None) -> dict:
         "recap": await recap(db, user, today, lang, trends=trends),
         "companion": await companion_prompt(db, user, lang),
         "programme": today_card(p, e, today, lang) if p and P.offered(p) else None,
+        "sky": sky(f),
+        "pattern": await pattern(db, user, trends=trends),
+        "note": note(user, today),
+        "company": await company(db),
     }
     await db.commit()
     return out

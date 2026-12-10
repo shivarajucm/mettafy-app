@@ -762,6 +762,7 @@ class SafetyEvent {
     'assessment' => 'Screening',
     'check_in' => 'Daily check-in',
     'capture' => 'Voice or video check-in',
+    'note' => 'Note to tomorrow',
     final s => adminHumanise(s),
   };
 

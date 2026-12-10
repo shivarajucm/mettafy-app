@@ -37,6 +37,7 @@ from .schemas import (
     ItemAction,
     MinimumIn,
     SessionComplete,
+    SessionMood,
     SessionStart,
     SleepIn,
     SlotIn,
@@ -298,6 +299,8 @@ def _session_out(s: PracticeSession) -> dict:
         "minutes": round(s.seconds / 60),
         "completed": s.completed,
         "count_it": s.count_it,
+        "mood_before": s.mood_before,
+        "mood_after": s.mood_after,
     }
 
 
@@ -328,6 +331,21 @@ async def complete_session(session_id: uuid.UUID, body: SessionComplete, user: U
     await db.commit()
     today = await svc.practice_series(db, user.id, s.day, s.day)
     return _session_out(s) | {"routine_item_done": marked, "minutes_today": today[0]["minutes"]}
+
+
+@router.put("/sessions/{session_id}/mood")
+async def session_mood(session_id: uuid.UUID, body: SessionMood, user: User = Depends(consumer_only),
+                       db: AsyncSession = Depends(get_db)):
+    """Optional mood before and/or after a practice; null fields stay as they are."""
+    s = await db.get(PracticeSession, session_id)
+    if s is None or s.user_id != user.id:
+        raise HTTPException(404, "That session was not found")
+    if body.before is not None:
+        s.mood_before = body.before
+    if body.after is not None:
+        s.mood_after = body.after
+    await db.commit()
+    return _session_out(s)
 
 
 @router.get("/practice")

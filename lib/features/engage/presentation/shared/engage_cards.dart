@@ -42,9 +42,12 @@ class EngageHomeCards extends ConsumerWidget {
 
 /// First week: six small steps, any order, any pace.
 class WelcomePathCard extends StatelessWidget {
-  const WelcomePathCard({super.key, required this.path});
+  const WelcomePathCard({super.key, required this.path, this.wide = false});
 
   final WelcomePath path;
+
+  /// Desktop: the steps sit three to a row, so the card reads as a band.
+  final bool wide;
 
   @override
   Widget build(BuildContext context) {
@@ -69,49 +72,80 @@ class WelcomePathCard extends StatelessWidget {
           const SizedBox(height: 4),
           Text(path.note, style: context.type.bodySmall.copyWith(color: c.tx2)),
           const SizedBox(height: 12),
-          for (final s in path.steps)
-            MfPressable(
-              onTap: s.done ? null : () => context.push(s.route),
-              pressScale: .99,
-              semanticLabel: s.title,
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(minHeight: 48),
-                child: Row(
-                  children: [
-                    MfCheckbox(value: s.done),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            s.title,
-                            style: s.done
-                                ? context.type.body.copyWith(color: c.tx2)
-                                : context.type.body.w5,
-                          ),
-                          if (!s.done)
-                            Text(
-                              s.detail,
-                              style: context.type.caption.copyWith(
-                                color: c.tx2,
-                              ),
-                            ),
-                        ],
-                      ),
-                    ),
-                    if (!s.done)
-                      MfIcon(Symbols.chevron_right, size: 20, color: c.tx2),
-                  ],
+          if (wide)
+            for (var r = 0; r < path.steps.length; r += 3)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      for (var i = r; i < r + 3; i++) ...[
+                        if (i > r) const SizedBox(width: 12),
+                        Expanded(
+                          child: i < path.steps.length
+                              ? MfCard(
+                                  variant: MfCardVariant.soft,
+                                  padding: const EdgeInsetsDirectional.fromSTEB(
+                                    12,
+                                    10,
+                                    8,
+                                    10,
+                                  ),
+                                  child: _step(context, path.steps[i]),
+                                )
+                              : const SizedBox.shrink(),
+                        ),
+                      ],
+                    ],
+                  ),
                 ),
-              ),
-            ),
+              )
+          else
+            for (final s in path.steps) _step(context, s),
           const SizedBox(height: 12),
           MfProgressBar(
             value: path.total == 0 ? 0 : path.done / path.total,
             label: l.engageWelcomeProgress(path.done, path.total),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _step(BuildContext context, WelcomeStep s) {
+    final c = context.mf;
+    return MfPressable(
+      onTap: s.done ? null : () => context.push(s.route),
+      pressScale: .99,
+      semanticLabel: s.title,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 48),
+        child: Row(
+          children: [
+            MfCheckbox(value: s.done),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    s.title,
+                    style: s.done
+                        ? context.type.body.copyWith(color: c.tx2)
+                        : context.type.body.w5,
+                  ),
+                  if (!s.done)
+                    Text(
+                      s.detail,
+                      style: context.type.caption.copyWith(color: c.tx2),
+                    ),
+                ],
+              ),
+            ),
+            if (!s.done) MfIcon(Symbols.chevron_right, size: 20, color: c.tx2),
+          ],
+        ),
       ),
     );
   }

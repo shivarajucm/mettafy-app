@@ -6019,6 +6019,192 @@
   "@homeYesterday": {
     "description": "Notification time."
   },
+  "homeSkyNoteWaiting": "A note from last night's you is waiting below.",
+  "homeSkyPracticeWeek": "{minutes, plural, =1{1 minute} other{{minutes} minutes}} of practice this week. It all adds up.",
+  "@homeSkyPracticeWeek": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "homeSkyCheckInsWeek": "You checked in on {count, plural, =1{1 day} other{{count} days}} this week.",
+  "@homeSkyCheckInsWeek": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeSkyFresh": "One small step is enough today.",
+  "homeSkyCaredToday": "You have already made time for yourself today.",
+  "homeMoodReplyLow": "Thank you for telling me. Let's keep today small and kind.",
+  "@homeMoodReplyLow": {
+    "description": "Shown after a low mood check-in on Home."
+  },
+  "homeMoodReplyOkay": "Thanks for checking in. Here's something steady for you.",
+  "@homeMoodReplyOkay": {
+    "description": "Shown after an okay mood check-in on Home."
+  },
+  "homeMoodReplyHigh": "Lovely. Let's help that feeling last.",
+  "@homeMoodReplyHigh": {
+    "description": "Shown after a good or great mood check-in on Home."
+  },
+  "homeSupportStripTitle": "Want to talk to someone?",
+  "homeSupportStripBody": "Free, confidential support is there any time.",
+  "homeSupportStripAction": "Support",
+  "@homeSupportStripAction": {
+    "description": "Button that opens the help-now page."
+  },
+  "homeMomentEyebrow": "Your moment for today",
+  "@homeMomentEyebrow": {
+    "description": "Label over the one practice suggested on Home."
+  },
+  "homeMomentWhyLow": "Small and steady, for when things feel heavy. Nothing to get right.",
+  "homeMomentWhyHigh": "Good moments last longer when you stop to notice them.",
+  "homeMomentDone": "Done today. Anything more is a bonus.",
+  "homeMomentBegin": "Begin",
+  "@homeMomentBegin": {
+    "description": "Starts the suggested practice."
+  },
+  "homeMomentOtherIdeas": "Other ideas",
+  "homeMomentFewerIdeas": "Fewer ideas",
+  "homeMomentOrIfYouPrefer": "Or, if you prefer",
+  "homeMomentAllDone": "Today's plan is done. Anything more is a bonus.",
+  "homeMomentExplore": "Explore practices",
+  "homeSkyTitle": "Your sky",
+  "@homeSkyTitle": {
+    "description": "Card where every practice and check-in adds a star."
+  },
+  "homeSkyStay": "Stars stay. Always.",
+  "homeSkyMoments": "{count, plural, =0{Your first star is one moment away} =1{1 moment of care so far} other{{count} moments of care so far}}",
+  "@homeSkyMoments": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeSkyNext": "Every practice and check-in adds a star. A new constellation forms at {next}.",
+  "@homeSkyNext": {
+    "placeholders": {
+      "next": {
+        "type": "int"
+      }
+    }
+  },
+  "homeSkyLabel": "{count, plural, =1{1 star} other{{count} stars}}, one for each moment of care",
+  "@homeSkyLabel": {
+    "description": "Screen reader label for the star picture.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeFollowEyebrow": "Picking up where you left off",
+  "@homeFollowEyebrow": {
+    "description": "Label over the companion's follow-up question."
+  },
+  "homeFollowBetter": "Better than I thought",
+  "@homeFollowBetter": {
+    "description": "Quick reply to the companion's follow-up."
+  },
+  "homeFollowStill": "Still on my mind",
+  "@homeFollowStill": {
+    "description": "Quick reply to the companion's follow-up."
+  },
+  "homeFollowTalk": "Talk it through",
+  "@homeFollowTalk": {
+    "description": "Quick reply that opens the companion."
+  },
+  "homeFollowBetterReply": "Glad it went better than you feared. Worth remembering next time.",
+  "homeFollowStillReply": "That's okay. Putting it down for a few minutes can help, or we can talk it through.",
+  "homePatternEyebrow": "Your pattern is taking shape",
+  "homePatternBadge": "What helps you most · coming soon",
+  "homePatternBody": "{count, plural, =1{One more check-in} other{{count} more check-ins}} and your first pattern appears here, like which practice lifts your evenings.",
+  "@homePatternBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homePatternReadyTitle": "Your first pattern is ready",
+  "homePatternReadyBody": "See what tends to lift your days, from your own check-ins.",
+  "homeThoughtEyebrow": "Today's thought",
+  "homeThoughtAnother": "Another thought",
+  "homeThought1Head": "Name it to tame it.",
+  "@homeThought1Head": {
+    "description": "Daily thought. Content pending clinical review."
+  },
+  "homeThought1Body": "Putting a feeling into words can make it feel a little smaller.",
+  "homeThought2Head": "Rest is part of the work.",
+  "homeThought2Body": "A pause now is how you keep going later.",
+  "homeThought3Head": "Your breath is always with you.",
+  "homeThought3Body": "A slow out-breath helps your body settle.",
+  "homeThought4Head": "Small counts.",
+  "homeThought4Body": "Two minutes of something kind is still something kind.",
+  "homeThought5Head": "Feelings are visitors.",
+  "homeThought5Body": "They arrive, they stay a while, and they move on.",
+  "homeThought6Head": "Be a friend to yourself.",
+  "homeThought6Body": "What would you say to a friend who had your day? Try saying it to you.",
+  "homeThought7Head": "Notice one good thing.",
+  "homeThought7Body": "It doesn't have to be big. A warm cup, a kind word, a bit of sky.",
+  "homeNoteEyebrowWrite": "A note to tomorrow-you",
+  "homeNoteEyebrowRead": "A note from last night",
+  "homeNotePrompt": "Leave one kind line for the morning",
+  "homeTomorrowNoteHint": "You handled today. Go slow.",
+  "@homeTomorrowNoteHint": {
+    "description": "Example text in the empty note field."
+  },
+  "homeNoteSave": "Keep it for tomorrow",
+  "homeNoteSaved": "Saved. It will be waiting for you when you wake up.",
+  "homeNoteChange": "Write a new one",
+  "homeNoteWritten": "Written by you at {time}",
+  "@homeNoteWritten": {
+    "description": "Under a note the person wrote to themselves the night before.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "homeNoteNotSaved": "Your note wasn't saved. Please try again.",
+  "homeRhythmTitle": "When would you like a gentle check-in?",
+  "homeRhythmBody": "Only at times you pick, never more than twice a day. You can change it any time in Settings.",
+  "homeRhythmMornings": "Mornings",
+  "homeRhythmEvenings": "Evenings",
+  "homeRhythmBoth": "Both",
+  "homeRhythmNotNow": "Not now",
+  "homeRhythmSaved": "Done. You can change the times any time in Settings.",
+  "homeRhythmOff": "No check-ins. Mettafy is here whenever you open it.",
+  "homeCompany": "{count} people took a calm moment with Mettafy in the last hour",
+  "@homeCompany": {
+    "description": "Real count, shown only when it is large.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWeekMoodDays": "Mood on the days you checked in",
+  "homeWeekDayMood": "{day}: {mood}",
+  "@homeWeekDayMood": {
+    "description": "Screen reader label for one day of the mood strip.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "mood": {
+        "type": "String"
+      }
+    }
+  },
+  "homeWeekNoCheckIn": "no check-in",
+  "@homeWeekNoCheckIn": {
+    "description": "Screen reader text for a day without a check-in. Neutral, never 'missed'."
+  },
   "insRangeWeek": "Week",
   "@insRangeWeek": {
     "description": "Range selector option."
@@ -9717,5 +9903,31 @@
   "wellMettafyDisclaimer": "Mettafy supports wellbeing. It does not diagnose or treat.",
   "@wellMettafyDisclaimer": {
     "description": "Keep the name Mettafy untranslated"
-  }
+  },
+  "wellFeelNow": "How do you feel now?",
+  "wellFeelBefore": "Before, you said {mood}.",
+  "@wellFeelBefore": {
+    "placeholders": {
+      "mood": {
+        "type": "String"
+      }
+    }
+  },
+  "wellFeelUp": "From {before} to {after}.",
+  "@wellFeelUp": {
+    "description": "Mood before and after a practice.",
+    "placeholders": {
+      "before": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      }
+    }
+  },
+  "wellFeelUpBody": "A few minutes made a difference today. That's yours to keep.",
+  "wellFeelSame": "You stayed steady. Taking the time counts, whatever the feeling.",
+  "wellFeelLow": "Thank you for being honest. Some days are heavy, and you don't have to carry it alone.",
+  "wellFeelThanks": "Thanks. That helps Mettafy learn what works for you.",
+  "wellNewStar": "A new star in your sky"
 }

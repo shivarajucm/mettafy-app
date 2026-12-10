@@ -323,5 +323,13 @@
   "wellFindProfessionalSub": "مرشدون وأخصائيون نفسيون لديهم وقت متاح هذا الأسبوع",
   "wellNeedHelpNow": "بحاجة إلى مساعدة الآن؟",
   "wellNeedHelpNowSub": "دعم مجاني وفوري، في أي وقت",
-  "wellMettafyDisclaimer": "Mettafy يدعم العافية. ولا يشخّص ولا يعالج."
+  "wellMettafyDisclaimer": "Mettafy يدعم العافية. ولا يشخّص ولا يعالج.",
+  "wellFeelNow": "كيف تشعر الآن؟",
+  "wellFeelBefore": "قبل قليل قلت: {mood}.",
+  "wellFeelUp": "من {before} إلى {after}.",
+  "wellFeelUpBody": "بضع دقائق صنعت فرقًا اليوم. وهذا لك.",
+  "wellFeelSame": "بقي مزاجك ثابتًا. تخصيص هذا الوقت له قيمة، أيًّا كان الشعور.",
+  "wellFeelLow": "شكرًا لصدقك. بعض الأيام ثقيلة، ولا داعي لأن تحملها وحدك.",
+  "wellFeelThanks": "شكرًا. هذا يساعد Mettafy على معرفة ما يناسبك.",
+  "wellNewStar": "نجمة جديدة في سمائك"
 }

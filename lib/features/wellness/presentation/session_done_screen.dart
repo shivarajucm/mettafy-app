@@ -9,7 +9,10 @@ import '../../../app/router/routes.dart';
 import '../../../core/design_system/design_system.dart';
 import '../../../shared/models/models.dart';
 import '../../../shared/widgets/widgets.dart';
+import '../../../core/api/api_client.dart';
+import '../../home/data/home_repository.dart' show todayMoodProvider;
 import '../data/routine_repository.dart';
+import '../data/wellness_api.dart';
 import '../data/wellness_catalog.dart';
 import '../data/wellness_state.dart';
 import 'shared/wellness_cards.dart';
@@ -143,8 +146,12 @@ class _SessionDoneScreenState extends ConsumerState<SessionDoneScreen> {
             onPressed: _count,
           ),
         ],
-        const SizedBox(height: 24),
-        rise(2, _FeedbackCard(activity: a)),
+        if (_completed || _counted) ...[
+          const SizedBox(height: 24),
+          rise(2, _FeelNowCard(activityId: a.id)),
+        ],
+        const SizedBox(height: 16),
+        rise(3, _FeedbackCard(activity: a)),
       ],
     );
 
@@ -211,6 +218,113 @@ class _SessionDoneScreenState extends ConsumerState<SessionDoneScreen> {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// "How do you feel now?" next to the mood given before (today's
+/// check-in). The pair is stored on the session so Mettafy can learn which
+/// practices help this person; it never changes today's check-in.
+class _FeelNowCard extends ConsumerStatefulWidget {
+  const _FeelNowCard({required this.activityId});
+  final String activityId;
+
+  @override
+  ConsumerState<_FeelNowCard> createState() => _FeelNowCardState();
+}
+
+class _FeelNowCardState extends ConsumerState<_FeelNowCard> {
+  late final Mood? _before = ref.read(todayMoodProvider);
+  Mood? _after;
+
+  Future<void> _pick(Mood m) async {
+    setState(() => _after = m);
+    final sid = await ref
+        .read(sessionTrackerProvider.notifier)
+        .idFor(widget.activityId);
+    if (sid == null) return;
+    try {
+      await ref
+          .read(wellnessApiProvider)
+          .sessionMood(sid, before: _before?.score, after: m.score);
+    } on ApiException {
+      // Learning what helps is a nicety; the answer still shows.
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.mf;
+    final l = context.l10n;
+    final t = context.type;
+    final b = _before, a = _after;
+    final low = a != null && a.score <= 2;
+    final String? title;
+    final String? body;
+    if (a == null) {
+      title = null;
+      body = null;
+    } else if (low) {
+      title = null;
+      body = l.wellFeelLow;
+    } else if (b == null) {
+      title = l.wellNewStar;
+      body = l.wellFeelThanks;
+    } else if (a.score > b.score) {
+      title = l.wellFeelUp(b.label, a.label);
+      body = l.wellFeelUpBody;
+    } else {
+      title = l.wellNewStar;
+      body = l.wellFeelSame;
+    }
+    return MfCard(
+      padding: const EdgeInsets.all(20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Semantics(
+            header: true,
+            child: Text(l.wellFeelNow, style: t.section),
+          ),
+          if (b != null) ...[
+            const SizedBox(height: 4),
+            Text(
+              l.wellFeelBefore(b.label),
+              style: t.caption.copyWith(color: c.tx2),
+            ),
+          ],
+          const SizedBox(height: 12),
+          MfMoodPicker(value: a, onChanged: _pick, size: 48),
+          Semantics(
+            liveRegion: true,
+            child: AnimatedSize(
+              duration: context.motion(MfMotion.component),
+              alignment: Alignment.topCenter,
+              child: body == null
+                  ? const SizedBox(width: double.infinity)
+                  : Padding(
+                      padding: const EdgeInsets.only(top: 14),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          if (title != null)
+                            Text(title, style: t.cardTitle.copyWith(color: c.deep)),
+                          Text(body, style: t.bodySmall.copyWith(color: c.tx2)),
+                          if (low) ...[
+                            const SizedBox(height: 8),
+                            MfButton.soft(
+                              label: l.wellTalkItThrough,
+                              size: MfButtonSize.dense,
+                              onPressed: () => context.go(Routes.companion),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+            ),
+          ),
+        ],
       ),
     );
   }

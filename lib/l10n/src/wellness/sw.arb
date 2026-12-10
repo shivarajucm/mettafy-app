@@ -323,5 +323,13 @@
   "wellFindProfessionalSub": "Washauri na wanasaikolojia wenye nafasi wiki hii",
   "wellNeedHelpNow": "Unahitaji msaada sasa hivi?",
   "wellNeedHelpNowSub": "Msaada wa bure na wa haraka, wakati wowote",
-  "wellMettafyDisclaimer": "Mettafy inasaidia ustawi. Haitambui wala haitibu magonjwa."
+  "wellMettafyDisclaimer": "Mettafy inasaidia ustawi. Haitambui wala haitibu magonjwa.",
+  "wellFeelNow": "Unajisikiaje sasa?",
+  "wellFeelBefore": "Awali ulisema: {mood}.",
+  "wellFeelUp": "Kutoka {before} hadi {after}.",
+  "wellFeelUpBody": "Dakika chache zimeleta tofauti leo. Hiyo ni yako.",
+  "wellFeelSame": "Ulibaki tulivu. Kujipa muda huu kuna maana, hisia yoyote ile.",
+  "wellFeelLow": "Asante kwa uaminifu wako. Siku nyingine ni nzito, na huhitaji kuubeba uzito huo peke yako.",
+  "wellFeelThanks": "Asante. Hilo husaidia Mettafy kujifunza kinachokufaa.",
+  "wellNewStar": "Nyota mpya katika anga lako"
 }

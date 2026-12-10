@@ -6085,6 +6085,297 @@ class L10nEn extends L10n {
   String get homeYesterday => 'Yesterday';
 
   @override
+  String get homeSkyNoteWaiting =>
+      'A note from last night\'s you is waiting below.';
+
+  @override
+  String homeSkyPracticeWeek(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes minutes',
+      one: '1 minute',
+    );
+    return '$_temp0 of practice this week. It all adds up.';
+  }
+
+  @override
+  String homeSkyCheckInsWeek(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return 'You checked in on $_temp0 this week.';
+  }
+
+  @override
+  String get homeSkyFresh => 'One small step is enough today.';
+
+  @override
+  String get homeSkyCaredToday =>
+      'You have already made time for yourself today.';
+
+  @override
+  String get homeMoodReplyLow =>
+      'Thank you for telling me. Let\'s keep today small and kind.';
+
+  @override
+  String get homeMoodReplyOkay =>
+      'Thanks for checking in. Here\'s something steady for you.';
+
+  @override
+  String get homeMoodReplyHigh => 'Lovely. Let\'s help that feeling last.';
+
+  @override
+  String get homeSupportStripTitle => 'Want to talk to someone?';
+
+  @override
+  String get homeSupportStripBody =>
+      'Free, confidential support is there any time.';
+
+  @override
+  String get homeSupportStripAction => 'Support';
+
+  @override
+  String get homeMomentEyebrow => 'Your moment for today';
+
+  @override
+  String get homeMomentWhyLow =>
+      'Small and steady, for when things feel heavy. Nothing to get right.';
+
+  @override
+  String get homeMomentWhyHigh =>
+      'Good moments last longer when you stop to notice them.';
+
+  @override
+  String get homeMomentDone => 'Done today. Anything more is a bonus.';
+
+  @override
+  String get homeMomentBegin => 'Begin';
+
+  @override
+  String get homeMomentOtherIdeas => 'Other ideas';
+
+  @override
+  String get homeMomentFewerIdeas => 'Fewer ideas';
+
+  @override
+  String get homeMomentOrIfYouPrefer => 'Or, if you prefer';
+
+  @override
+  String get homeMomentAllDone =>
+      'Today\'s plan is done. Anything more is a bonus.';
+
+  @override
+  String get homeMomentExplore => 'Explore practices';
+
+  @override
+  String get homeSkyTitle => 'Your sky';
+
+  @override
+  String get homeSkyStay => 'Stars stay. Always.';
+
+  @override
+  String homeSkyMoments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count moments of care so far',
+      one: '1 moment of care so far',
+      zero: 'Your first star is one moment away',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeSkyNext(int next) {
+    return 'Every practice and check-in adds a star. A new constellation forms at $next.';
+  }
+
+  @override
+  String homeSkyLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stars',
+      one: '1 star',
+    );
+    return '$_temp0, one for each moment of care';
+  }
+
+  @override
+  String get homeFollowEyebrow => 'Picking up where you left off';
+
+  @override
+  String get homeFollowBetter => 'Better than I thought';
+
+  @override
+  String get homeFollowStill => 'Still on my mind';
+
+  @override
+  String get homeFollowTalk => 'Talk it through';
+
+  @override
+  String get homeFollowBetterReply =>
+      'Glad it went better than you feared. Worth remembering next time.';
+
+  @override
+  String get homeFollowStillReply =>
+      'That\'s okay. Putting it down for a few minutes can help, or we can talk it through.';
+
+  @override
+  String get homePatternEyebrow => 'Your pattern is taking shape';
+
+  @override
+  String get homePatternBadge => 'What helps you most · coming soon';
+
+  @override
+  String homePatternBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more check-ins',
+      one: 'One more check-in',
+    );
+    return '$_temp0 and your first pattern appears here, like which practice lifts your evenings.';
+  }
+
+  @override
+  String get homePatternReadyTitle => 'Your first pattern is ready';
+
+  @override
+  String get homePatternReadyBody =>
+      'See what tends to lift your days, from your own check-ins.';
+
+  @override
+  String get homeThoughtEyebrow => 'Today\'s thought';
+
+  @override
+  String get homeThoughtAnother => 'Another thought';
+
+  @override
+  String get homeThought1Head => 'Name it to tame it.';
+
+  @override
+  String get homeThought1Body =>
+      'Putting a feeling into words can make it feel a little smaller.';
+
+  @override
+  String get homeThought2Head => 'Rest is part of the work.';
+
+  @override
+  String get homeThought2Body => 'A pause now is how you keep going later.';
+
+  @override
+  String get homeThought3Head => 'Your breath is always with you.';
+
+  @override
+  String get homeThought3Body => 'A slow out-breath helps your body settle.';
+
+  @override
+  String get homeThought4Head => 'Small counts.';
+
+  @override
+  String get homeThought4Body =>
+      'Two minutes of something kind is still something kind.';
+
+  @override
+  String get homeThought5Head => 'Feelings are visitors.';
+
+  @override
+  String get homeThought5Body =>
+      'They arrive, they stay a while, and they move on.';
+
+  @override
+  String get homeThought6Head => 'Be a friend to yourself.';
+
+  @override
+  String get homeThought6Body =>
+      'What would you say to a friend who had your day? Try saying it to you.';
+
+  @override
+  String get homeThought7Head => 'Notice one good thing.';
+
+  @override
+  String get homeThought7Body =>
+      'It doesn\'t have to be big. A warm cup, a kind word, a bit of sky.';
+
+  @override
+  String get homeNoteEyebrowWrite => 'A note to tomorrow-you';
+
+  @override
+  String get homeNoteEyebrowRead => 'A note from last night';
+
+  @override
+  String get homeNotePrompt => 'Leave one kind line for the morning';
+
+  @override
+  String get homeTomorrowNoteHint => 'You handled today. Go slow.';
+
+  @override
+  String get homeNoteSave => 'Keep it for tomorrow';
+
+  @override
+  String get homeNoteSaved =>
+      'Saved. It will be waiting for you when you wake up.';
+
+  @override
+  String get homeNoteChange => 'Write a new one';
+
+  @override
+  String homeNoteWritten(String time) {
+    return 'Written by you at $time';
+  }
+
+  @override
+  String get homeNoteNotSaved => 'Your note wasn\'t saved. Please try again.';
+
+  @override
+  String get homeRhythmTitle => 'When would you like a gentle check-in?';
+
+  @override
+  String get homeRhythmBody =>
+      'Only at times you pick, never more than twice a day. You can change it any time in Settings.';
+
+  @override
+  String get homeRhythmMornings => 'Mornings';
+
+  @override
+  String get homeRhythmEvenings => 'Evenings';
+
+  @override
+  String get homeRhythmBoth => 'Both';
+
+  @override
+  String get homeRhythmNotNow => 'Not now';
+
+  @override
+  String get homeRhythmSaved =>
+      'Done. You can change the times any time in Settings.';
+
+  @override
+  String get homeRhythmOff =>
+      'No check-ins. Mettafy is here whenever you open it.';
+
+  @override
+  String homeCompany(int count) {
+    return '$count people took a calm moment with Mettafy in the last hour';
+  }
+
+  @override
+  String get homeWeekMoodDays => 'Mood on the days you checked in';
+
+  @override
+  String homeWeekDayMood(String day, String mood) {
+    return '$day: $mood';
+  }
+
+  @override
+  String get homeWeekNoCheckIn => 'no check-in';
+
+  @override
   String get insRangeWeek => 'Week';
 
   @override
@@ -10566,4 +10857,36 @@ class L10nEn extends L10n {
   @override
   String get wellMettafyDisclaimer =>
       'Mettafy supports wellbeing. It does not diagnose or treat.';
+
+  @override
+  String get wellFeelNow => 'How do you feel now?';
+
+  @override
+  String wellFeelBefore(String mood) {
+    return 'Before, you said $mood.';
+  }
+
+  @override
+  String wellFeelUp(String before, String after) {
+    return 'From $before to $after.';
+  }
+
+  @override
+  String get wellFeelUpBody =>
+      'A few minutes made a difference today. That\'s yours to keep.';
+
+  @override
+  String get wellFeelSame =>
+      'You stayed steady. Taking the time counts, whatever the feeling.';
+
+  @override
+  String get wellFeelLow =>
+      'Thank you for being honest. Some days are heavy, and you don\'t have to carry it alone.';
+
+  @override
+  String get wellFeelThanks =>
+      'Thanks. That helps Mettafy learn what works for you.';
+
+  @override
+  String get wellNewStar => 'A new star in your sky';
 }

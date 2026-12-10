@@ -6100,6 +6100,299 @@ class L10nSw extends L10n {
   String get homeYesterday => 'Jana';
 
   @override
+  String get homeSkyNoteWaiting =>
+      'Ujumbe uliojiandikia jana usiku unakusubiri hapo chini.';
+
+  @override
+  String homeSkyPracticeWeek(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'Dakika $minutes',
+      one: 'Dakika 1',
+    );
+    return '$_temp0 za mazoezi wiki hii. Kila kidogo kinaongeza.';
+  }
+
+  @override
+  String homeSkyCheckInsWeek(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'siku $count',
+      one: 'siku 1',
+    );
+    return 'Ulijiangalia $_temp0 wiki hii.';
+  }
+
+  @override
+  String get homeSkyFresh => 'Leo hatua moja ndogo inatosha.';
+
+  @override
+  String get homeSkyCaredToday => 'Leo tayari umejitengea muda.';
+
+  @override
+  String get homeMoodReplyLow =>
+      'Asante kwa kuniambia. Tuifanye siku ya leo iwe nyepesi na ya upole.';
+
+  @override
+  String get homeMoodReplyOkay =>
+      'Asante kwa kujiangalia. Hiki hapa kitu cha kukutuliza.';
+
+  @override
+  String get homeMoodReplyHigh => 'Vizuri sana. Tusaidie hisia hiyo idumu.';
+
+  @override
+  String get homeSupportStripTitle => 'Ungependa kuzungumza na mtu?';
+
+  @override
+  String get homeSupportStripBody =>
+      'Msaada wa bure na wa siri unapatikana wakati wowote.';
+
+  @override
+  String get homeSupportStripAction => 'Msaada';
+
+  @override
+  String get homeMomentEyebrow => 'Muda wako wa leo';
+
+  @override
+  String get homeMomentWhyLow =>
+      'Kitu kidogo na tulivu, mambo yanapohisi mazito. Hakuna cha kukosea.';
+
+  @override
+  String get homeMomentWhyHigh =>
+      'Nyakati nzuri hudumu zaidi unaposimama kuzitambua.';
+
+  @override
+  String get homeMomentDone => 'Imekamilika kwa leo. Chochote zaidi ni ziada.';
+
+  @override
+  String get homeMomentBegin => 'Anza';
+
+  @override
+  String get homeMomentOtherIdeas => 'Mawazo mengine';
+
+  @override
+  String get homeMomentFewerIdeas => 'Mawazo machache';
+
+  @override
+  String get homeMomentOrIfYouPrefer => 'Au, ukipenda';
+
+  @override
+  String get homeMomentAllDone =>
+      'Mpango wa leo umekamilika. Chochote zaidi ni ziada.';
+
+  @override
+  String get homeMomentExplore => 'Gundua mazoezi';
+
+  @override
+  String get homeSkyTitle => 'Anga lako';
+
+  @override
+  String get homeSkyStay => 'Nyota hubaki. Daima.';
+
+  @override
+  String homeSkyMoments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Nyakati $count za kujijali hadi sasa',
+      one: 'Muda 1 wa kujijali hadi sasa',
+      zero: 'Nyota yako ya kwanza iko umbali wa muda mmoja tu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeSkyNext(int next) {
+    return 'Kila zoezi na kila kujiangalia huongeza nyota. Kundinyota jipya litatokea nyota zikifika $next.';
+  }
+
+  @override
+  String homeSkyLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Nyota $count',
+      one: 'Nyota 1',
+    );
+    return '$_temp0, moja kwa kila muda wa kujijali';
+  }
+
+  @override
+  String get homeFollowEyebrow => 'Tukiendelea tulipoishia';
+
+  @override
+  String get homeFollowBetter => 'Bora kuliko nilivyodhani';
+
+  @override
+  String get homeFollowStill => 'Bado kiko akilini';
+
+  @override
+  String get homeFollowTalk => 'Tuzungumze';
+
+  @override
+  String get homeFollowBetterReply =>
+      'Ni vizuri kwamba ilienda vyema kuliko ulivyohofia. Inafaa kukumbuka wakati ujao.';
+
+  @override
+  String get homeFollowStillReply =>
+      'Hilo ni sawa. Kukiweka pembeni kwa dakika chache kunaweza kusaidia, au tunaweza kukizungumza.';
+
+  @override
+  String get homePatternEyebrow => 'Mwelekeo wako unaanza kuonekana';
+
+  @override
+  String get homePatternBadge =>
+      'Kinachokusaidia zaidi · kinakuja hivi karibuni';
+
+  @override
+  String homePatternBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Kujiangalia mara $count zaidi',
+      one: 'Kujiangalia mara moja zaidi',
+    );
+    return '$_temp0 na mwelekeo wako wa kwanza utaonekana hapa, kama zoezi gani hufanya jioni zako ziwe bora.';
+  }
+
+  @override
+  String get homePatternReadyTitle => 'Mwelekeo wako wa kwanza uko tayari';
+
+  @override
+  String get homePatternReadyBody =>
+      'Ona kile ambacho mara nyingi huboresha siku zako, kutokana na kujiangalia kwako mwenyewe.';
+
+  @override
+  String get homeThoughtEyebrow => 'Wazo la leo';
+
+  @override
+  String get homeThoughtAnother => 'Wazo jingine';
+
+  @override
+  String get homeThought1Head => 'Ipe jina ili kuituliza.';
+
+  @override
+  String get homeThought1Body =>
+      'Kuweka hisia katika maneno kunaweza kuifanya ihisike ndogo kidogo.';
+
+  @override
+  String get homeThought2Head => 'Kupumzika ni sehemu ya safari.';
+
+  @override
+  String get homeThought2Body =>
+      'Kupumzika sasa ndiko kunakokuwezesha kuendelea baadaye.';
+
+  @override
+  String get homeThought3Head => 'Pumzi yako iko nawe daima.';
+
+  @override
+  String get homeThought3Body =>
+      'Kutoa pumzi polepole husaidia mwili wako kutulia.';
+
+  @override
+  String get homeThought4Head => 'Kidogo kina maana.';
+
+  @override
+  String get homeThought4Body => 'Dakika mbili za upole bado ni upole.';
+
+  @override
+  String get homeThought5Head => 'Hisia ni wageni.';
+
+  @override
+  String get homeThought5Body =>
+      'Zinakuja, zinakaa kwa muda, kisha zinaondoka.';
+
+  @override
+  String get homeThought6Head => 'Kuwa rafiki yako mwenyewe.';
+
+  @override
+  String get homeThought6Body =>
+      'Ungemwambia nini rafiki aliyepitia siku kama yako? Jaribu kujiambia hivyo.';
+
+  @override
+  String get homeThought7Head => 'Tambua jambo moja zuri.';
+
+  @override
+  String get homeThought7Body =>
+      'Halihitaji kuwa kubwa. Kikombe cha moto, neno la upole, kipande cha anga.';
+
+  @override
+  String get homeNoteEyebrowWrite => 'Ujumbe kwa wewe wa kesho';
+
+  @override
+  String get homeNoteEyebrowRead => 'Ujumbe kutoka jana usiku';
+
+  @override
+  String get homeNotePrompt =>
+      'Acha mstari mmoja wa upole kwa ajili ya asubuhi';
+
+  @override
+  String get homeTomorrowNoteHint => 'Umeiweza siku ya leo. Nenda polepole.';
+
+  @override
+  String get homeNoteSave => 'Uhifadhi kwa ajili ya kesho';
+
+  @override
+  String get homeNoteSaved => 'Umehifadhiwa. Utakusubiri utakapoamka.';
+
+  @override
+  String get homeNoteChange => 'Andika mwingine';
+
+  @override
+  String homeNoteWritten(String time) {
+    return 'Uliandika saa $time';
+  }
+
+  @override
+  String get homeNoteNotSaved =>
+      'Ujumbe wako haukuhifadhiwa. Tafadhali jaribu tena.';
+
+  @override
+  String get homeRhythmTitle => 'Ungependa kujiangalia kwa upole lini?';
+
+  @override
+  String get homeRhythmBody =>
+      'Kwa nyakati unazochagua tu, kamwe si zaidi ya mara mbili kwa siku. Unaweza kubadilisha wakati wowote kwenye Mipangilio.';
+
+  @override
+  String get homeRhythmMornings => 'Asubuhi';
+
+  @override
+  String get homeRhythmEvenings => 'Jioni';
+
+  @override
+  String get homeRhythmBoth => 'Zote mbili';
+
+  @override
+  String get homeRhythmNotNow => 'Si sasa';
+
+  @override
+  String get homeRhythmSaved =>
+      'Tayari. Unaweza kubadilisha nyakati wakati wowote kwenye Mipangilio.';
+
+  @override
+  String get homeRhythmOff =>
+      'Hakuna vikumbusho. Mettafy iko hapa kila unapoifungua.';
+
+  @override
+  String homeCompany(int count) {
+    return 'Watu $count walichukua muda wa utulivu na Mettafy katika saa iliyopita';
+  }
+
+  @override
+  String get homeWeekMoodDays => 'Hali katika siku ulizojiangalia';
+
+  @override
+  String homeWeekDayMood(String day, String mood) {
+    return '$day: $mood';
+  }
+
+  @override
+  String get homeWeekNoCheckIn => 'hakuna kujiangalia';
+
+  @override
   String get insRangeWeek => 'Wiki';
 
   @override
@@ -10613,4 +10906,36 @@ class L10nSw extends L10n {
   @override
   String get wellMettafyDisclaimer =>
       'Mettafy inasaidia ustawi. Haitambui wala haitibu magonjwa.';
+
+  @override
+  String get wellFeelNow => 'Unajisikiaje sasa?';
+
+  @override
+  String wellFeelBefore(String mood) {
+    return 'Awali ulisema: $mood.';
+  }
+
+  @override
+  String wellFeelUp(String before, String after) {
+    return 'Kutoka $before hadi $after.';
+  }
+
+  @override
+  String get wellFeelUpBody =>
+      'Dakika chache zimeleta tofauti leo. Hiyo ni yako.';
+
+  @override
+  String get wellFeelSame =>
+      'Ulibaki tulivu. Kujipa muda huu kuna maana, hisia yoyote ile.';
+
+  @override
+  String get wellFeelLow =>
+      'Asante kwa uaminifu wako. Siku nyingine ni nzito, na huhitaji kuubeba uzito huo peke yako.';
+
+  @override
+  String get wellFeelThanks =>
+      'Asante. Hilo husaidia Mettafy kujifunza kinachokufaa.';
+
+  @override
+  String get wellNewStar => 'Nyota mpya katika anga lako';
 }

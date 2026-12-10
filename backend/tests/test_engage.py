@@ -296,3 +296,121 @@ async def test_existing_history_is_not_celebrated_all_at_once(client, make_user)
         await client.post("/checkins", json={"mood": 3, "day": (today - timedelta(days=i)).isoformat()}, headers=h)
     out = (await client.get("/engage/home", params={"day": today.isoformat()}, headers=h)).json()
     assert out["milestone"] is None
+
+
+# ── Your sky, pattern, note to tomorrow-you, company ───────────────────────
+def test_sky_counts_total_effort_towards_the_next_constellation():
+    assert [S.sky_next(n) for n in (0, 9, 10, 24, 25, 99, 100, 149, 299, 499)] == [
+        10, 10, 25, 25, 50, 100, 150, 150, 300, 500]
+    assert [S.sky_next(n) for n in (500, 749, 750, 1000, 1234)] == [750, 750, 1000, 1250, 1250]
+    assert S.sky({"practices": 7, "checkins": 5}) == {"moments": 12, "next": 25}
+
+
+async def test_home_sky_and_pattern_need_trends_for_the_pattern(client, make_user):
+    _, h = await make_user()
+    today = date.today()
+    for i in range(3):
+        await client.post("/checkins", json={"mood": 3, "day": (today - timedelta(days=i)).isoformat()}, headers=h)
+    out = (await client.get("/engage/home", params={"day": today.isoformat()}, headers=h)).json()
+    assert out["sky"] == {"moments": 3, "next": 10}
+    await client.put("/consents/trends", json={"granted": False}, headers=h)
+    assert (await client.get("/engage/home", headers=h)).json()["pattern"] is None
+
+    await client.put("/consents/trends", json={"granted": True}, headers=h)
+    out = (await client.get("/engage/home", headers=h)).json()
+    assert out["pattern"] == {"days": 3, "needed": 14, "ready": False}
+    for i in range(3, 16):
+        await client.post("/checkins", json={"mood": 3, "day": (today - timedelta(days=i)).isoformat()}, headers=h)
+    out = (await client.get("/engage/home", headers=h)).json()
+    assert out["pattern"] == {"days": 14, "needed": 14, "ready": True}  # capped at needed
+    assert out["sky"]["moments"] == 16 and out["sky"]["next"] == 25
+
+
+async def test_note_to_tomorrow_is_read_the_next_day(client, make_user, db):
+    from app.modules.identity.models import User
+
+    uid, h = await make_user()
+    d = date.today()
+    r = await client.post("/engage/note", json={"text": "  You did well today.  ", "day": d.isoformat()}, headers=h)
+    assert r.status_code == 200
+    assert r.json() == {"for_day": (d + timedelta(days=1)).isoformat(), "safety": None}
+    stored = (await db.get(User, uid)).profile["note_to_tomorrow"]
+    assert stored["text"] == "You did well today." and stored["for_day"] == (d + timedelta(days=1)).isoformat()
+
+    today = (await client.get("/engage/home", params={"day": d.isoformat()}, headers=h)).json()["note"]
+    assert today == {"read": None, "saved_for_tomorrow": True}
+    nxt = (await client.get("/engage/home", params={"day": (d + timedelta(days=1)).isoformat()}, headers=h)).json()
+    assert nxt["note"]["read"]["text"] == "You did well today."
+    assert datetime.fromisoformat(nxt["note"]["read"]["written_at"])
+    assert nxt["note"]["saved_for_tomorrow"] is False
+    later = (await client.get("/engage/home", params={"day": (d + timedelta(days=2)).isoformat()}, headers=h)).json()
+    assert later["note"] == {"read": None, "saved_for_tomorrow": False}
+
+    assert (await client.delete("/engage/note", headers=h)).status_code == 204
+    nxt = (await client.get("/engage/home", params={"day": (d + timedelta(days=1)).isoformat()}, headers=h)).json()
+    assert nxt["note"] == {"read": None, "saved_for_tomorrow": False}
+    await db.refresh(await db.get(User, uid))
+    assert "note_to_tomorrow" not in (await db.get(User, uid)).profile
+
+    assert (await client.post("/engage/note", json={"text": "   "}, headers=h)).status_code == 422
+    assert (await client.post("/engage/note", json={"text": "x" * 281}, headers=h)).status_code == 422
+    assert (await client.post("/engage/note", json={"text": "x" * 280}, headers=h)).status_code == 200
+
+
+async def test_note_is_screened_for_safety_and_still_saved(client, make_user, db):
+    from app.modules.identity.models import User
+    from app.modules.safety.models import SafetyEvent
+
+    uid, h = await make_user()
+    r = (await client.post("/engage/note", json={"text": "I want to end my life"}, headers=h)).json()
+    assert r["safety"]["tier"] == 1
+    assert any(x["number"] == "14416" for x in r["safety"]["resources"])
+    events = (await db.execute(select(SafetyEvent).where(SafetyEvent.user_id == uid))).scalars().all()
+    assert len(events) == 1 and events[0].source == "note" and events[0].tier == 1
+    assert (await db.get(User, uid)).profile["note_to_tomorrow"]["text"] == "I want to end my life"
+
+
+async def test_company_is_a_real_count_and_hidden_when_small(client, make_user, db, monkeypatch):
+    from app.core.db import utcnow
+    from app.modules.wellness.models import PracticeSession
+
+    async def add(uid, minutes_ago):
+        db.add(PracticeSession(user_id=uid, activity_slug="breathing-reset", day=date.today(),
+                               started_at=utcnow() - timedelta(minutes=minutes_ago)))
+        await db.commit()
+
+    monkeypatch.setattr(S, "COMPANY_MIN", 10**6)
+    assert await S.company(db) is None  # below the minimum: hidden, never invented
+    monkeypatch.setattr(S, "COMPANY_MIN", 1)
+    a, _ = await make_user()
+    await add(a, 5)
+    base = (await S.company(db))["count"]
+    await add(a, 10)  # the same person twice counts once
+    b, _ = await make_user()
+    await add(b, 90)  # more than an hour ago
+    assert (await S.company(db))["count"] == base
+    await add(b, 1)
+    assert (await S.company(db))["count"] == base + 1
+
+
+async def test_home_company_hidden_below_twenty(client, make_user, db, monkeypatch):
+    from app.core.db import utcnow
+    from app.modules.wellness.models import PracticeSession
+
+    assert S.COMPANY_MIN == 20
+    _, h = await make_user()
+    monkeypatch.setattr(S, "COMPANY_MIN", 1)
+    real = ((await S.company(db)) or {"count": 0})["count"]
+    monkeypatch.setattr(S, "COMPANY_MIN", 20)
+    # Bring the real count to exactly 19 people (when this run has fewer).
+    for _ in range(max(0, 19 - real)):
+        uid, _ = await make_user()
+        db.add(PracticeSession(user_id=uid, activity_slug="breathing-reset", day=date.today(), started_at=utcnow()))
+    await db.commit()
+    if real <= 19:
+        assert (await client.get("/engage/home", headers=h)).json()["company"] is None
+    uid, _ = await make_user()
+    db.add(PracticeSession(user_id=uid, activity_slug="breathing-reset", day=date.today(), started_at=utcnow()))
+    await db.commit()
+    count = (await client.get("/engage/home", headers=h)).json()["company"]["count"]
+    assert count == max(real, 19) + 1

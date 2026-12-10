@@ -141,6 +141,71 @@ class ProgrammeToday {
   final int day, ofDays;
 }
 
+/// Every counted practice and check-in is a star. Total effort only: it
+/// never goes down. [next] is where the next constellation forms.
+@immutable
+class CareSky {
+  const CareSky({required this.moments, required this.next});
+
+  factory CareSky.fromJson(Map<String, dynamic> j) => CareSky(
+    moments: (j['moments'] as num?)?.toInt() ?? 0,
+    next: (j['next'] as num?)?.toInt() ?? 10,
+  );
+
+  final int moments, next;
+}
+
+/// How close the first personal pattern is (needs the `trends` consent).
+@immutable
+class PatternProgress {
+  const PatternProgress({
+    required this.days,
+    required this.needed,
+    required this.ready,
+  });
+
+  factory PatternProgress.fromJson(Map<String, dynamic> j) => PatternProgress(
+    days: (j['days'] as num?)?.toInt() ?? 0,
+    needed: (j['needed'] as num?)?.toInt() ?? 14,
+    ready: j['ready'] == true,
+  );
+
+  final int days, needed;
+  final bool ready;
+  int get remaining => (needed - days).clamp(0, needed);
+}
+
+/// A line the person wrote last night for this morning, and whether one is
+/// already saved for tomorrow.
+@immutable
+class TomorrowNote {
+  const TomorrowNote({this.text, this.writtenAt, this.savedForTomorrow = false});
+
+  factory TomorrowNote.fromJson(Map<String, dynamic> j) {
+    final r = j['read'] as Map<String, dynamic>?;
+    return TomorrowNote(
+      text: r?['text'] as String?,
+      writtenAt: DateTime.tryParse(r?['written_at'] as String? ?? '')?.toLocal(),
+      savedForTomorrow: j['saved_for_tomorrow'] == true,
+    );
+  }
+
+  final String? text;
+  final DateTime? writtenAt;
+  final bool savedForTomorrow;
+  bool get hasRead => (text ?? '').trim().isNotEmpty;
+}
+
+/// What saving a note returned: the safety screen runs on it, as on
+/// check-in notes.
+@immutable
+class NoteSaved {
+  const NoteSaved({this.safetyTier = 0, this.resources = const []});
+  final int safetyTier;
+  final List<({String name, String number, String detail})> resources;
+  bool get needsSupport => safetyTier == 1;
+}
+
 @immutable
 class EngageHome {
   const EngageHome({
@@ -149,6 +214,10 @@ class EngageHome {
     this.recap,
     this.companion,
     this.programme,
+    this.sky,
+    this.pattern,
+    this.note,
+    this.company,
   });
 
   factory EngageHome.fromJson(Map<String, dynamic> j) {
@@ -160,6 +229,10 @@ class EngageHome {
       recap: opt('recap', WeeklyRecap.fromJson),
       companion: opt('companion', CompanionFollowUp.fromJson),
       programme: opt('programme', ProgrammeToday.fromJson),
+      sky: opt('sky', CareSky.fromJson),
+      pattern: opt('pattern', PatternProgress.fromJson),
+      note: opt('note', TomorrowNote.fromJson),
+      company: (j['company'] as Map?)?['count'] as int?,
     );
   }
 
@@ -170,6 +243,12 @@ class EngageHome {
   final WeeklyRecap? recap;
   final CompanionFollowUp? companion;
   final ProgrammeToday? programme;
+  final CareSky? sky;
+  final PatternProgress? pattern;
+  final TomorrowNote? note;
+
+  /// People who practised in the last hour; null when the number is small.
+  final int? company;
 }
 
 @immutable
@@ -299,6 +378,27 @@ class EngageApi {
         )
         as Map<String, dynamic>,
   );
+
+  /// Saves tonight's note for tomorrow morning (safety-screened).
+  Future<NoteSaved> saveNote(String text) async {
+    final j =
+        await _api.post('/engage/note', {'text': text, 'day': localDay()})
+            as Map<String, dynamic>;
+    final safety = j['safety'] as Map<String, dynamic>?;
+    return NoteSaved(
+      safetyTier: safety?['tier'] as int? ?? 0,
+      resources: [
+        for (final r in (safety?['resources'] as List? ?? const []))
+          (
+            name: r['name'] as String,
+            number: r['number'] as String,
+            detail: r['detail'] as String? ?? '',
+          ),
+      ],
+    );
+  }
+
+  Future<void> deleteNote() => _api.delete('/engage/note');
 
   Future<void> milestoneSeen(String key) =>
       _api.post('/engage/milestones/seen', {'key': key});

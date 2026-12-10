@@ -150,6 +150,14 @@ class WellnessApi {
     'count_it': ?countIt,
   });
 
+  /// How the person felt before and after a practice (1–5, either may be
+  /// null). Lets Mettafy learn which practices help this person.
+  Future<void> sessionMood(String id, {int? before, int? after}) =>
+      _api.put('/wellness/sessions/$id/mood', {
+        'before': before,
+        'after': after,
+      });
+
   /// Minutes practised per day, oldest first, ending today.
   Future<List<({DateTime day, int minutes})>> practice({int days = 7}) async {
     final j =

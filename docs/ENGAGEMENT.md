@@ -30,6 +30,11 @@ the design and are tested (`backend/tests/test_engage.py`):
 | Weekly recap | Home card from Sunday to Tuesday; Sunday evening reminder | Activity counts; mood and sleep compared with the week before (with consent) |
 | Companion follow-up | Home companion card | Last non-private conversation of the past 10 days, by its title |
 | Programmes | My Wellness → Programmes; Home card for today's day | 7-day sleep, 10-day calm, 5-day stress. Days open one after another at the person's pace; one programme at a time. |
+| Your sky | Home (`sky` in `GET /engage/home`) | `moments` = counted practices + check-ins, `next` = the next constellation (10, 25, 50, 100, 150, 200, 300, 400, 500, then every 250). Total effort only; it never goes down. |
+| Pattern taking shape | Home (`pattern`), needs the `trends` consent | Days with a check-in towards the usual range (`needed` = 14, `BASELINE_MIN_DAYS`); `days` stops at `needed`, then `ready`. Null without consent. |
+| Note to tomorrow-you | Home (`note`); `POST`/`DELETE /engage/note` | Up to 280 characters, kept in `profile.note_to_tomorrow` and shown on the next local day. Screened for safety like check-in notes (tier 1 records a `note` safety event and returns crisis resources; the note is still saved). Part of the data export; deleted with the account. |
+| Company | Home (`company`) | Distinct people who started a practice in the last 60 minutes. Only real counts, and hidden (null) under 20 (`COMPANY_MIN`). Never invented. |
+| Mood before/after practice | `PUT /wellness/sessions/{id}/mood` | Optional 1–5 before and/or after; a null field is left as it is. Columns `mood_before`, `mood_after` on `wellness_sessions` (migration `0009_session_mood`). |
 | Reminders | `engage/nudges.py`, background jobs | Morning plan or programme day, midday pause, evening check-in or Sunday recap, wind-down, and a "welcome back" after 7 quiet days (at most monthly) |
 
 The server writes every text, in the person's language (`app/locales`,
