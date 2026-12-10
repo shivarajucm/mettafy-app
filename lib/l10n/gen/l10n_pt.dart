@@ -7656,6 +7656,43 @@ class L10nPt extends L10n {
   String get onbChapterPlan => 'Seu plano';
 
   @override
+  String get setupCardTitle => 'Deixe o Mettafy do seu jeito';
+
+  @override
+  String get setupCardBody =>
+      'Três partes curtas para que as sugestões combinem com você. Em qualquer ordem, quando for melhor para você.';
+
+  @override
+  String get setupAboutTime => 'Cerca de 2 minutos';
+
+  @override
+  String get setupCheckTime => 'Cerca de 5 minutos';
+
+  @override
+  String get setupRoutineTime => 'Cerca de 1 minuto';
+
+  @override
+  String setupProgress(int done, int total) {
+    return '$done de $total concluídas';
+  }
+
+  @override
+  String get setupNotNow => 'Agora não';
+
+  @override
+  String get setupDoneTitle => 'Tudo pronto';
+
+  @override
+  String get setupDoneBody =>
+      'O Mettafy agora se ajusta ao que você contou. Você pode mudar qualquer coisa em Configurações.';
+
+  @override
+  String get setupGotIt => 'Entendi';
+
+  @override
+  String get setupSaved => 'Salvo. Suas sugestões agora usam isso.';
+
+  @override
   String get profSlotMorning => 'Manhã';
 
   @override

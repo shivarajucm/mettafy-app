@@ -1,10 +1,11 @@
-"""Assessment tables. Instruments live in code (registry.py) and are
-referenced by their stable `instrument_id`."""
+"""Assessment tables. Instruments (structure, scoring, values) live in code
+(registry.py) and are referenced by their stable `instrument_id`; their
+approved question wording lives in `assessment_wording`."""
 
 import uuid
 from datetime import datetime
 
-from sqlalchemy import Boolean, DateTime, ForeignKey, Index, Integer, String, text
+from sqlalchemy import Boolean, DateTime, ForeignKey, Index, Integer, String, Text, UniqueConstraint, text
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -94,3 +95,34 @@ class AssessmentShare(IdMixin, Base):
     active: Mapped[bool] = mapped_column(Boolean, default=True)
     source: Mapped[str] = mapped_column(String(20), default="result")  # result | intro
     revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class AssessmentWording(IdMixin, Base):
+    """The approved wording of one check in one language, for one instrument
+    version: stem, items and option labels, in registry order. Structure,
+    values and scoring always come from the registry; a row that does not
+    match it is refused when loaded (wording.parse).
+
+    A row only counts toward release once a named person has compared it
+    with the rights holder's official form (`verified_by`, `verified_at`).
+    Changing the text clears that. Managed with
+    `python -m app.modules.assessment.wording_admin`."""
+
+    __tablename__ = "assessment_wording"
+    __table_args__ = (
+        UniqueConstraint("instrument_id", "language", "instrument_version", name="uq_assessment_wording"),
+    )
+
+    instrument_id: Mapped[str] = mapped_column(String(40), index=True)
+    language: Mapped[str] = mapped_column(String(10))
+    instrument_version: Mapped[str] = mapped_column(String(40))
+    # Where the text comes from (form, edition, URL) and how it was checked.
+    source: Mapped[str] = mapped_column(Text)
+    attribution: Mapped[str] = mapped_column(Text, default="")
+    stem: Mapped[str | None] = mapped_column(Text)
+    items: Mapped[list] = mapped_column(JSONB)  # one string per registry item
+    scale: Mapped[list | None] = mapped_column(JSONB)  # labels of the shared scale, in registry order
+    item_options: Mapped[dict] = mapped_column(JSONB, default=dict)  # {"<item index>": [labels]}
+    notes: Mapped[str] = mapped_column(Text, default="")
+    verified_by: Mapped[str | None] = mapped_column(String(200))
+    verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

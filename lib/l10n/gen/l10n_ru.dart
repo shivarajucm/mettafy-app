@@ -7676,6 +7676,43 @@ class L10nRu extends L10n {
   String get onbChapterPlan => 'Ваш план';
 
   @override
+  String get setupCardTitle => 'Настройте Mettafy под себя';
+
+  @override
+  String get setupCardBody =>
+      'Три коротких раздела, чтобы советы подходили именно вам. В любом порядке, когда удобно.';
+
+  @override
+  String get setupAboutTime => 'Около 2 минут';
+
+  @override
+  String get setupCheckTime => 'Около 5 минут';
+
+  @override
+  String get setupRoutineTime => 'Около 1 минуты';
+
+  @override
+  String setupProgress(int done, int total) {
+    return 'Готово: $done из $total';
+  }
+
+  @override
+  String get setupNotNow => 'Не сейчас';
+
+  @override
+  String get setupDoneTitle => 'Всё готово';
+
+  @override
+  String get setupDoneBody =>
+      'Теперь Mettafy учитывает то, что вы рассказали. Изменить можно в любое время в настройках.';
+
+  @override
+  String get setupGotIt => 'Понятно';
+
+  @override
+  String get setupSaved => 'Сохранено. Теперь советы учитывают это.';
+
+  @override
   String get profSlotMorning => 'Утро';
 
   @override

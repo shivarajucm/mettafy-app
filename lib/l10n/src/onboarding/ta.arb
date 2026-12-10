@@ -235,5 +235,16 @@
   "onbChapterAccount": "கணக்கு",
   "onbChapterAboutYou": "உங்களைப் பற்றி",
   "onbChapterCheck": "சரிபார்ப்பு",
-  "onbChapterPlan": "உங்கள் திட்டம்"
+  "onbChapterPlan": "உங்கள் திட்டம்",
+  "setupCardTitle": "Mettafy-ஐ உங்களுடையதாக்குங்கள்",
+  "setupCardBody": "பரிந்துரைகள் உங்களுக்குப் பொருந்த மூன்று சிறிய பகுதிகள். எந்த வரிசையிலும், வசதியானபோது செய்யுங்கள்.",
+  "setupAboutTime": "சுமார் 2 நிமிடங்கள்",
+  "setupCheckTime": "சுமார் 5 நிமிடங்கள்",
+  "setupRoutineTime": "சுமார் 1 நிமிடம்",
+  "setupProgress": "{total}-இல் {done} முடிந்தது",
+  "setupNotNow": "இப்போது வேண்டாம்",
+  "setupDoneTitle": "எல்லாம் தயார்",
+  "setupDoneBody": "நீங்கள் சொன்னதற்கேற்ப Mettafy இப்போது உள்ளது. அமைப்புகளில் எப்போது வேண்டுமானாலும் மாற்றலாம்.",
+  "setupGotIt": "சரி",
+  "setupSaved": "சேமிக்கப்பட்டது. உங்கள் பரிந்துரைகள் இப்போது இதைப் பயன்படுத்துகின்றன."
 }

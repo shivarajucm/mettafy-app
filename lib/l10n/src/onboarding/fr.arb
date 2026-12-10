@@ -235,5 +235,16 @@
   "onbChapterAccount": "Compte",
   "onbChapterAboutYou": "À propos de vous",
   "onbChapterCheck": "Bilan",
-  "onbChapterPlan": "Votre plan"
+  "onbChapterPlan": "Votre plan",
+  "setupCardTitle": "Faites de Mettafy le vôtre",
+  "setupCardBody": "Trois courtes parties pour des suggestions qui vous ressemblent. Dans l'ordre que vous voulez, quand cela vous convient.",
+  "setupAboutTime": "Environ 2 minutes",
+  "setupCheckTime": "Environ 5 minutes",
+  "setupRoutineTime": "Environ 1 minute",
+  "setupProgress": "{done} sur {total} terminées",
+  "setupNotNow": "Pas maintenant",
+  "setupDoneTitle": "Tout est prêt",
+  "setupDoneBody": "Mettafy est maintenant adapté à ce que vous lui avez dit. Vous pouvez tout modifier dans les Réglages.",
+  "setupGotIt": "Compris",
+  "setupSaved": "Enregistré. Vos suggestions en tiennent compte."
 }

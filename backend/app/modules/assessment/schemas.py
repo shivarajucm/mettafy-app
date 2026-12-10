@@ -86,7 +86,7 @@ def instrument_out(i: Instrument, *, items: bool = True, wording: Wording | None
         out["items"] = [
             {"index": n, "text": w.items[n] if w else q.text, "topic": q.topic, "why": q.why,
              "skippable": q.skippable, "safety": q.safety, "reverse": q.reverse, "domain": q.domain,
-             "gate": q.gate, "threshold": q.threshold,
+             "gate": q.gate, "threshold": q.threshold, "scored": q.scored, "ask_if_any": q.ask_if_any,
              "options": _opts(q.options, w.item_options.get(n) if w else None)}
             for n, q in enumerate(i.items)
         ]

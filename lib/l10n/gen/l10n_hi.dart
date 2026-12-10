@@ -7594,6 +7594,43 @@ class L10nHi extends L10n {
   String get onbChapterPlan => 'आपकी योजना';
 
   @override
+  String get setupCardTitle => 'Mettafy को अपना बनाएँ';
+
+  @override
+  String get setupCardBody =>
+      'तीन छोटे हिस्से, ताकि सुझाव आपके हिसाब से हों। किसी भी क्रम में, जब चाहें पूरा करें।';
+
+  @override
+  String get setupAboutTime => 'लगभग 2 मिनट';
+
+  @override
+  String get setupCheckTime => 'लगभग 5 मिनट';
+
+  @override
+  String get setupRoutineTime => 'लगभग 1 मिनट';
+
+  @override
+  String setupProgress(int done, int total) {
+    return '$total में से $done पूरे';
+  }
+
+  @override
+  String get setupNotNow => 'अभी नहीं';
+
+  @override
+  String get setupDoneTitle => 'सब तैयार है';
+
+  @override
+  String get setupDoneBody =>
+      'Mettafy अब आपकी बताई बातों के अनुसार है। आप इसे कभी भी सेटिंग्स में बदल सकते हैं।';
+
+  @override
+  String get setupGotIt => 'ठीक है';
+
+  @override
+  String get setupSaved => 'सहेजा गया। आपके सुझाव अब इसका उपयोग करते हैं।';
+
+  @override
   String get profSlotMorning => 'सुबह';
 
   @override

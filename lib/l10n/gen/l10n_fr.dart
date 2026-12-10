@@ -7697,6 +7697,43 @@ class L10nFr extends L10n {
   String get onbChapterPlan => 'Votre plan';
 
   @override
+  String get setupCardTitle => 'Faites de Mettafy le vôtre';
+
+  @override
+  String get setupCardBody =>
+      'Trois courtes parties pour des suggestions qui vous ressemblent. Dans l\'ordre que vous voulez, quand cela vous convient.';
+
+  @override
+  String get setupAboutTime => 'Environ 2 minutes';
+
+  @override
+  String get setupCheckTime => 'Environ 5 minutes';
+
+  @override
+  String get setupRoutineTime => 'Environ 1 minute';
+
+  @override
+  String setupProgress(int done, int total) {
+    return '$done sur $total terminées';
+  }
+
+  @override
+  String get setupNotNow => 'Pas maintenant';
+
+  @override
+  String get setupDoneTitle => 'Tout est prêt';
+
+  @override
+  String get setupDoneBody =>
+      'Mettafy est maintenant adapté à ce que vous lui avez dit. Vous pouvez tout modifier dans les Réglages.';
+
+  @override
+  String get setupGotIt => 'Compris';
+
+  @override
+  String get setupSaved => 'Enregistré. Vos suggestions en tiennent compte.';
+
+  @override
   String get profSlotMorning => 'Matin';
 
   @override

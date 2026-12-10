@@ -188,15 +188,20 @@ _ISI_LICENCE = Licence(
            "agreement (and usually a fee) through Mapi Research Trust / ePROVIDE."))
 _BRS_LICENCE = Licence(
     holder="Bruce W. Smith (University of New Mexico)", commercial="free",
-    terms="Understood to be free to use with citation. Confirm commercial use with the author.")
+    terms=("No licence statement found in the developer's translation guide (2020). Understood to be free to "
+           "use with citation. Confirm commercial use with the author (Bruce W. Smith, University of New "
+           "Mexico)."))
 _UCLA_LICENCE = Licence(
     holder="Hughes, Waite, Hawkley & Cacioppo (2004), from the UCLA Loneliness Scale (Russell)",
     commercial="free",
-    terms="Understood to be free to use with citation. Confirm commercial use with the rights holder.")
+    terms=("No licence statement in the article or in the UK ONS guidance whose self-completion wording we "
+           "use. Understood to be free to use with citation. Confirm commercial use."))
 _WHO5_LICENCE = Licence(
-    holder="Psychiatric Centre North Zealand (WHO-5)", commercial="free",
-    terms=("Published as free to use without permission. Confirm the current terms and use only official "
-           "translations."))
+    holder="World Health Organization (copyright assigned by Psychiatric Centre North Zealand in 2024)",
+    commercial="permission",
+    terms=("2024 edition published under CC BY-NC-SA 3.0 IGO: free for non-commercial use only. A paid app "
+           "needs WHO's permission (https://www.who.int/copyright). No WHO logo and no suggestion of WHO "
+           "endorsement; translations not made by WHO carry WHO's disclaimer."))
 _ASRS_LICENCE = Licence(
     holder="World Health Organization / Ronald C. Kessler (Harvard Medical School)", commercial="permission",
     terms="Copyrighted by WHO. Commercial use needs permission: confirm with the rights holders.")

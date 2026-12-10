@@ -232,7 +232,10 @@ async def test_instruments_catalogue(client, make_user):
     locked = {i["id"] for i in r["instruments"] if i["locked"]}
     assert locked == {"asrs", "pcptsd5", "mdq"}
     phq = (await client.get("/assessment/instruments/phq9", headers=h)).json()
-    assert phq["items"][8]["safety"] is True and phq["items"][0]["text"] == "[LICENSED ITEM TEXT]"
+    # PHQ-9 is public domain: its English wording ships with the migrations.
+    assert phq["items"][8]["safety"] is True and phq["items"][0]["text"] == "Little interest or pleasure in doing things"
+    pss = (await client.get("/assessment/instruments/pss10", headers=h)).json()
+    assert pss["items"][0]["text"] == "[LICENSED ITEM TEXT]"  # needs permission: never shipped
     assert phq["scale"][3] == {"label": "Nearly every day", "value": 3}
     isi = (await client.get("/assessment/instruments/isi", headers=h)).json()
     assert isi["items"][3]["options"][0]["label"] == "Very satisfied"

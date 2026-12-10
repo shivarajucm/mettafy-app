@@ -7594,6 +7594,43 @@ class L10nEn extends L10n {
   String get onbChapterPlan => 'Your plan';
 
   @override
+  String get setupCardTitle => 'Make Mettafy yours';
+
+  @override
+  String get setupCardBody =>
+      'Three short parts so your suggestions fit you. Do them in any order, whenever suits you.';
+
+  @override
+  String get setupAboutTime => 'About 2 minutes';
+
+  @override
+  String get setupCheckTime => 'About 5 minutes';
+
+  @override
+  String get setupRoutineTime => 'About 1 minute';
+
+  @override
+  String setupProgress(int done, int total) {
+    return '$done of $total done';
+  }
+
+  @override
+  String get setupNotNow => 'Not now';
+
+  @override
+  String get setupDoneTitle => 'You\'re all set';
+
+  @override
+  String get setupDoneBody =>
+      'Mettafy now fits what you told it. You can change any of it in Settings.';
+
+  @override
+  String get setupGotIt => 'Got it';
+
+  @override
+  String get setupSaved => 'Saved. Your suggestions now use this.';
+
+  @override
   String get profSlotMorning => 'Morning';
 
   @override

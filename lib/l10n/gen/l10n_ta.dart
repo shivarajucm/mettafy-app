@@ -7694,6 +7694,44 @@ class L10nTa extends L10n {
   String get onbChapterPlan => 'உங்கள் திட்டம்';
 
   @override
+  String get setupCardTitle => 'Mettafy-ஐ உங்களுடையதாக்குங்கள்';
+
+  @override
+  String get setupCardBody =>
+      'பரிந்துரைகள் உங்களுக்குப் பொருந்த மூன்று சிறிய பகுதிகள். எந்த வரிசையிலும், வசதியானபோது செய்யுங்கள்.';
+
+  @override
+  String get setupAboutTime => 'சுமார் 2 நிமிடங்கள்';
+
+  @override
+  String get setupCheckTime => 'சுமார் 5 நிமிடங்கள்';
+
+  @override
+  String get setupRoutineTime => 'சுமார் 1 நிமிடம்';
+
+  @override
+  String setupProgress(int done, int total) {
+    return '$total-இல் $done முடிந்தது';
+  }
+
+  @override
+  String get setupNotNow => 'இப்போது வேண்டாம்';
+
+  @override
+  String get setupDoneTitle => 'எல்லாம் தயார்';
+
+  @override
+  String get setupDoneBody =>
+      'நீங்கள் சொன்னதற்கேற்ப Mettafy இப்போது உள்ளது. அமைப்புகளில் எப்போது வேண்டுமானாலும் மாற்றலாம்.';
+
+  @override
+  String get setupGotIt => 'சரி';
+
+  @override
+  String get setupSaved =>
+      'சேமிக்கப்பட்டது. உங்கள் பரிந்துரைகள் இப்போது இதைப் பயன்படுத்துகின்றன.';
+
+  @override
   String get profSlotMorning => 'காலை';
 
   @override

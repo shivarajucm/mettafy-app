@@ -5,13 +5,14 @@ import 'package:go_router/go_router.dart';
 import '../../../app/router/routes.dart';
 import '../../../core/flags/build_flags.dart';
 import '../../../core/responsive/responsive_layout.dart';
+import '../../../core/session/app_session.dart';
+import '../../../core/session/return_to.dart';
 import '../data/onboarding_repository.dart';
 import 'mobile/onboarding_mobile.dart';
 import 'web/onboarding_web.dart';
 
-/// Route `/onboarding` · steps 2 and 4–20 of "Onboarding · all 20 steps".
-/// Answers are kept in [onboardingProvider], so leaving and coming back
-/// resumes where the person stopped.
+/// Route `/onboarding` · "Get started": are you 18 or over, then the
+/// account. Everything else is the setup card on Home ([SetupScreen]).
 class OnboardingScreen extends ConsumerStatefulWidget {
   const OnboardingScreen({super.key});
 
@@ -40,6 +41,13 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // Get started ends when the account is ready: straight to Home (or the
+    // page the person was heading for). The rest waits on Home's card.
+    ref.listen(sessionProvider.select((s) => s.onboarded), (was, now) {
+      if (now && was != true) {
+        context.go(ReturnTo.take(AppRole.consumer) ?? Routes.home);
+      }
+    });
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {

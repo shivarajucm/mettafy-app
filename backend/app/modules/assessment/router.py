@@ -23,7 +23,11 @@ from .models import AssessmentResult, AssessmentSession, AssessmentShare
 from .schemas import AnswerIn, PositionIn, ShareIn, StartIn, instrument_out
 from .scoring import ScoringError, applicable, can_skip, is_safety_response, score, validate_answer
 
-router = APIRouter(prefix="/assessment", tags=["assessment"])
+async def _fresh_wording(db: AsyncSession = Depends(get_db)) -> None:
+    await wording.refresh(db)
+
+
+router = APIRouter(prefix="/assessment", tags=["assessment"], dependencies=[Depends(_fresh_wording)])
 
 _LOCKED = "This check opens after a first conversation with a professional"
 _NOT_RELEASED = "This check is not available yet"
@@ -90,6 +94,7 @@ async def admin_instruments(_: User = Depends(admin_only)):
             "licence": {"holder": i.licence.holder, "commercial": i.licence.commercial, "terms": i.licence.terms,
                         "cleared": i.licence.cleared, "reference": i.licence.reference},
             "wording_languages": sorted(store.languages(i.id)),
+            "wording_verified": sorted(lang for lang in store.languages(i.id) if store.verified(i.id, lang)),
             "blockers": blockers, "offered": not gate or not blockers,
         })
     return {"gate_enabled": gate, "instruments": out}

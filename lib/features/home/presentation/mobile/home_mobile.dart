@@ -9,6 +9,7 @@ import '../../../../core/session/app_session.dart';
 import '../../../../shared/widgets/widgets.dart';
 import '../../data/home_repository.dart';
 import '../shared/home_cards.dart';
+import '../shared/setup_card.dart';
 import '../../../engage/presentation/shared/engage_cards.dart';
 import '../shared/home_state_picker.dart';
 import '../../../../core/i18n/i18n.dart';
@@ -96,6 +97,7 @@ class HomeMobile extends ConsumerWidget {
                       ),
                     ),
                   ),
+                  const MfRise(index: 1, child: SetupCard()),
                   MfRise(
                     index: 1,
                     child: EngageHomeCards(

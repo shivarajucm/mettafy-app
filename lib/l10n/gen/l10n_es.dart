@@ -7636,6 +7636,43 @@ class L10nEs extends L10n {
   String get onbChapterPlan => 'Tu plan';
 
   @override
+  String get setupCardTitle => 'Haz Mettafy a tu medida';
+
+  @override
+  String get setupCardBody =>
+      'Tres partes breves para que las sugerencias encajen contigo. En el orden que quieras, cuando te venga bien.';
+
+  @override
+  String get setupAboutTime => 'Unos 2 minutos';
+
+  @override
+  String get setupCheckTime => 'Unos 5 minutos';
+
+  @override
+  String get setupRoutineTime => 'Aproximadamente 1 minuto';
+
+  @override
+  String setupProgress(int done, int total) {
+    return '$done de $total hechas';
+  }
+
+  @override
+  String get setupNotNow => 'Ahora no';
+
+  @override
+  String get setupDoneTitle => 'Todo listo';
+
+  @override
+  String get setupDoneBody =>
+      'Mettafy ya se ajusta a lo que le contaste. Puedes cambiar cualquier cosa en Ajustes.';
+
+  @override
+  String get setupGotIt => 'Entendido';
+
+  @override
+  String get setupSaved => 'Guardado. Tus sugerencias ya lo tienen en cuenta.';
+
+  @override
   String get profSlotMorning => 'Mañana';
 
   @override

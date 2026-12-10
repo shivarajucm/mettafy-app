@@ -5,19 +5,24 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../../core/design_system/design_system.dart';
-import '../../../../core/i18n/i18n.dart';
+
 import '../../../../shared/widgets/widgets.dart';
 
-/// The visual layer of the way in (welcome, sign-in, onboarding): the same
-/// night sky as the public website's hero. Everything here is decorative
-/// and quietens when the device asks for reduced motion.
+/// The visual layer of the way in (welcome, sign-in, get started, setup):
+/// a soft "dawn" version of the public website — pale lavender and cyan
+/// light, white frosted cards, slow and gentle motion. Calm by design: no
+/// dark ground, nothing flashing. Everything here is decorative and goes
+/// still when the device asks for reduced motion.
 
-final mfNightTheme = MfTheme.dark();
+final mfStageTheme = MfTheme.light();
 
-const _indigo = Color(0xFF5146E5);
 const _violet = Color(0xFF8065EF);
 const _cyan = Color(0xFF38BDE0);
-const _plum = Color(0xFF3B2F8F);
+const _ground = Color(0xFFF6F7FC);
+// Deeper tones for the orbit lines and sparks, so they read clearly on the
+// pale ground without turning heavy.
+const _orbitCyan = Color(0xFF1E9AC6);
+const _orbitViolet = Color(0xFF6447E2);
 
 /// The signature gradient (buttons, selected options, progress).
 const auroraGradient = LinearGradient(
@@ -38,8 +43,9 @@ void pulseOrb({bool soft = false}) =>
 
 // ── Backdrop ────────────────────────────────────────────────────────────────
 
-/// Midnight ground with drifting aurora light and a faint starfield. On a
-/// pointer device the light leans gently towards the cursor.
+/// Pale ground with slowly drifting pastel light, one soft aurora ribbon, a
+/// faint dot grid (like the website's tech sections) and a few floating
+/// motes. On a pointer device the light leans gently towards the cursor.
 class AuroraBackdrop extends StatefulWidget {
   const AuroraBackdrop({super.key, required this.child});
   final Widget child;
@@ -52,7 +58,7 @@ class _AuroraBackdropState extends State<AuroraBackdrop>
     with SingleTickerProviderStateMixin {
   late final AnimationController _t = AnimationController(
     vsync: this,
-    duration: const Duration(seconds: 36),
+    duration: const Duration(seconds: 48),
   );
   Offset _pointer = Offset.zero;
   Offset _target = Offset.zero;
@@ -121,24 +127,27 @@ class _AuroraPainter extends CustomPainter {
   final Animation<double> t;
   final Offset Function() pointer;
 
+  // Pastel light, like the website's soft sections: lavender, sky, a hint
+  // of peach for warmth.
   static const _blobs = [
-    _Blob(_indigo, .12, .08, .78, 1, 0, 1),
-    _Blob(_violet, .88, .22, .62, 1.4, 2.1, -.8),
-    _Blob(_cyan, .28, .98, .64, .8, 4.2, .6),
-    _Blob(_plum, .92, .92, .58, 1.2, 1.3, -.5),
-    _Blob(_violet, .5, .52, .36, 2, 3.3, 1.2),
+    _Blob(Color(0xFFC9BBFF), .1, .06, .7, 1, 0, 1),
+    _Blob(Color(0xFF9FE6F7), .92, .18, .58, 1.3, 2.1, -.8),
+    _Blob(Color(0xFFE4DCFF), .3, .96, .66, .8, 4.2, .6),
+    _Blob(Color(0xFFFFD6CF), .9, .9, .5, 1.1, 1.3, -.5),
+    _Blob(Color(0xFFB9F0FB), .52, .5, .34, 1.6, 3.3, 1.2),
   ];
-  static const _alpha = [.46, .36, .24, .42, .12];
+  static const _alpha = [.75, .55, .7, .35, .3];
 
-  static final _stars = () {
+  // Slow motes drifting upwards.
+  static final _motes = () {
     final r = math.Random(7);
     return [
-      for (var i = 0; i < 54; i++)
+      for (var i = 0; i < 26; i++)
         (
           Offset(r.nextDouble(), r.nextDouble()),
-          .5 + r.nextDouble() * 1.1,
+          1.2 + r.nextDouble() * 2.2,
           r.nextDouble() * math.pi * 2,
-          1 + r.nextInt(3).toDouble(),
+          .5 + r.nextDouble(),
         ),
     ];
   }();
@@ -147,25 +156,23 @@ class _AuroraPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final v = t.value;
     final p = pointer();
-    final shortest = size.shortestSide;
-    canvas.drawRect(Offset.zero & size, Paint()..color = MfColors.midnight);
+    canvas.drawRect(Offset.zero & size, Paint()..color = _ground);
 
     for (var i = 0; i < _blobs.length; i++) {
       final b = _blobs[i];
       final a = 2 * math.pi * v * b.speed + b.phase;
       final c = Offset(
-        size.width * (b.x + math.sin(a) * .07) + p.dx * 28 * b.depth,
-        size.height * (b.y + math.cos(a * .8) * .06) + p.dy * 22 * b.depth,
+        size.width * (b.x + math.sin(a) * .06) + p.dx * 24 * b.depth,
+        size.height * (b.y + math.cos(a * .8) * .05) + p.dy * 18 * b.depth,
       );
       final radius =
           math.max(size.width, size.height) *
           b.r *
-          (1 + math.sin(a * 1.3) * .05);
+          (1 + math.sin(a * 1.3) * .04);
       canvas.drawCircle(
         c,
         radius,
         Paint()
-          ..blendMode = BlendMode.screen
           ..shader = ui.Gradient.radial(c, radius, [
             b.color.withValues(alpha: _alpha[i]),
             b.color.withValues(alpha: 0),
@@ -173,44 +180,84 @@ class _AuroraPainter extends CustomPainter {
       );
     }
 
-    // A slow diagonal sheen, like light crossing glass.
-    final sweep = (v * 3 % 1) * 1.6 - .3;
+    _ribbon(canvas, size, v, p);
+    _grid(canvas, size, v, p);
+
+    final mote = Paint();
+    var n = 0;
+    for (final (pos, r, ph, speed) in _motes) {
+      final y = (pos.dy - v * speed * 2) % 1;
+      final x = pos.dx + math.sin(2 * math.pi * v * 3 + ph) * .01;
+      final fade = math.sin(math.pi * y); // in at the bottom, out at the top
+      // Mostly violet, every third one sky blue, as on the website.
+      final tone = n++ % 3 == 2 ? _cyan : _violet;
+      final at = Offset(x * size.width - p.dx * 5, y * size.height - p.dy * 5);
+      if (r > 2.6) {
+        // The larger motes carry a soft halo.
+        mote.color = tone.withValues(alpha: .06 * fade);
+        canvas.drawCircle(at, r * 2.6, mote);
+      }
+      mote.color = tone.withValues(alpha: .16 * fade);
+      canvas.drawCircle(at, r, mote);
+    }
+  }
+
+  /// One wide, very soft band of light across the screen, swaying slowly:
+  /// the "aurora", kept pastel so it calms rather than dazzles.
+  void _ribbon(Canvas canvas, Size size, double v, Offset p) {
+    final a = 2 * math.pi * v;
+    final w = size.width, h = size.height;
+    final thick = math.max(w, h) * .22;
+    canvas.save();
+    canvas.translate(
+      w * .5 + p.dx * 14,
+      h * (.42 + math.sin(a) * .04) + p.dy * 10,
+    );
+    canvas.rotate(-.38 + math.sin(a * 2) * .03);
+    final band = Rect.fromCenter(
+      center: Offset.zero,
+      width: math.max(w, h) * 2,
+      height: thick,
+    );
     canvas.drawRect(
-      Offset.zero & size,
+      band,
       Paint()
         ..shader = ui.Gradient.linear(
-          Offset(size.width * (sweep - .3), 0),
-          Offset(size.width * (sweep + .3), size.height),
+          band.topCenter,
+          band.bottomCenter,
           [
-            Colors.white.withValues(alpha: 0),
-            Colors.white.withValues(alpha: .025),
-            Colors.white.withValues(alpha: 0),
+            const Color(0xFFD9CCFF).withValues(alpha: 0),
+            const Color(0xFFD9CCFF).withValues(alpha: .32),
+            const Color(0xFFBDEFFA).withValues(alpha: .26),
+            const Color(0xFFBDEFFA).withValues(alpha: 0),
           ],
-          [0, .5, 1],
+          const [0, .45, .6, 1],
         ),
     );
+    canvas.restore();
+  }
 
-    final star = Paint();
-    for (final (pos, r, ph, k) in _stars) {
-      final tw = .5 + .5 * math.sin(2 * math.pi * v * k * 4 + ph);
-      star.color = Colors.white.withValues(alpha: .08 + .32 * tw);
-      canvas.drawCircle(
-        Offset(pos.dx * size.width - p.dx * 6, pos.dy * size.height - p.dy * 6),
-        r * (shortest < 500 ? .9 : 1),
-        star,
-      );
-    }
-
-    // Vignette keeps text crisp at the edges.
-    canvas.drawRect(
-      Offset.zero & size,
+  /// A faint dot grid that shows only around the upper corner and fades
+  /// out, giving the page a quiet, crafted texture.
+  void _grid(Canvas canvas, Size size, double v, Offset p) {
+    const gap = 26.0;
+    final shift = Offset(p.dx * 4, p.dy * 4);
+    final points = <Offset>[
+      for (var x = gap / 2; x < size.width; x += gap)
+        for (var y = gap / 2; y < size.height; y += gap) Offset(x, y) + shift,
+    ];
+    final focus = Offset(size.width * .78, size.height * .12);
+    canvas.drawPoints(
+      ui.PointMode.points,
+      points,
       Paint()
-        ..shader = ui.Gradient.radial(
-          size.center(Offset.zero),
-          math.max(size.width, size.height) * .75,
-          [Colors.transparent, MfColors.midnight.withValues(alpha: .7)],
-          [.55, 1],
-        ),
+        ..strokeWidth = 1.6
+        ..strokeCap = StrokeCap.round
+        ..shader =
+            ui.Gradient.radial(focus, math.max(size.width, size.height) * .55, [
+              const Color(0xFF6447E2).withValues(alpha: .16),
+              const Color(0xFF6447E2).withValues(alpha: 0),
+            ]),
     );
   }
 
@@ -245,7 +292,7 @@ class _ReactiveOrbState extends State<ReactiveOrb>
     with TickerProviderStateMixin {
   late final AnimationController _beat = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 720),
+    duration: const Duration(milliseconds: 1000),
   );
   late final AnimationController _back = AnimationController(
     vsync: this,
@@ -294,7 +341,7 @@ class _ReactiveOrbState extends State<ReactiveOrb>
       builder: (context, child) {
         final v = _beat.value;
         final k = math.sin(math.pi * v) * (1 - v * .35);
-        final scale = 1 + (_soft ? .035 : .11) * k;
+        final scale = 1 + (_soft ? .025 : .07) * k;
         return SizedBox(
           width: s * 1.9,
           height: s * 1.9,
@@ -309,7 +356,7 @@ class _ReactiveOrbState extends State<ReactiveOrb>
                   shape: BoxShape.circle,
                   boxShadow: [
                     BoxShadow(
-                      color: _violet.withValues(alpha: .45 + .25 * k),
+                      color: _violet.withValues(alpha: .22 + .14 * k),
                       blurRadius: s * (.55 + .2 * k),
                       spreadRadius: s * .04,
                     ),
@@ -407,7 +454,7 @@ class BloomOrb extends StatefulWidget {
 class _BloomOrbState extends State<BloomOrb> with TickerProviderStateMixin {
   late final AnimationController _rings = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 3200),
+    duration: const Duration(milliseconds: 4200),
   );
   late final AnimationController _burst = AnimationController(
     vsync: this,
@@ -421,7 +468,7 @@ class _BloomOrbState extends State<BloomOrb> with TickerProviderStateMixin {
     if (!_rings.isAnimating) _rings.repeat();
     if (_burst.value == 0) {
       _burst.forward();
-      HapticFeedback.mediumImpact();
+      HapticFeedback.lightImpact();
     }
   }
 
@@ -497,10 +544,10 @@ class _BloomPainter extends CustomPainter {
           2.6 * (1 - burst) + .4,
           Paint()
             ..color = Color.lerp(
-              Colors.white,
+              _violet,
               _cyan,
               reach - .7,
-            )!.withValues(alpha: 1 - burst),
+            )!.withValues(alpha: .7 * (1 - burst)),
         );
       }
     }
@@ -521,7 +568,7 @@ class GlassPanel extends StatelessWidget {
     this.radius = 28,
     this.blur = 24,
     this.padding = EdgeInsets.zero,
-    this.fill = .06,
+    this.fill = .72,
   });
 
   final Widget child;
@@ -538,11 +585,11 @@ class GlassPanel extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            Colors.white.withValues(alpha: fill + .03),
-            Colors.white.withValues(alpha: fill * .5),
+            Colors.white.withValues(alpha: (fill + .1).clamp(0, 1)),
+            Colors.white.withValues(alpha: fill),
           ],
         ),
-        border: Border.all(color: Colors.white.withValues(alpha: .11)),
+        border: Border.all(color: Colors.white.withValues(alpha: .9)),
       ),
       child: Padding(padding: padding, child: child),
     );
@@ -627,13 +674,13 @@ class _GlowButtonState extends State<GlowButton>
               gradient: auroraGradient,
               boxShadow: [
                 BoxShadow(
-                  color: _violet.withValues(alpha: s.hovered ? .55 : .32),
-                  blurRadius: s.hovered ? 34 : 24,
+                  color: _violet.withValues(alpha: s.hovered ? .34 : .2),
+                  blurRadius: s.hovered ? 30 : 20,
                   offset: const Offset(0, 10),
                 ),
               ],
               border: s.focused
-                  ? Border.all(color: Colors.white, width: 2)
+                  ? Border.all(color: const Color(0xFF3730A3), width: 2)
                   : null,
             ),
             child: child,
@@ -702,82 +749,66 @@ class AuroraText extends StatelessWidget {
   Widget build(BuildContext context) => ShaderMask(
     blendMode: BlendMode.srcIn,
     shaderCallback: (r) => const LinearGradient(
-      colors: [Colors.white, Color(0xFFD9CFFF), Color(0xFF9FE6F7)],
-      stops: [0, .55, 1],
+      colors: [Color(0xFF3730A3), Color(0xFF5146E5), Color(0xFF8065EF)],
+      stops: [0, .5, 1],
     ).createShader(r),
     child: Text(text, style: style, textAlign: align),
   );
 }
 
-// ── Progress in chapters ────────────────────────────────────────────────────
+// ── Progress ────────────────────────────────────────────────────────────────
 
-/// Onboarding in four chapters instead of "step 7 of 20": the current
-/// chapter's name and four segments that fill as the person goes.
-class ChapterProgress extends StatelessWidget {
-  const ChapterProgress({super.key, required this.step, this.within = 0});
+/// Where the person is in a short flow: its name and a glowing bar split
+/// into one segment per step.
+class FlowProgress extends StatelessWidget {
+  const FlowProgress({
+    super.key,
+    required this.label,
+    required this.steps,
+    required this.at,
+    this.within = 0,
+  });
 
-  /// Board step (2–20).
-  final int step;
+  final String label;
 
-  /// 0–1 progress inside the step (questions of the check).
+  /// Number of steps in the flow, and the current one (0-based).
+  final int steps, at;
+
+  /// 0–1 progress inside the current step (the questions of the check).
   final double within;
-
-  static const _bounds = [(2, 5), (6, 12), (13, 17), (18, 20)];
 
   @override
   Widget build(BuildContext context) {
-    final l = context.l10n;
-    final names = [
-      l.onbChapterAccount,
-      l.onbChapterAboutYou,
-      l.onbChapterCheck,
-      l.onbChapterPlan,
-    ];
-    final current = _bounds.indexWhere((b) => step >= b.$1 && step <= b.$2);
-    final active = current < 0 ? 0 : current;
     double fill(int i) {
-      if (i < active || step >= 20) return 1; // the last step completes it
-      if (i > active) return 0;
-      final (a, b) = _bounds[i];
-      return ((step - a + .5 + within * .5) / (b - a + 1)).clamp(.08, 1.0);
+      if (i < at) return 1;
+      if (i > at) return 0;
+      return (.5 + within * .5).clamp(.08, 1.0);
     }
 
+    final pct = (((at + .5 + within * .5) / steps) * 100).round().clamp(0, 100);
     return Semantics(
-      label: l.onbStepOf(step, 20),
+      label: label,
+      value: '$pct%',
       excludeSemantics: true,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          AnimatedSwitcher(
-            duration: context.motion(const Duration(milliseconds: 320)),
-            transitionBuilder: (child, a) => FadeTransition(
-              opacity: a,
-              child: SlideTransition(
-                position: Tween(
-                  begin: const Offset(0, .4),
-                  end: Offset.zero,
-                ).animate(a),
-                child: child,
-              ),
-            ),
-            child: Text(
-              '${active + 1} · ${names[active]}',
-              key: ValueKey(active),
-              style: context.type.caption.copyWith(
-                color: Colors.white.withValues(alpha: .78),
-                fontWeight: FontWeight.w600,
-                letterSpacing: .2,
-              ),
+          Text(
+            label,
+            style: context.type.caption.copyWith(
+              color: context.mf.tx2,
+              fontWeight: FontWeight.w600,
+              letterSpacing: .2,
             ),
           ),
           const SizedBox(height: 8),
           Row(
             children: [
-              for (var i = 0; i < 4; i++) ...[
-                if (i > 0) const SizedBox(width: 6),
+              for (var i = 0; i < steps; i++) ...[
+                if (i > 0) SizedBox(width: steps > 6 ? 3 : 6),
                 Expanded(
-                  child: _Segment(value: fill(i), active: i == active),
+                  child: _Segment(value: fill(i), active: i == at),
                 ),
               ],
             ],
@@ -798,7 +829,7 @@ class _Segment extends StatelessWidget {
     return Container(
       height: 5,
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: .12),
+        color: const Color(0xFF8065EF).withValues(alpha: .14),
         borderRadius: BorderRadius.circular(3),
       ),
       child: TweenAnimationBuilder<double>(
@@ -815,8 +846,8 @@ class _Segment extends StatelessWidget {
               boxShadow: active
                   ? [
                       BoxShadow(
-                        color: _cyan.withValues(alpha: .55),
-                        blurRadius: 10,
+                        color: _cyan.withValues(alpha: .35),
+                        blurRadius: 8,
                       ),
                     ]
                   : null,
@@ -900,8 +931,8 @@ class _OrbitPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final c = size.center(Offset.zero);
     final orbits = [
-      (rx: r * 1.85, ry: r * .62, tilt: -.32, speed: 1.0, color: _cyan),
-      (rx: r * 1.6, ry: r * .5, tilt: .42, speed: -1.4, color: _violet),
+      (rx: r * 1.85, ry: r * .62, tilt: -.32, speed: 1.0, color: _orbitCyan),
+      (rx: r * 1.6, ry: r * .5, tilt: .42, speed: -1.4, color: _orbitViolet),
     ];
     for (final o in orbits) {
       canvas.save();
@@ -916,14 +947,14 @@ class _OrbitPainter extends CustomPainter {
         rect,
         Paint()
           ..style = PaintingStyle.stroke
-          ..strokeWidth = 1.2
+          ..strokeWidth = 1.5
           ..shader = ui.Gradient.linear(
             rect.centerLeft,
             rect.centerRight,
             [
-              o.color.withValues(alpha: 0),
-              o.color.withValues(alpha: .7),
-              o.color.withValues(alpha: 0),
+              o.color.withValues(alpha: .08),
+              o.color.withValues(alpha: .8),
+              o.color.withValues(alpha: .08),
             ],
             [0, .5, 1],
           ),
@@ -934,13 +965,13 @@ class _OrbitPainter extends CustomPainter {
         // Behind the orb (upper half) the spark dims.
         final front = math.sin(a) > 0;
         final glow = Paint()
-          ..color = o.color.withValues(alpha: front ? .5 : .15)
+          ..color = o.color.withValues(alpha: front ? .55 : .2)
           ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6);
         canvas.drawCircle(p, front ? 5 : 3.5, glow);
         canvas.drawCircle(
           p,
-          front ? 2.4 : 1.6,
-          Paint()..color = Colors.white.withValues(alpha: front ? .95 : .4),
+          front ? 2.8 : 1.9,
+          Paint()..color = o.color.withValues(alpha: front ? 1 : .55),
         );
       }
       canvas.restore();

@@ -52,11 +52,11 @@ class OnboardingSplit extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light,
+      value: SystemUiOverlayStyle.dark,
       child: Theme(
-        data: mfNightTheme,
+        data: mfStageTheme,
         child: Material(
-          color: MfColors.midnight,
+          color: const Color(0xFFF6F7FC),
           child: AuroraBackdrop(
             child: AuroraStage(
               child: LayoutBuilder(
@@ -113,12 +113,12 @@ class _FlowCard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(32),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withValues(alpha: .35),
+                    color: const Color(0xFF3730A3).withValues(alpha: .12),
                     blurRadius: 60,
-                    offset: const Offset(0, 30),
+                    offset: const Offset(0, 24),
                   ),
                   BoxShadow(
-                    color: const Color(0xFF8065EF).withValues(alpha: .18),
+                    color: const Color(0xFF8065EF).withValues(alpha: .08),
                     blurRadius: 80,
                   ),
                 ],
@@ -126,7 +126,7 @@ class _FlowCard extends StatelessWidget {
               child: GlassPanel(
                 radius: 32,
                 blur: 28,
-                fill: .07,
+                fill: .78,
                 child: AuroraStage(
                   card: true,
                   child: MediaQuery.removePadding(
@@ -213,14 +213,36 @@ class _StoryPanel extends StatelessWidget {
                   ),
                   const Spacer(),
                   SizedBox(height: short ? 24 : 40),
-                  Wrap(
-                    spacing: 10,
-                    runSpacing: 10,
-                    children: [
-                      for (final (i, (icon, text)) in story.points.indexed)
-                        MfRise(index: 3 + i, child: _Chip(icon, text)),
-                    ],
-                  ),
+                  if (story.points.isNotEmpty)
+                    MfRise(
+                      index: 3,
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 460),
+                        child: GlassPanel(
+                          radius: 22,
+                          blur: 0,
+                          fill: .62,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 18,
+                            vertical: 8,
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              for (final (i, (icon, text))
+                                  in story.points.indexed) ...[
+                                if (i > 0)
+                                  const Divider(
+                                    height: 1,
+                                    color: Color(0xFFE9E6F8),
+                                  ),
+                                _Point(icon, text),
+                              ],
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
                 ],
               ),
             ),
@@ -231,50 +253,41 @@ class _StoryPanel extends StatelessWidget {
   }
 }
 
-/// A glass pill for a story point; lifts a little under the pointer.
-class _Chip extends StatefulWidget {
-  const _Chip(this.icon, this.text);
+/// One reassurance line in the story panel: a tinted icon and short text.
+class _Point extends StatelessWidget {
+  const _Point(this.icon, this.text);
   final IconData icon;
   final String text;
 
   @override
-  State<_Chip> createState() => _ChipState();
-}
-
-class _ChipState extends State<_Chip> {
-  bool _hover = false;
-
-  @override
   Widget build(BuildContext context) {
     final c = context.mf;
-    return MouseRegion(
-      onEnter: (_) => setState(() => _hover = true),
-      onExit: (_) => setState(() => _hover = false),
-      child: AnimatedSlide(
-        offset: Offset(0, _hover ? -.08 : 0),
-        duration: context.motion(const Duration(milliseconds: 200)),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 320),
-          child: GlassPanel(
-            radius: 999,
-            blur: 0,
-            fill: _hover ? .1 : .06,
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                MfIcon(widget.icon, size: 18, color: c.cy),
-                const SizedBox(width: 10),
-                Flexible(
-                  child: Text(
-                    widget.text,
-                    style: context.type.bodySmall.copyWith(color: c.tx),
-                  ),
-                ),
-              ],
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 10),
+      child: Row(
+        children: [
+          Container(
+            width: 32,
+            height: 32,
+            decoration: const BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [Color(0xFFEDE9FF), Color(0xFFE2F6FC)],
+              ),
+            ),
+            alignment: Alignment.center,
+            child: MfIcon(icon, size: 17, color: c.pri),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Text(
+              text,
+              style: context.type.bodySmall.copyWith(color: c.tx),
             ),
           ),
-        ),
+        ],
       ),
     );
   }

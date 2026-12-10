@@ -235,5 +235,16 @@
   "onbChapterAccount": "الحساب",
   "onbChapterAboutYou": "عنك",
   "onbChapterCheck": "التقييم",
-  "onbChapterPlan": "خطتك"
+  "onbChapterPlan": "خطتك",
+  "setupCardTitle": "اجعل Mettafy خاصًا بك",
+  "setupCardBody": "ثلاثة أجزاء قصيرة لتناسبك الاقتراحات. بأي ترتيب، ومتى ما ناسبك.",
+  "setupAboutTime": "حوالي دقيقتين",
+  "setupCheckTime": "حوالي 5 دقائق",
+  "setupRoutineTime": "حوالي دقيقة واحدة",
+  "setupProgress": "اكتمل {done} من {total}",
+  "setupNotNow": "ليس الآن",
+  "setupDoneTitle": "كل شيء جاهز",
+  "setupDoneBody": "أصبح Mettafy الآن مناسبًا لما أخبرته به. يمكنك تغيير أي شيء من الإعدادات.",
+  "setupGotIt": "حسنًا",
+  "setupSaved": "تم الحفظ. اقتراحاتك تستخدم هذا الآن."
 }

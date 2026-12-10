@@ -12,6 +12,7 @@ import '../../../../shared/widgets/widgets.dart';
 import '../../data/home_repository.dart';
 import '../../../engage/presentation/shared/engage_cards.dart';
 import '../shared/home_cards.dart';
+import '../shared/setup_card.dart';
 import '../shared/home_state_picker.dart';
 import '../../../../core/i18n/i18n.dart';
 import '../../../../core/flags/build_flags.dart';
@@ -68,6 +69,7 @@ class HomeWeb extends ConsumerWidget {
                 ],
               ),
             ),
+            const MfRise(index: 1, child: SetupCard(wide: true)),
             const SizedBox(height: 24),
             MfRise(
               index: 1,

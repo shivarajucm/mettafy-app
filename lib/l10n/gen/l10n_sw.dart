@@ -7621,6 +7621,44 @@ class L10nSw extends L10n {
   String get onbChapterPlan => 'Mpango wako';
 
   @override
+  String get setupCardTitle => 'Fanya Mettafy iwe yako';
+
+  @override
+  String get setupCardBody =>
+      'Sehemu tatu fupi ili mapendekezo yakufae. Kwa mpangilio wowote, wakati unaokufaa.';
+
+  @override
+  String get setupAboutTime => 'Takriban dakika 2';
+
+  @override
+  String get setupCheckTime => 'Takriban dakika 5';
+
+  @override
+  String get setupRoutineTime => 'Takriban dakika 1';
+
+  @override
+  String setupProgress(int done, int total) {
+    return '$done kati ya $total zimekamilika';
+  }
+
+  @override
+  String get setupNotNow => 'Si sasa';
+
+  @override
+  String get setupDoneTitle => 'Kila kitu kiko tayari';
+
+  @override
+  String get setupDoneBody =>
+      'Mettafy sasa inaendana na ulichoieleza. Unaweza kubadilisha chochote kwenye Mipangilio.';
+
+  @override
+  String get setupGotIt => 'Sawa';
+
+  @override
+  String get setupSaved =>
+      'Imehifadhiwa. Mapendekezo yako sasa yanatumia hili.';
+
+  @override
   String get profSlotMorning => 'Asubuhi';
 
   @override

@@ -393,4 +393,75 @@ def test_readiness_report_lists_every_check():
 
     lines, ok = readiness.report()
     assert not ok and all(any(ln.startswith(i.id) for ln in lines) for i in R.ALL)
-    assert readiness.main(["--strict"]) == 1
+    assert readiness.main(["--strict"], load=False) == 1
+
+
+# ── Wording in the database (assessment_wording) ────────────────────────────
+def _row(ins, language="en", verified_by=None, **over):
+    from types import SimpleNamespace
+
+    d = _wording(ins, **over)
+    return SimpleNamespace(instrument_id=ins.id, language=language, instrument_version=d["instrument_version"],
+                           source=d["source"], attribution=d["attribution"], stem=d.get("stem"),
+                           items=d["items"], scale=d.get("scale"), item_options=d.get("item_options", {}),
+                           verified_by=verified_by)
+
+
+def test_database_rows_load_win_over_files_and_need_verifying(tmp_path):
+    (tmp_path / "phq9").mkdir()
+    (tmp_path / "phq9" / "en.json").write_text(json.dumps(_wording(R.PHQ9, stem="File stem")), encoding="utf-8")
+    rows = [_row(R.PHQ9, stem="Row stem"),
+            _row(R.GAD7, verified_by="Dr Test, clinical lead"),
+            _row(R.BRS, instrument_version="2025.1"),  # an earlier version: kept, not shown
+            _row(R.WHO5, items=["too few"])]
+    store = WordingStore(tmp_path, rows)
+    assert store.get("phq9", "en").stem == "Row stem" and store.get("phq9", "en").origin == "db"
+    assert not store.verified("phq9", "en") and store.verified("gad7", "en")
+    assert store.get("brs", "en") is None and store.errors == ["db who5/en: items: expected 5, found 1"]
+    wording.set_store(store)
+    try:
+        assert "wording_not_verified" in wording.release_blockers(R.PHQ9)
+        assert "wording_not_verified" not in wording.release_blockers(R.GAD7)
+    finally:
+        wording.set_store(None)
+
+
+async def test_public_domain_wording_ships_with_the_migrations_unverified(db):
+    store = await wording.load(db)
+    try:
+        for iid in ("phq9", "gad7", "pcptsd5"):
+            w = store.get(iid, "en")
+            assert w is not None and w.origin == "db" and not w.verified and w.attribution
+        assert store.get("phq9", "en").items[0] == "Little interest or pleasure in doing things"
+        assert store.get("gad7", "en").items[0] == "Feeling nervous, anxious or on edge"
+        assert store.get("pcptsd5", "en").items[0].endswith("Have you ever experienced this kind of event?")
+        # Licensed questionnaires are never written into source control.
+        for iid in ("pss10", "isi", "asrs", "mdq"):
+            assert store.get(iid, "en") is None or store.get(iid, "en").origin == "file"
+    finally:
+        wording.set_store(None)
+
+
+async def test_admin_import_clears_verification_when_the_text_changes(db):
+    from app.modules.assessment.wording_admin import save
+
+    row, changed = await save(db, "brs", "en", _wording(R.BRS))
+    assert changed
+    row.verified_by = "Dr Test, clinical lead"
+    _, changed = await save(db, "brs", "en", _wording(R.BRS))
+    assert not changed and row.verified_by == "Dr Test, clinical lead"
+    _, changed = await save(db, "brs", "en", _wording(R.BRS, stem="Edited stem"))
+    assert changed and row.verified_by is None
+    with pytest.raises(WordingError):
+        await save(db, "brs", "en", _wording(R.BRS, items=["one"]))
+    await db.rollback()
+
+
+async def test_api_serves_database_wording(client, make_user, db):
+    wording.set_store(None)
+    await wording.load(db)
+    _, h = await make_user()
+    phq = (await client.get("/assessment/instruments/phq9", headers=h)).json()
+    assert phq["wording_loaded"] and phq["stem"].startswith("Over the last 2 weeks")
+    assert phq["items"][8]["safety"] and phq["items"][9]["ask_if_any"] and not phq["items"][9]["scored"]
+    assert [o["label"] for o in phq["items"][9]["options"]][0] == "Not difficult at all"

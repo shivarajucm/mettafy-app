@@ -7615,6 +7615,44 @@ class L10nTe extends L10n {
   String get onbChapterPlan => 'మీ ప్రణాళిక';
 
   @override
+  String get setupCardTitle => 'Mettafyని మీదిగా చేసుకోండి';
+
+  @override
+  String get setupCardBody =>
+      'మూడు చిన్న భాగాలు, సూచనలు మీకు సరిపోయేలా. ఏ క్రమంలోనైనా, వీలైనప్పుడు చేయండి.';
+
+  @override
+  String get setupAboutTime => 'సుమారు 2 నిమిషాలు';
+
+  @override
+  String get setupCheckTime => 'సుమారు 5 నిమిషాలు';
+
+  @override
+  String get setupRoutineTime => 'సుమారు 1 నిమిషం';
+
+  @override
+  String setupProgress(int done, int total) {
+    return '$totalలో $done పూర్తయ్యాయి';
+  }
+
+  @override
+  String get setupNotNow => 'ఇప్పుడు కాదు';
+
+  @override
+  String get setupDoneTitle => 'అంతా సిద్ధం';
+
+  @override
+  String get setupDoneBody =>
+      'మీరు చెప్పిన దానికి తగ్గట్టుగా Mettafy ఇప్పుడు ఉంది. సెట్టింగ్స్‌లో ఎప్పుడైనా మార్చవచ్చు.';
+
+  @override
+  String get setupGotIt => 'సరే';
+
+  @override
+  String get setupSaved =>
+      'సేవ్ అయింది. మీ సూచనలు ఇప్పుడు దీన్ని ఉపయోగిస్తాయి.';
+
+  @override
   String get profSlotMorning => 'ఉదయం';
 
   @override
