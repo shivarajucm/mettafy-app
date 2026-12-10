@@ -231,5 +231,9 @@
   "onbDoneTitleShort": "Todo listo",
   "onbDoneTitle": "Todo listo, {name}",
   "onbDoneBody": "Tu rutina empieza hoy, y tu acompañante está aquí cuando quieras hablar.",
-  "onbGoHome": "Ir al inicio"
+  "onbGoHome": "Ir al inicio",
+  "onbChapterAccount": "Cuenta",
+  "onbChapterAboutYou": "Sobre ti",
+  "onbChapterCheck": "Chequeo",
+  "onbChapterPlan": "Tu plan"
 }

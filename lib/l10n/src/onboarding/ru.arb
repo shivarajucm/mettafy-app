@@ -231,5 +231,9 @@
   "onbDoneTitleShort": "Можно начинать",
   "onbDoneTitle": "Можно начинать, {name}",
   "onbDoneBody": "Ваш распорядок начинается сегодня, а собеседник рядом, когда захочется поговорить.",
-  "onbGoHome": "На главную"
+  "onbGoHome": "На главную",
+  "onbChapterAccount": "Аккаунт",
+  "onbChapterAboutYou": "О вас",
+  "onbChapterCheck": "Проверка",
+  "onbChapterPlan": "Ваш план"
 }

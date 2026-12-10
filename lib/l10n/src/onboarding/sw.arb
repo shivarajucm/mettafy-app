@@ -231,5 +231,9 @@
   "onbDoneTitleShort": "Uko tayari",
   "onbDoneTitle": "Uko tayari, {name}",
   "onbDoneBody": "Utaratibu wako unaanza leo, na mwenzako yuko hapa wakati wowote unapotaka kuzungumza.",
-  "onbGoHome": "Nenda Nyumbani"
+  "onbGoHome": "Nenda Nyumbani",
+  "onbChapterAccount": "Akaunti",
+  "onbChapterAboutYou": "Kukuhusu",
+  "onbChapterCheck": "Tathmini",
+  "onbChapterPlan": "Mpango wako"
 }

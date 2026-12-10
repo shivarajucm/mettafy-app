@@ -231,5 +231,9 @@
   "onbDoneTitleShort": "你已准备好了",
   "onbDoneTitle": "你已准备好了，{name}",
   "onbDoneBody": "你的计划从今天开始，想聊天时，AI 伙伴随时都在。",
-  "onbGoHome": "前往首页"
+  "onbGoHome": "前往首页",
+  "onbChapterAccount": "账户",
+  "onbChapterAboutYou": "关于你",
+  "onbChapterCheck": "自我检查",
+  "onbChapterPlan": "你的计划"
 }

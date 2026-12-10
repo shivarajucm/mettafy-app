@@ -231,5 +231,9 @@
   "onbDoneTitleShort": "ನೀವು ಸಿದ್ಧರಿದ್ದೀರಿ",
   "onbDoneTitle": "ನೀವು ಸಿದ್ಧರಿದ್ದೀರಿ, {name}",
   "onbDoneBody": "ನಿಮ್ಮ ದಿನಚರಿ ಇಂದಿನಿಂದ ಆರಂಭ, ಮತ್ತು ನೀವು ಮಾತನಾಡಬೇಕೆನಿಸಿದಾಗಲೆಲ್ಲಾ ಒಡನಾಡಿ ಇಲ್ಲಿದೆ.",
-  "onbGoHome": "ಹೋಮ್‌ಗೆ ಹೋಗಿ"
+  "onbGoHome": "ಹೋಮ್‌ಗೆ ಹೋಗಿ",
+  "onbChapterAccount": "ಖಾತೆ",
+  "onbChapterAboutYou": "ನಿಮ್ಮ ಬಗ್ಗೆ",
+  "onbChapterCheck": "ಪರಿಶೀಲನೆ",
+  "onbChapterPlan": "ನಿಮ್ಮ ಯೋಜನೆ"
 }

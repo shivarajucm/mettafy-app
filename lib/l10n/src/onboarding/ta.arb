@@ -231,5 +231,9 @@
   "onbDoneTitleShort": "நீங்கள் தயார்",
   "onbDoneTitle": "நீங்கள் தயார், {name}",
   "onbDoneBody": "உங்கள் வழக்கம் இன்று தொடங்குகிறது, நீங்கள் பேச விரும்பும்போதெல்லாம் துணை இங்கே இருக்கும்.",
-  "onbGoHome": "முகப்புக்குச் செல்"
+  "onbGoHome": "முகப்புக்குச் செல்",
+  "onbChapterAccount": "கணக்கு",
+  "onbChapterAboutYou": "உங்களைப் பற்றி",
+  "onbChapterCheck": "சரிபார்ப்பு",
+  "onbChapterPlan": "உங்கள் திட்டம்"
 }

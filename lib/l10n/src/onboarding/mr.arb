@@ -231,5 +231,9 @@
   "onbDoneTitleShort": "तुम्ही तयार आहात",
   "onbDoneTitle": "तुम्ही तयार आहात, {name}",
   "onbDoneBody": "तुमचा दिनक्रम आजपासून सुरू होतो, आणि तुम्हाला बोलायचे असेल तेव्हा साथी इथे आहे.",
-  "onbGoHome": "होमवर जा"
+  "onbGoHome": "होमवर जा",
+  "onbChapterAccount": "खाते",
+  "onbChapterAboutYou": "तुमच्याबद्दल",
+  "onbChapterCheck": "तपासणी",
+  "onbChapterPlan": "तुमची योजना"
 }

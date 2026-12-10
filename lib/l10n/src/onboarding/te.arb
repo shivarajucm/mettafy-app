@@ -231,5 +231,9 @@
   "onbDoneTitleShort": "మీరు సిద్ధంగా ఉన్నారు",
   "onbDoneTitle": "{name}, మీరు సిద్ధంగా ఉన్నారు",
   "onbDoneBody": "మీ దినచర్య ఈ రోజే మొదలవుతుంది, మీరు మాట్లాడాలనుకున్నప్పుడల్లా తోడు ఇక్కడే ఉంటుంది.",
-  "onbGoHome": "హోమ్‌కు వెళ్లండి"
+  "onbGoHome": "హోమ్‌కు వెళ్లండి",
+  "onbChapterAccount": "ఖాతా",
+  "onbChapterAboutYou": "మీ గురించి",
+  "onbChapterCheck": "చెక్-ఇన్",
+  "onbChapterPlan": "మీ ప్రణాళిక"
 }

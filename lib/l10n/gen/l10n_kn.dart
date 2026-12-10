@@ -7601,6 +7601,18 @@ class L10nKn extends L10n {
   String get onbGoHome => 'ಹೋಮ್‌ಗೆ ಹೋಗಿ';
 
   @override
+  String get onbChapterAccount => 'ಖಾತೆ';
+
+  @override
+  String get onbChapterAboutYou => 'ನಿಮ್ಮ ಬಗ್ಗೆ';
+
+  @override
+  String get onbChapterCheck => 'ಪರಿಶೀಲನೆ';
+
+  @override
+  String get onbChapterPlan => 'ನಿಮ್ಮ ಯೋಜನೆ';
+
+  @override
   String get profSlotMorning => 'ಬೆಳಿಗ್ಗೆ';
 
   @override

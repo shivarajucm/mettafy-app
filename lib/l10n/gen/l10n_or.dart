@@ -7594,6 +7594,18 @@ class L10nOr extends L10n {
   String get onbGoHome => 'ହୋମ୍‌କୁ ଯାଆନ୍ତୁ';
 
   @override
+  String get onbChapterAccount => 'ଆକାଉଣ୍ଟ';
+
+  @override
+  String get onbChapterAboutYou => 'ଆପଣଙ୍କ ବିଷୟରେ';
+
+  @override
+  String get onbChapterCheck => 'ଯାଞ୍ଚ';
+
+  @override
+  String get onbChapterPlan => 'ଆପଣଙ୍କ ଯୋଜନା';
+
+  @override
   String get profSlotMorning => 'ସକାଳ';
 
   @override

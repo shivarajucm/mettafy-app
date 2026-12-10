@@ -7574,6 +7574,18 @@ class L10nUr extends L10n {
   String get onbGoHome => 'ہوم پر جائیں';
 
   @override
+  String get onbChapterAccount => 'اکاؤنٹ';
+
+  @override
+  String get onbChapterAboutYou => 'آپ کے بارے میں';
+
+  @override
+  String get onbChapterCheck => 'جائزہ';
+
+  @override
+  String get onbChapterPlan => 'آپ کا منصوبہ';
+
+  @override
   String get profSlotMorning => 'صبح';
 
   @override

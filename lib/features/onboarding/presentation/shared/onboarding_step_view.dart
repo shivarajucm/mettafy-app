@@ -17,6 +17,7 @@ import '../../../assessment/presentation/shared/assess_widgets.dart'
     show DomainBands;
 import '../../data/onboarding_repository.dart';
 import '../../data/onboarding_steps.dart';
+import 'aurora.dart';
 import 'onboarding_parts.dart';
 import '../../../../core/i18n/i18n.dart';
 
@@ -41,15 +42,14 @@ class OnboardingStepView extends ConsumerWidget {
     final children = <Widget>[];
     final footer = <Widget>[];
     Object key = st.step;
+    var within = 0.0;
 
     Widget cta({
       String? label,
       VoidCallback? onPressed,
       bool loading = false,
-    }) => MfButton(
+    }) => StepCta(
       label: label ?? def.cta,
-      size: MfButtonSize.large,
-      expand: true,
       loading: loading,
       onPressed: onPressed ?? n.next,
     );
@@ -75,7 +75,16 @@ class OnboardingStepView extends ConsumerWidget {
             ),
           );
         }
-        children.add(const _AccountForm());
+        children.add(
+          ShakeOnChange(
+            trigger:
+                st.accountError ??
+                st.nameError ??
+                st.emailError ??
+                st.passwordError,
+            child: const _AccountForm(),
+          ),
+        );
         footer
           ..add(cta(loading: st.busy, onPressed: n.createAccount))
           ..add(alt(l.onbHaveAccount, () => context.go(Routes.signIn)));
@@ -111,7 +120,7 @@ class OnboardingStepView extends ConsumerWidget {
             Text(
               l.onbConsentNeeded,
               textAlign: TextAlign.center,
-              style: context.type.caption.copyWith(color: context.mf.tx2),
+              style: context.type.caption.copyWith(color: MfColors.dark.tx2),
             ),
           );
           footer.add(
@@ -133,6 +142,7 @@ class OnboardingStepView extends ConsumerWidget {
         final options = ins.optionsFor(q);
         final a = st.answerFor(q);
         key = 'q$q';
+        within = q / total;
         children
           ..add(
             StepHeading(
@@ -151,6 +161,7 @@ class OnboardingStepView extends ConsumerWidget {
               ],
               selected: [for (final o in options) o.value == a],
               multi: false,
+              icons: false,
               onTap: (i) => n.answer(options[i].value),
             ),
           );
@@ -186,7 +197,9 @@ class OnboardingStepView extends ConsumerWidget {
         final record = st.checkRecord;
         if (record != null && record.result.domains.isNotEmpty) {
           children.add(
-            MfCard(
+            GlassPanel(
+              radius: 18,
+              blur: 0,
               padding: const EdgeInsets.all(16),
               child: DomainBands(domains: record.result.domains),
             ),
@@ -254,8 +267,8 @@ class OnboardingStepView extends ConsumerWidget {
         children
           ..add(
             const Padding(
-              padding: EdgeInsetsDirectional.only(top: 40),
-              child: Center(child: HaloOrb()),
+              padding: EdgeInsetsDirectional.only(top: 8),
+              child: Center(child: HaloOrb(size: 112)),
             ),
           )
           ..add(
@@ -266,10 +279,8 @@ class OnboardingStepView extends ConsumerWidget {
             ),
           );
         footer.add(
-          MfButton(
+          StepCta(
             label: l.onbGoHome,
-            size: MfButtonSize.large,
-            expand: true,
             loading: st.busy,
             onPressed: () async {
               // Comfort choices from step 5: larger text, reduce motion,
@@ -314,6 +325,10 @@ class OnboardingStepView extends ConsumerWidget {
 
     return OnboardingFrame(
       step: st.step,
+      within: within,
+      orb:
+          st.step != OnboardingSteps.analysing &&
+          st.step != OnboardingSteps.done,
       onBack: n.canGoBack ? back : null,
       onSkip: def.skippable ? n.skip : null,
       contentKey: key,
@@ -393,7 +408,10 @@ class _AccountForm extends ConsumerWidget {
             hint: l.onbFirstNameHint,
             initialValue: st.firstName,
             error: st.nameError,
-            onChanged: n.setFirstName,
+            onChanged: (v) {
+              pulseOrb(soft: true);
+              n.setFirstName(v);
+            },
             textInputAction: TextInputAction.next,
             autofillHints: const [AutofillHints.givenName],
           ),
@@ -403,7 +421,10 @@ class _AccountForm extends ConsumerWidget {
             hint: l.onbEmailHint,
             initialValue: st.email,
             error: st.emailError,
-            onChanged: n.setEmail,
+            onChanged: (v) {
+              pulseOrb(soft: true);
+              n.setEmail(v);
+            },
             keyboardType: TextInputType.emailAddress,
             textInputAction: TextInputAction.next,
             autofillHints: const [AutofillHints.email],
@@ -416,11 +437,16 @@ class _AccountForm extends ConsumerWidget {
             obscure: true,
             helper: l.onbPasswordHelper,
             error: st.passwordError,
-            onChanged: n.setPassword,
+            onChanged: (v) {
+              pulseOrb(soft: true);
+              n.setPassword(v);
+            },
             textInputAction: TextInputAction.done,
             onSubmitted: (_) => n.createAccount(),
             autofillHints: const [AutofillHints.newPassword],
           ),
+          const SizedBox(height: 10),
+          PasswordMeter(st.password),
         ],
       ),
     );
@@ -446,7 +472,9 @@ class _AccessPrefs extends ConsumerWidget {
           style: context.type.bodySmall.copyWith(color: context.mf.tx2),
         ),
         const SizedBox(height: 8),
-        MfCard(
+        GlassPanel(
+          radius: 18,
+          blur: 0,
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
           child: Column(
             children: [
@@ -476,7 +504,9 @@ class _MediaConsentCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final on = ref.watch(onboardingProvider.select((s) => s.mediaConsent));
     final c = context.mf;
-    return MfCard(
+    return GlassPanel(
+      radius: 18,
+      blur: 0,
       padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -530,7 +560,7 @@ class _AnalysingState extends ConsumerState<_Analysing> {
       child: Column(
         children: [
           ExcludeSemantics(
-            child: MfOrb(
+            child: ReactiveOrb(
               size: 120,
               state: ready ? MfOrbState.idle : MfOrbState.thinking,
             ),
@@ -552,6 +582,7 @@ class _AnalysingState extends ConsumerState<_Analysing> {
             ),
           ),
           const SizedBox(height: 20),
+          const SizedBox(height: 8),
           SizedBox(
             width: 200,
             child: TweenAnimationBuilder<double>(
@@ -579,13 +610,12 @@ class _Underage extends ConsumerWidget {
     final l = context.l10n;
     return OnboardingFrame(
       step: OnboardingSteps.age,
+      orb: false,
       onBack: onBack,
       contentKey: 'underage',
       footer: [
-        MfButton(
+        StepCta(
           label: l.onbUnderageBackToStart,
-          size: MfButtonSize.large,
-          expand: true,
           onPressed: () {
             // Step 2 already created the account; don't stay signed in.
             ref.read(sessionProvider.notifier).signOut();

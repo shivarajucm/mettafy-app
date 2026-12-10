@@ -7582,6 +7582,18 @@ class L10nEn extends L10n {
   String get onbGoHome => 'Go to Home';
 
   @override
+  String get onbChapterAccount => 'Account';
+
+  @override
+  String get onbChapterAboutYou => 'About you';
+
+  @override
+  String get onbChapterCheck => 'Check-in';
+
+  @override
+  String get onbChapterPlan => 'Your plan';
+
+  @override
   String get profSlotMorning => 'Morning';
 
   @override

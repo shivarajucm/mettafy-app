@@ -12863,6 +12863,30 @@ abstract class L10n {
   /// **'Go to Home'**
   String get onbGoHome;
 
+  /// Onboarding progress chapter name (one of four).
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get onbChapterAccount;
+
+  /// Onboarding progress chapter name (one of four).
+  ///
+  /// In en, this message translates to:
+  /// **'About you'**
+  String get onbChapterAboutYou;
+
+  /// Onboarding progress chapter name (one of four).
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in'**
+  String get onbChapterCheck;
+
+  /// Onboarding progress chapter name (one of four).
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan'**
+  String get onbChapterPlan;
+
   /// Reminder time slot name
   ///
   /// In en, this message translates to:

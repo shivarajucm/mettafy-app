@@ -231,5 +231,9 @@
   "onbDoneTitleShort": "ଆପଣ ପ୍ରସ୍ତୁତ",
   "onbDoneTitle": "ଆପଣ ପ୍ରସ୍ତୁତ, {name}",
   "onbDoneBody": "ଆପଣଙ୍କ ରୁଟିନ୍ ଆଜି ଆରମ୍ଭ ହେଉଛି, ଏବଂ ଯେତେବେଳେ ଆପଣ କଥା ହେବାକୁ ଚାହିଁବେ ସାଥୀ ଏଠାରେ ଅଛି।",
-  "onbGoHome": "ହୋମ୍‌କୁ ଯାଆନ୍ତୁ"
+  "onbGoHome": "ହୋମ୍‌କୁ ଯାଆନ୍ତୁ",
+  "onbChapterAccount": "ଆକାଉଣ୍ଟ",
+  "onbChapterAboutYou": "ଆପଣଙ୍କ ବିଷୟରେ",
+  "onbChapterCheck": "ଯାଞ୍ଚ",
+  "onbChapterPlan": "ଆପଣଙ୍କ ଯୋଜନା"
 }

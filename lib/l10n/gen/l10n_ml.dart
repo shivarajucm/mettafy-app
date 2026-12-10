@@ -7684,6 +7684,18 @@ class L10nMl extends L10n {
   String get onbGoHome => 'ഹോമിലേക്ക് പോകുക';
 
   @override
+  String get onbChapterAccount => 'അക്കൗണ്ട്';
+
+  @override
+  String get onbChapterAboutYou => 'നിങ്ങളെക്കുറിച്ച്';
+
+  @override
+  String get onbChapterCheck => 'പരിശോധന';
+
+  @override
+  String get onbChapterPlan => 'നിങ്ങളുടെ പദ്ധതി';
+
+  @override
   String get profSlotMorning => 'രാവിലെ';
 
   @override

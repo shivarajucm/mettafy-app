@@ -231,5 +231,9 @@
   "onbDoneTitleShort": "আপনি তৈরি",
   "onbDoneTitle": "আপনি তৈরি, {name}",
   "onbDoneBody": "আপনার রুটিন আজ থেকেই শুরু, আর আপনি যখনই কথা বলতে চাইবেন সঙ্গী এখানে আছে।",
-  "onbGoHome": "হোমে যান"
+  "onbGoHome": "হোমে যান",
+  "onbChapterAccount": "অ্যাকাউন্ট",
+  "onbChapterAboutYou": "আপনার সম্পর্কে",
+  "onbChapterCheck": "চেক-ইন",
+  "onbChapterPlan": "আপনার পরিকল্পনা"
 }
