@@ -748,21 +748,21 @@ List<CompanionTopic> get companionTopics => [
   ),
 ];
 
-/// Quick replies above the composer change with the conversation.
+/// Quick replies above the composer change with the conversation and with
+/// the app language. They are tapped and sent as the person's own words, so
+/// they must never lag behind a language change (the reply would come back
+/// in the new language while the chip was still in the old one).
 final suggestedPromptsProvider = Provider<List<String>>((ref) {
   final chat = ref.watch(companionChatProvider);
+  final l = lookupL10n(ref.watch(languageProvider).locale);
   if (chat.isEmpty) {
     return [
-      l10n.compPromptCantSwitchOff,
-      l10n.compPromptPlanTomorrow,
-      l10n.compPromptFeelingLow,
+      l.compPromptCantSwitchOff,
+      l.compPromptPlanTomorrow,
+      l.compPromptFeelingLow,
     ];
   }
-  return [
-    l10n.compPromptTellMore,
-    l10n.compPromptGuideMe,
-    l10n.compPromptSomethingElse,
-  ];
+  return [l.compPromptTellMore, l.compPromptGuideMe, l.compPromptSomethingElse];
 });
 
 // ── Guided reflection ──────────────────────────────────────────────────────

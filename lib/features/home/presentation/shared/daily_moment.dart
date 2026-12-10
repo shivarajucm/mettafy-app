@@ -47,6 +47,7 @@ class HomeMoment {
 }
 
 final homeMomentProvider = Provider<HomeMoment>((ref) {
+  ref.watch(languageProvider); // "why" is written in the app language
   final tier = ref.watch(moodTierProvider);
   final open = [
     for (final r in ref.watch(todayRoutineProvider))
