@@ -14,6 +14,7 @@ import '../../data/interpretation.dart';
 import '../../domain/assessment_models.dart';
 import '../shared/assess_preview_picker.dart';
 import '../shared/assess_widgets.dart';
+import '../shared/engine/pathway_parts.dart';
 import '../../../../core/flags/build_flags.dart';
 
 /// WEB / Assessments — the phone centre unfolded: checks on the left,
@@ -52,7 +53,8 @@ class AssessCentreWeb extends ConsumerWidget {
           SuggestedCheckCard(suggestion: suggestion, wide: true),
           const SizedBox(height: 16),
         ],
-        const SizedBox(height: 8),
+        const GuidedAssessmentsSection(columns: 2),
+        const SizedBox(height: 24),
         MfSectionHeader(l.assessByAreaHeader),
         const SizedBox(height: 12),
         MfAutoGrid(

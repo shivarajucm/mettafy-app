@@ -42,6 +42,7 @@ class MfButton extends StatelessWidget {
     this.icon,
     this.trailingIcon,
     this.expand = false,
+    this.minWidth = 0,
     this.loading = false,
     this.semanticLabel,
   });
@@ -54,6 +55,7 @@ class MfButton extends StatelessWidget {
     this.icon,
     this.trailingIcon,
     this.expand = false,
+    this.minWidth = 0,
     this.loading = false,
     this.semanticLabel,
   }) : variant = MfButtonVariant.secondary;
@@ -66,6 +68,7 @@ class MfButton extends StatelessWidget {
     this.icon,
     this.trailingIcon,
     this.expand = false,
+    this.minWidth = 0,
     this.loading = false,
     this.semanticLabel,
   }) : variant = MfButtonVariant.soft;
@@ -78,6 +81,7 @@ class MfButton extends StatelessWidget {
     this.icon,
     this.trailingIcon,
     this.expand = false,
+    this.minWidth = 0,
     this.loading = false,
     this.semanticLabel,
   }) : variant = MfButtonVariant.ghost;
@@ -89,6 +93,10 @@ class MfButton extends StatelessWidget {
   final IconData? icon;
   final IconData? trailingIcon;
   final bool expand;
+
+  /// Wide layouts: a calmer, less stubby button that still sizes to longer
+  /// labels. The label stays centred.
+  final double minWidth;
   final bool loading;
   final String? semanticLabel;
 
@@ -170,13 +178,15 @@ class MfButton extends StatelessWidget {
         return AnimatedContainer(
           duration: MfMotion.component,
           curve: MfMotion.standard,
-          constraints: BoxConstraints(minHeight: h),
+          constraints: BoxConstraints(minHeight: h, minWidth: minWidth),
           padding: EdgeInsets.symmetric(horizontal: px),
           decoration: BoxDecoration(
             color: fill,
             borderRadius: BorderRadius.circular(r),
             border: Border.all(color: border),
           ),
+          // Not for minWidth: an aligned container fills its parent. The
+          // label is centred inside the minimum width already.
           alignment: expand ? Alignment.center : null,
           child: child,
         );
@@ -185,6 +195,7 @@ class MfButton extends StatelessWidget {
           ? SizedBox(
               height: h,
               child: Center(
+                widthFactor: expand ? null : 1,
                 child: SizedBox.square(
                   dimension: 18,
                   child: CircularProgressIndicator(

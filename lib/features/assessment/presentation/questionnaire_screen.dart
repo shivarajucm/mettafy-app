@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../app/router/routes.dart';
 import '../../../core/api/api_client.dart';
@@ -11,6 +12,7 @@ import '../../../core/i18n/i18n.dart';
 import '../../../core/responsive/breakpoints.dart';
 import '../../../shared/widgets/widgets.dart';
 import '../data/assessment_repository.dart';
+import '../data/engine_api.dart';
 import '../domain/assessment_models.dart';
 import 'instrument_intro_screen.dart';
 import 'shared/assess_widgets.dart';
@@ -24,6 +26,10 @@ enum _Phase { question, safety, processing }
 /// layout that centres at 640 px on wide screens.
 ///
 /// Design-review query `?demo=safety|expired|processing` opens those states.
+///
+/// `?run=<id>&task=<key>`: a step of a guided assessment. Consent was given
+/// for the whole assessment, so the check starts at once, and the result is
+/// handed to the assessment before returning to it.
 class QuestionnaireScreen extends ConsumerStatefulWidget {
   const QuestionnaireScreen({super.key, required this.id});
 
@@ -40,6 +46,9 @@ class _QuestionnaireScreenState extends ConsumerState<QuestionnaireScreen> {
   String? _recordId;
   Timer? _timer;
   bool _demoApplied = false;
+  String? _runId;
+  String? _taskKey;
+  bool _autoStarting = false;
 
   String get id => widget.id;
 
@@ -48,6 +57,9 @@ class _QuestionnaireScreenState extends ConsumerState<QuestionnaireScreen> {
     super.didChangeDependencies();
     if (_demoApplied) return;
     _demoApplied = true;
+    final qp = GoRouterState.of(context).uri.queryParameters;
+    _runId = qp['run'];
+    _taskKey = qp['task'];
     final demo = designPreviews
         ? GoRouterState.of(context).uri.queryParameters['demo']
         : null;
@@ -145,8 +157,41 @@ class _QuestionnaireScreenState extends ConsumerState<QuestionnaireScreen> {
     _timer?.cancel();
     final r = _recordId;
     if (r == null) return; // still working it out
+    if (_runId != null && _taskKey != null) {
+      _backToRun(r);
+      return;
+    }
     context.go('${Routes.result(id)}?record=$r');
   }
+
+  /// Hands the saved result to the guided assessment, then returns to it.
+  Future<void> _backToRun(String resultId) async {
+    try {
+      await ref
+          .read(engineApiProvider)
+          .questionnaire(_runId!, _taskKey!, resultId);
+    } on ApiException catch (e) {
+      if (mounted) showMfToast(context, e.message);
+    }
+    if (mounted) context.go(Routes.run(_runId!));
+  }
+
+  /// Inside a guided assessment there is no separate intro: start the check.
+  void _autoStart() {
+    if (_autoStarting) return;
+    _autoStarting = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      try {
+        await _sessions.start(id);
+      } on ApiException catch (e) {
+        if (!mounted) return;
+        showMfToast(context, e.message);
+        context.go(Routes.run(_runId!));
+      }
+    });
+  }
+
+  String get _exitRoute => _runId != null ? Routes.run(_runId!) : Routes.assess;
 
   Future<void> _pause() async {
     final s = _session;
@@ -163,7 +208,7 @@ class _QuestionnaireScreenState extends ConsumerState<QuestionnaireScreen> {
         } else {
           unawaited(_guard(_sessions.discard(id)));
         }
-        context.go(Routes.assess);
+        context.go(_exitRoute);
       case PauseChoice.discard:
         final ok = await showMfConfirm(
           context,
@@ -180,7 +225,7 @@ class _QuestionnaireScreenState extends ConsumerState<QuestionnaireScreen> {
             if (mounted) showMfToast(context, e.message);
             return;
           }
-          if (mounted) context.go(Routes.assess);
+          if (mounted) context.go(_exitRoute);
         }
       case PauseChoice.keepGoing || null:
         break;
@@ -217,7 +262,12 @@ class _QuestionnaireScreenState extends ConsumerState<QuestionnaireScreen> {
         : null;
     final saved = sessions[id];
     if (saved == null && _phase == _Phase.question && demo == null) {
-      // Consent comes first: no session means the details screen.
+      // Consent comes first: no session means the details screen (a guided
+      // assessment already asked for it).
+      if (status.sessionsLoaded && _runId != null) {
+        _autoStart();
+        return const _Loading();
+      }
       if (status.sessionsLoaded) return InstrumentIntroScreen(id: id);
       if (status.error != null && !status.offline) {
         return _LoadProblem(
@@ -304,16 +354,32 @@ class _QuestionnaireScreenState extends ConsumerState<QuestionnaireScreen> {
                   : null,
             ),
             const SizedBox(width: 8),
-            Expanded(
-              child: MfButton(
+            // Phones: a full-width thumb target. Wide screens: sized to the
+            // label at the end of the row, like the rest of the web app.
+            if (wide) const Spacer(),
+            if (wide)
+              MfButton(
                 label: last
                     ? context.l10n.assessSeeMyResult
                     : context.l10n.assessNext,
                 size: MfButtonSize.large,
-                expand: true,
+                trailingIcon: last ? null : Symbols.arrow_forward,
+                minWidth: 200,
                 onPressed: selected == null ? null : () => _advance(ins, index),
+              )
+            else
+              Expanded(
+                child: MfButton(
+                  label: last
+                      ? context.l10n.assessSeeMyResult
+                      : context.l10n.assessNext,
+                  size: MfButtonSize.large,
+                  expand: true,
+                  onPressed: selected == null
+                      ? null
+                      : () => _advance(ins, index),
+                ),
               ),
-            ),
           ],
         );
         body = Column(

@@ -26,8 +26,9 @@ def seq(*v):
 # ── Registry ────────────────────────────────────────────────────────────────
 def test_registry_ids_and_shape():
     assert [i.id for i in registry.ALL] == [
-        "wellbeing", "phq9", "gad7", "pss10", "isi", "brs", "ucla3", "who5", "asrs", "pcptsd5", "mdq"]
-    assert [len(i.items) for i in registry.ALL] == [16, 10, 8, 10, 7, 6, 3, 5, 6, 6, 15]
+        "wellbeing", "phq9", "gad7", "pss10", "isi", "brs", "ucla3", "who5", "dass21", "k10", "asrs", "pcptsd5",
+        "mdq"]
+    assert [len(i.items) for i in registry.ALL] == [16, 10, 8, 10, 7, 6, 3, 5, 21, 10, 6, 6, 15]
     for i in registry.FOCUSED:
         assert i.locked and i.count == len(i.items) and i.method != "bands"
     # Licensed wording never ships: placeholder only.
@@ -228,7 +229,7 @@ async def _start(client, h, iid, **extra):
 async def test_instruments_catalogue(client, make_user):
     _, h = await make_user()
     r = (await client.get("/assessment/instruments", headers=h)).json()
-    assert r["catalogue"] == ["phq9", "gad7", "pss10", "isi", "brs", "ucla3", "who5"]
+    assert r["catalogue"] == ["phq9", "gad7", "pss10", "isi", "brs", "ucla3", "who5", "dass21", "k10"]
     locked = {i["id"] for i in r["instruments"] if i["locked"]}
     assert locked == {"asrs", "pcptsd5", "mdq"}
     phq = (await client.get("/assessment/instruments/phq9", headers=h)).json()

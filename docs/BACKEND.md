@@ -115,9 +115,25 @@ and applies any new migration to the live database immediately.
   `price_consultation(db, user_id, list_fee_inr, start=None)`,
   `refund_reference(db, purpose, reference, actor)`. Import it optionally:
   care and insights must keep working without it.
+- **What Pro adds** (the list the plan page shows is `billing.PERKS`):
+  - 15% off consultations, paid from the platform fee.
+  - The 3-month insights view and quarterly report.
+  - In-depth assessments: the Focus and memory and Full picture pathways,
+    and the `comprehensive` ("In depth") mode of every pathway
+    (`engine_router.PRO_MODES`). Standard modes and the questionnaires
+    stay free.
+  - Guided programmes past day 1 (`engage.service.FREE_DAYS`). Locked
+    days keep their titles, but their content is withheld, and Home and
+    reminders never show a day the member can't open.
+  - Premium practice sessions (`wellness.catalog.PREMIUM`): the longer
+    yoga, meditation and sleep sessions. Breathing, grounding, short
+    sessions and the sessions the free wind-down uses stay free. Free
+    routines never pick a premium session.
 - **Never gated:** crisis and safety resources, check-ins, existing
-  appointments, `/privacy/*`. A gated feature returns
-  `402 {"detail": "...", "upgrade": true}`; the app shows an upgrade card.
+  appointments, `/privacy/*`. A gated feature returns 402. The app
+  explains it with `showProSheet` (`billing/presentation/pro_benefits.dart`),
+  which says what Pro adds, what stays free and the price, and always
+  offers "Not now". There are no countdowns, no scarcity and no guilt.
 - **Payments.** Razorpay test mode when `RAZORPAY_KEY_ID/SECRET` are set
   (`rzp_live_` keys are refused outside production), otherwise demo orders
   labelled "Demo payment — no money moves". Signatures and webhooks are
@@ -141,6 +157,10 @@ and applies any new migration to the live database immediately.
   stops the others. Run once by hand: `python -m app.jobs [--dry-run]`, or
   `POST /api/billing/admin/jobs/run`. New periodic work goes here, and must be
   idempotent (the API reloads in development, which triggers extra runs).
+
+## Guided assessments (assessment engine)
+
+Guided assessments are multi-step runs that combine questionnaires, games, a listening task and, if the person opts in, voice and video. They are built from versioned blueprints with a rules DSL. Recordings are stored privately in Cloudinary (`CLOUDINARY_URL`, required in production) or in `backend/storage/` in development. A worker in the API process, using a Postgres job queue, measures each recording and then deletes it. See [ASSESSMENT_ENGINE.md](ASSESSMENT_ENGINE.md).
 
 ## Video consultations (Cloudflare Realtime)
 

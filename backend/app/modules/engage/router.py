@@ -86,13 +86,18 @@ async def reflection(day: date | None = None, user: User = Depends(consumer_only
     return await S.reflection(db, user, _day(day, user), language_for(user), trends=trends)
 
 
+PRO_PROGRAMME = ("The rest of this programme comes with Mettafy Pro. Day 1 is free, and what you did there "
+                 "stays with you.")
+
+
 @router.get("/programmes")
 async def programmes(day: date | None = None, user: User = Depends(consumer_only),
                      db: AsyncSession = Depends(get_db)):
     e = await S.active_enrolment(db, user.id)
     why = await S.recommendations(db, user, _day(day, user))
+    pro = await S.is_pro(db, user.id)
     items = [S.programme_out(p, e if e and e.programme == p.id else None, recommended=why.get(p.id),
-                             include_days=False) for p in P.ALL if P.offered(p)]
+                             include_days=False, pro=pro) for p in P.ALL if P.offered(p)]
     items.sort(key=lambda x: (x["enrolment"] is None, {"check": 0, "goal": 1}.get(x["recommended_because"], 2)))
     return {"items": items, "active": e.programme if e else None}
 
@@ -118,7 +123,7 @@ async def _latest(db: AsyncSession, user: User, programme_id: str):
 async def programme(programme_id: str, user: User = Depends(consumer_only), db: AsyncSession = Depends(get_db)):
     p = _offered_or_404(programme_id)
     e = await _latest(db, user, p.id)
-    return S.programme_out(p, e if e and e.status != "left" else None)
+    return S.programme_out(p, e if e and e.status != "left" else None, pro=await S.is_pro(db, user.id))
 
 
 @router.post("/programmes/{programme_id}/start")
@@ -132,13 +137,13 @@ async def start(programme_id: str, day: date | None = None, user: User = Depends
     current = await S.active_enrolment(db, user.id)
     if current is not None:
         if current.programme == p.id:
-            return S.programme_out(p, current)
+            return S.programme_out(p, current, pro=await S.is_pro(db, user.id))
         current.status = "left"
         await db.flush()
     e = Enrolment(user_id=user.id, programme=p.id, version=p.version, started_on=_day(day, user), done=[])
     db.add(e)
     await db.commit()
-    return S.programme_out(p, e)
+    return S.programme_out(p, e, pro=await S.is_pro(db, user.id))
 
 
 class DayDone(BaseModel):
@@ -155,12 +160,15 @@ async def day_done(programme_id: str, body: DayDone, user: User = Depends(consum
         raise HTTPException(409, "Start the programme first")
     if body.day > p.length:
         raise HTTPException(422, "No such day")
+    pro = await S.is_pro(db, user.id)
+    if S.day_locked(body.day, pro):
+        raise HTTPException(402, PRO_PROGRAMME)
     try:
         await S.complete_day(db, user, e, body.day, _day(body.on, user))
     except ValueError as err:
         raise HTTPException(409, str(err)) from err
     await db.commit()
-    return S.programme_out(p, e)
+    return S.programme_out(p, e, pro=pro)
 
 
 @router.post("/programmes/{programme_id}/leave")
@@ -171,4 +179,4 @@ async def leave(programme_id: str, user: User = Depends(consumer_only), db: Asyn
     if e is not None and e.programme == p.id:
         e.status = "left"
         await db.commit()
-    return S.programme_out(p, None)
+    return S.programme_out(p, None, pro=await S.is_pro(db, user.id))

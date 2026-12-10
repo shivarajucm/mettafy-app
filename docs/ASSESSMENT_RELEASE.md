@@ -11,6 +11,8 @@ docker compose exec api python -m app.modules.assessment.readiness           # s
 docker compose exec api python -m app.modules.assessment.readiness --strict  # exit 1 if any is blocked (CI / deploy)
 ```
 
+Guided assessments (pathways) are released through their own gate: clinical reviewer approval, then publishing in the admin. They also offer a questionnaire step only when that check has cleared the gates below. See [ASSESSMENT_ENGINE.md](ASSESSMENT_ENGINE.md).
+
 ## 1. Licence (legal)
 
 Every third-party questionnaire has a `Licence` record in

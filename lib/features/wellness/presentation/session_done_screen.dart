@@ -283,10 +283,7 @@ class _FeelNowCardState extends ConsumerState<_FeelNowCard> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Semantics(
-            header: true,
-            child: Text(l.wellFeelNow, style: t.section),
-          ),
+          Semantics(header: true, child: Text(l.wellFeelNow, style: t.section)),
           if (b != null) ...[
             const SizedBox(height: 4),
             Text(
@@ -309,7 +306,10 @@ class _FeelNowCardState extends ConsumerState<_FeelNowCard> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           if (title != null)
-                            Text(title, style: t.cardTitle.copyWith(color: c.deep)),
+                            Text(
+                              title,
+                              style: t.cardTitle.copyWith(color: c.deep),
+                            ),
                           Text(body, style: t.bodySmall.copyWith(color: c.tx2)),
                           if (low) ...[
                             const SizedBox(height: 8),

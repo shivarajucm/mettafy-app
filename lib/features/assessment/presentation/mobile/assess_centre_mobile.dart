@@ -10,6 +10,7 @@ import '../../../../shared/widgets/widgets.dart';
 import '../../data/assessment_repository.dart';
 import '../shared/assess_preview_picker.dart';
 import '../shared/assess_widgets.dart';
+import '../shared/engine/pathway_parts.dart';
 import '../../../../core/flags/build_flags.dart';
 
 /// MOB / Assessment / Centre — in-progress check first, a suggestion that
@@ -37,6 +38,7 @@ class AssessCentreMobile extends ConsumerWidget {
         if (ref.watch(instrumentProvider(s.instrumentId)) case final ins?)
           ResumeCheckCard(instrument: ins, session: s),
       if (suggestion != null) SuggestedCheckCard(suggestion: suggestion),
+      const GuidedAssessmentsSection(),
       Padding(
         padding: const EdgeInsetsDirectional.only(top: 4),
         child: Semantics(

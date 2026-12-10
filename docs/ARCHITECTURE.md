@@ -110,6 +110,16 @@ Enter/Space, hover), so keyboard and screen-reader support come for free.
 * Professionals only see what the person shared; admins never see note or
   conversation bodies.
 
+### Guided assessments
+
+These screens live in `lib/features/assessment/presentation/`:
+
+- `pathway_screen.dart` (overview)
+- `run_screen.dart` (the guided flow: one responsive layout, like the questionnaire)
+- `run_report_screen.dart`
+
+The overview and report have `mobile/` and `web/` layouts. The task widgets, recorders and report parts are shared, in `shared/engine/`. The server sends each task's stimuli and scores the raw events the app sends back. The app never scores anything itself. See `docs/ASSESSMENT_ENGINE.md`.
+
 ## State and data
 
 Riverpod 3 (`Notifier` / `NotifierProvider` / `Provider`). Each feature owns

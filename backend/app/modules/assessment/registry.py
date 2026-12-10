@@ -104,7 +104,11 @@ class Instrument:
     higher_is_better: bool = False
     review_at: int | None = None  # difficulty score at which a professional review is suggested
     report: str = "total"  # total | mean | percent
-    method: str = "bands"  # bands | pcptsd5 | mdq | asrs
+    method: str = "bands"  # bands | subscales | pcptsd5 | mdq | asrs
+    # method "subscales" (DASS-21): (area, typical up to, mild up to, review
+    # at), on the published subscale score (item sum × `multiplier`).
+    subscales: tuple[tuple[str, int, int, int], ...] = ()
+    multiplier: int = 1
     positive_at: int | None = None  # rule methods: count needed for a positive screen
     version: str = "2026.1"
     scoring_version: str = "v1.2"
@@ -208,6 +212,15 @@ _ASRS_LICENCE = Licence(
 _PCPTSD_LICENCE = Licence(
     holder="U.S. Department of Veterans Affairs, National Center for PTSD", commercial="free",
     terms="U.S. government work, understood to be in the public domain. Confirm and cite the source.")
+_DASS_LICENCE = Licence(
+    holder="Lovibond & Lovibond (1995), Psychology Foundation of Australia / UNSW", commercial="free",
+    terms=("Published as public domain: the questionnaire and scoring key may be copied without permission. "
+           "Confirm that a paid app may present it, use the official English wording and translations listed "
+           "on the DASS website, and cite the source."))
+_K10_LICENCE = Licence(
+    holder="Ronald C. Kessler (Harvard Medical School)", commercial="free",
+    terms=("Published for free use with citation through the Harvard NCS site. Confirm commercial digital use "
+           "with the rights holder; the Australian score ranges used here are from Andrews & Slade (2001)."))
 _MDQ_LICENCE = Licence(
     holder="Robert M. A. Hirschfeld et al. (2000)", commercial="permission",
     terms="Copyrighted. Confirm whether commercial digital use needs permission from the rights holder.")
@@ -405,6 +418,80 @@ WHO5 = Instrument(
     ),
 )
 
+SOMETIMES4 = _o(("Did not apply to me at all", 0), ("Applied to me to some degree", 1),
+                ("Applied to me a considerable degree", 2), ("Applied to me very much", 3))
+TIME5 = _o(("None of the time", 1), ("A little of the time", 2), ("Some of the time", 3),
+           ("Most of the time", 4), ("All of the time", 5))
+
+
+def _d(topic: str, area: str) -> Item:
+    return Item(text=LICENSED_TEXT, topic=topic, domain=area)
+
+
+DASS21 = Instrument(
+    id="dass21", title="Mood, worry and stress check", short_title="Mood, worry & stress", area="stress",
+    code="DASS-21", minutes=5, timeframe="Past week", stem="Over the past week",
+    summary=("Three short scales in one: low mood, worry and physical tension, and stress. Each gets its own "
+             "range, so you can see which one has been weighing on you most."),
+    concern="low mood, worry and stress",
+    why="A widely used measure that looks at mood, worry and stress side by side.",
+    # Published scoring: each subscale is the sum of its 7 items × 2 (0–42).
+    # Ranges (Lovibond & Lovibond 1995): normal / mild / moderate and above.
+    # Moderate or above is "elevated"; severe or above suggests a review.
+    scale=SOMETIMES4, method="subscales", multiplier=2, scoring_version="v1.0", interpretation_version="v1.0",
+    subscales=(("mood", 9, 13, 21), ("anxiety", 7, 9, 15), ("stress", 14, 18, 26)),
+    licence=_DASS_LICENCE,
+    items=(
+        _d("Finding it hard to wind down", "stress"),
+        _d("Noticing a dry mouth", "anxiety"),
+        _d("Not being able to feel anything positive", "mood"),
+        _d("Breathing difficulty without physical exertion", "anxiety"),
+        _d("Finding it hard to get started on things", "mood"),
+        _d("Over-reacting to situations", "stress"),
+        _d("Trembling, for example in the hands", "anxiety"),
+        _d("Using a lot of nervous energy", "stress"),
+        _d("Worrying about situations where you might panic", "anxiety"),
+        _d("Feeling there was nothing to look forward to", "mood"),
+        _d("Getting agitated", "stress"),
+        _d("Finding it difficult to relax", "stress"),
+        _d("Feeling down-hearted and blue", "mood"),
+        _d("Being intolerant of interruptions", "stress"),
+        _d("Feeling close to panic", "anxiety"),
+        _d("Not being able to become enthusiastic about anything", "mood"),
+        _d("Feeling you were not worth much as a person", "mood"),
+        _d("Feeling rather touchy", "stress"),
+        _d("Being aware of your heartbeat without exertion", "anxiety"),
+        _d("Feeling scared without any good reason", "anxiety"),
+        _d("Feeling that life was meaningless", "mood"),
+    ),
+)
+
+K10 = Instrument(
+    id="k10", title="Distress check", area="stress", code="K10", minutes=3,
+    timeframe="Past four weeks", stem="During the last 30 days",
+    summary=("Ten questions about how often you have felt tired, nervous, hopeless, restless or low in the last "
+             "month. It gives a range of how much distress you have been carrying."),
+    concern="psychological distress",
+    why="A widely used, brief measure of general psychological distress.",
+    # Total 10–50 (Andrews & Slade 2001): 10–15 low, 16–21 moderate, 22–29
+    # high, 30–50 very high. High or very high is "elevated"; very high
+    # suggests a professional review.
+    scale=TIME5, cuts=(15, 21), review_at=30, scoring_version="v1.0", interpretation_version="v1.0",
+    licence=_K10_LICENCE,
+    items=(
+        _l("Feeling tired out for no good reason"),
+        _l("Feeling nervous"),
+        _l("Feeling so nervous that nothing could calm you down"),
+        _l("Feeling hopeless"),
+        _l("Feeling restless or fidgety"),
+        _l("Feeling so restless you could not sit still"),
+        _l("Feeling depressed"),
+        _l("Feeling that everything was an effort"),
+        _l("Feeling so sad that nothing could cheer you up"),
+        _l("Feeling worthless"),
+    ),
+)
+
 # ── Focused screenings: open after a first conversation with a professional ─
 ASRS = Instrument(
     id="asrs", title="Attention check", area="focused", code="ASRS v1.1 Part A", minutes=3,
@@ -472,7 +559,7 @@ MDQ = Instrument(
 )
 
 # Catalogue order in the assessment centre ("By area").
-CATALOGUE = (PHQ9, GAD7, PSS10, ISI, BRS, UCLA3, WHO5)
+CATALOGUE = (PHQ9, GAD7, PSS10, ISI, BRS, UCLA3, WHO5, DASS21, K10)
 FOCUSED = (ASRS, PCPTSD5, MDQ)
 ALL = (WELLBEING, *CATALOGUE, *FOCUSED)
 BY_ID = {i.id: i for i in ALL}

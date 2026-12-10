@@ -82,3 +82,6 @@ backend/licensed/*
 # Local editor files
 *.code-workspace
 Thumbs.db
+
+# Private assessment media in development (CLOUDINARY_URL empty)
+backend/storage/

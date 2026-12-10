@@ -64,6 +64,25 @@ class Settings(BaseSettings):
     licensed_text_dir: str = "/srv/licensed"
     assessment_release_gate: bool | None = None
 
+    # Assessment media (app/core/storage.py): people's recordings and the
+    # approved stimulus library. CLOUDINARY_URL =
+    # cloudinary://<api_key>:<api_secret>@<cloud_name>; empty = private files
+    # under STORAGE_DIR (development). Everything on Cloudinary is uploaded as
+    # "authenticated" (no public URL) under CLOUDINARY_FOLDER.
+    cloudinary_url: str = ""
+    cloudinary_folder: str = "mettafy"
+    storage_dir: str = "/srv/storage"
+    # Raw recordings are deleted once processed unless the person chose to
+    # keep them; kept ones are deleted after this many days.
+    recording_keep_days: int = 7
+    # Media processing worker (assessment/processing.py): polls the job
+    # table this often. 0 switches it off (jobs then run on the hourly loop).
+    assessment_worker_seconds: int = 5
+    # Speech-to-text for the speech tasks: "none" (timing and voice
+    # measurements only) or "faster_whisper" (needs requirements-speech.txt).
+    transcribe_backend: str = "none"
+    whisper_model: str = "small"
+
     # 'Ask Mettafy' on the public website (app/modules/site). Questions are
     # matched to published facts by keywords plus embeddings (fast on CPU).
     # Writing the answer with the chat model is off by default: on a CPU it
@@ -109,6 +128,9 @@ class Settings(BaseSettings):
         if not self.cf_realtime_app_id.strip() or not self.cf_realtime_app_token.strip():
             p.append("CF_REALTIME_APP_ID and CF_REALTIME_APP_TOKEN are required: without them "
                      "video sessions with professionals are only simulated")
+        if not self.cloudinary_url.strip().startswith("cloudinary://"):
+            p.append("CLOUDINARY_URL is required: without it assessment recordings and stimuli are "
+                     "kept on the server's own disk")
         return p
 
 
