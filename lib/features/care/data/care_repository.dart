@@ -1337,6 +1337,7 @@ final carePlanDataProvider =
     );
 
 final carePlanProvider = Provider<CarePlan?>((ref) {
+  ref.watch(languageProvider); // its labels are written in the app language
   final p = ref.watch(carePlanDataProvider).value;
   if (p == null) return null;
   final review = p.reviewOn ?? p.updated.add(const Duration(days: 28));

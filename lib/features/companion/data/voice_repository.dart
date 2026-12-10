@@ -146,7 +146,9 @@ class VoiceNotifier extends Notifier<VoiceState> {
   @override
   VoiceState build() {
     ref.onDispose(_stopAll);
-    return VoiceState(transcript: [VoiceLine(false, l10n.compVoiceGreeting)]);
+    // The greeting follows the app language (a new language starts afresh).
+    final l = lookupL10n(ref.watch(languageProvider).locale);
+    return VoiceState(transcript: [VoiceLine(false, l.compVoiceGreeting)]);
   }
 
   void _stopAll() {
