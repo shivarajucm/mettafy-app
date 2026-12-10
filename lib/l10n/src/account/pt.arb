@@ -1,0 +1,7 @@
+{
+  "accountRestoreTitle": "Restaurar sua conta?",
+  "accountRestoreBody": "Esta conta foi excluída. Tudo o que havia nela está guardado com segurança e pode voltar agora, do jeito que você deixou.",
+  "accountRestoreAction": "Restaurar minha conta",
+  "accountRestoreNotNow": "Agora não",
+  "accountRestoreDeclined": "Sua conta continuará excluída. Para apagá-la definitivamente, fale conosco."
+}

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600&display=block" rel="stylesheet">
+<style>
+/* Phone status bar drawn above the app capture (shoot_app.py). 390 x 47 pt. */
+html,body{margin:0;width:390px;height:47px;overflow:hidden;background:#F5F6FB}
+.sb{height:47px;display:flex;align-items:center;justify-content:space-between;padding:4px 34px 0 44px;box-sizing:border-box;font:600 16px/1 Inter,sans-serif;color:#171A2B}
+.r{display:flex;gap:6px;align-items:center}
+svg{display:block}
+</style></head><body>
+<div class="sb"><span id="t">7:30</span><span class="r">
+<svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg>
+<svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.5 10.4 8.9a3.4 3.4 0 0 0-4.8 0Z M3.3 6.6a6.5 6.5 0 0 1 9.4 0l1.5-1.6a8.7 8.7 0 0 0-12.4 0Z M.2 3.4a11 11 0 0 1 15.6 0L16 3.2 14.6 1.7A13 13 0 0 0 1.4 1.7L0 3.2Z" fill="currentColor"/></svg>
+<svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="9" rx="2" fill="currentColor"/><path d="M25 4.5v4a2 2 0 0 0 0-4Z" fill="currentColor" opacity=".45"/></svg>
+</span></div>
+<script>
+const q=new URLSearchParams(location.search);
+if(q.get('t')) document.getElementById('t').textContent=q.get('t');
+if(q.get('bg')) document.body.style.background='#'+q.get('bg');
+</script>
+</body></html>

@@ -1,0 +1,113 @@
+{
+  "safetyEmergencyServicesName": "Emergency services",
+  "@safetyEmergencyServicesName": {
+    "description": "CRISIS/SAFETY COPY (Help now): name of India's 112 emergency line. Keep the meaning exact; needs native-speaker review with mental-health experience."
+  },
+  "safetyEmergencyServicesDetail": "If you are in danger now, or might act on thoughts of harming yourself.",
+  "@safetyEmergencyServicesDetail": {
+    "description": "CRISIS/SAFETY COPY (Help now): when to call 112. Keep the meaning exact; needs native-speaker review with mental-health experience."
+  },
+  "safetyCrisisLineDetail": "Free, confidential support from trained counsellors, run by the Government of India. Talk in your own language.",
+  "@safetyCrisisLineDetail": {
+    "description": "CRISIS/SAFETY COPY (Help now): describes the Tele-MANAS 14416 helpline. Keep the meaning exact; needs native-speaker review with mental-health experience."
+  },
+  "safetyCallNumber": "Call {number}",
+  "@safetyCallNumber": {
+    "description": "CRISIS/SAFETY COPY (Help now): button that phones a crisis number. Number stays as is. Needs native-speaker review.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "safetyTrustedMessage": "I am not okay right now and I could use some company. Can you call me or come over?",
+  "@safetyTrustedMessage": {
+    "description": "CRISIS/SAFETY COPY (Help now): a message the person copies and sends to someone they trust, written in their own voice. Keep it plain and natural; needs native-speaker review with mental-health experience."
+  },
+  "safetyCrisisTitle": "You are not alone",
+  "@safetyCrisisTitle": {
+    "description": "CRISIS/SAFETY COPY (Help now): page heading. Keep the meaning exact; needs native-speaker review with mental-health experience."
+  },
+  "safetyCrisisIntro": "If things feel like too much right now, reach out to a person. You do not need the right words, and you do not have to explain everything.",
+  "@safetyCrisisIntro": {
+    "description": "CRISIS/SAFETY COPY (Help now): opening reassurance. Keep the meaning exact; needs native-speaker review with mental-health experience."
+  },
+  "safetyCrisisHeader": "Help now",
+  "@safetyCrisisHeader": {
+    "description": "CRISIS/SAFETY COPY: name of the crisis-support screen, shown in its top bar. Needs native-speaker review."
+  },
+  "safetyCrisisClose": "Close help now",
+  "@safetyCrisisClose": {
+    "description": "CRISIS/SAFETY COPY: screen-reader label of the close button on the crisis screen. Needs native-speaker review."
+  },
+  "safetyNumberSemantics": "Number {digits}",
+  "@safetyNumberSemantics": {
+    "description": "CRISIS/SAFETY COPY: screen-reader label for a phone number, read digit by digit (digits are separated by spaces). Needs native-speaker review.",
+    "placeholders": {
+      "digits": {
+        "type": "String"
+      }
+    }
+  },
+  "safetyCallSemantics": "{action}, {name}",
+  "@safetyCallSemantics": {
+    "description": "CRISIS/SAFETY COPY: screen-reader label of the call button, e.g. \"Call 112, Emergency services\". Needs native-speaker review.",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "safetyTrustedTitle": "Talk to someone you trust",
+  "@safetyTrustedTitle": {
+    "description": "CRISIS/SAFETY COPY (Help now): card heading. Keep the meaning exact; needs native-speaker review with mental-health experience."
+  },
+  "safetyTrustedBody": "A friend, a family member, a neighbour or a colleague. Ask them to call you or to stay with you for a while.",
+  "@safetyTrustedBody": {
+    "description": "CRISIS/SAFETY COPY (Help now). Keep the meaning exact; needs native-speaker review with mental-health experience."
+  },
+  "safetyTrustedEyebrow": "YOU COULD SEND",
+  "@safetyTrustedEyebrow": {
+    "description": "CRISIS/SAFETY COPY (Help now): small uppercase label above the message to send. Needs native-speaker review."
+  },
+  "safetyQuoted": "“{text}”",
+  "@safetyQuoted": {
+    "description": "Wraps a quoted message in the quotation marks your language uses.",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "safetyTrustedCopy": "Copy this message",
+  "@safetyTrustedCopy": {
+    "description": "CRISIS/SAFETY COPY (Help now): button. Needs native-speaker review."
+  },
+  "safetyTrustedCopied": "Message copied. Paste it into any chat.",
+  "@safetyTrustedCopied": {
+    "description": "CRISIS/SAFETY COPY (Help now): toast after copying. Needs native-speaker review."
+  },
+  "safetyGroundTitle": "Ground yourself for a moment",
+  "@safetyGroundTitle": {
+    "description": "CRISIS/SAFETY COPY (Help now): grounding exercise card title. Keep the meaning exact; needs native-speaker review with mental-health experience."
+  },
+  "safetyGroundBody": "Five things you can see, four you can hear, three you can touch. 3 min, eyes open.",
+  "@safetyGroundBody": {
+    "description": "CRISIS/SAFETY COPY (Help now): grounding exercise summary. Keep the meaning exact; needs native-speaker review with mental-health experience."
+  },
+  "safetyGroundSemantics": "Ground yourself for a moment. Five senses, 3 minutes.",
+  "@safetyGroundSemantics": {
+    "description": "CRISIS/SAFETY COPY (Help now): screen-reader label of the grounding card. Needs native-speaker review."
+  },
+  "safetyNoteFree": "Help now is free for everyone, on every plan. It never needs a subscription.",
+  "@safetyNoteFree": {
+    "description": "CRISIS/SAFETY COPY (Help now). Keep the meaning exact; needs native-speaker review."
+  },
+  "safetyNoteNotEmergency": "Mettafy is not an emergency service and does not monitor conversations. Outside India, call your local emergency number.",
+  "@safetyNoteNotEmergency": {
+    "description": "CRISIS/SAFETY COPY (Help now): important disclaimer. Do not translate \"Mettafy\". Keep the meaning exact; needs native-speaker review with mental-health experience."
+  }
+}

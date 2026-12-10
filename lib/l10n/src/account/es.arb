@@ -1,0 +1,7 @@
+{
+  "accountRestoreTitle": "¿Recuperar tu cuenta?",
+  "accountRestoreBody": "Esta cuenta se eliminó. Todo lo que contenía se guarda de forma segura y puede volver ahora, tal como lo dejaste.",
+  "accountRestoreAction": "Recuperar mi cuenta",
+  "accountRestoreNotNow": "Ahora no",
+  "accountRestoreDeclined": "Tu cuenta seguirá eliminada. Para borrarla para siempre, contáctanos."
+}

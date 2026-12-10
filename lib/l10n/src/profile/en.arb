@@ -1,0 +1,1136 @@
+{
+  "profSlotMorning": "Morning",
+  "@profSlotMorning": {
+    "description": "Reminder time slot name"
+  },
+  "profSlotMorningDetail": "Gentle stretch and a check-in",
+  "profSlotMidday": "Midday",
+  "@profSlotMidday": {
+    "description": "Reminder time slot name"
+  },
+  "profSlotMiddayDetail": "A short breathing reset",
+  "profSlotEvening": "Evening",
+  "@profSlotEvening": {
+    "description": "Reminder time slot name"
+  },
+  "profSlotEveningDetail": "How was today?",
+  "profSlotWindDown": "Wind-down",
+  "@profSlotWindDown": {
+    "description": "Reminder time slot name, before sleep"
+  },
+  "profSlotWindDownDetail": "Body scan for sleep",
+  "profTopicAppointments": "Appointment reminders",
+  "profTopicAppointmentsDetail": "The day before and 10 minutes before",
+  "profTopicResults": "Results ready",
+  "profTopicResultsDetail": "When a check or report is ready to read",
+  "profTopicInsights": "Weekly review",
+  "profTopicInsightsDetail": "Sunday evening, a short look at your week",
+  "profTopicCompanion": "Companion check-ins",
+  "profTopicCompanionDetail": "An occasional nudge to pick up a conversation",
+  "profConsentAccountTitle": "Run my account",
+  "profConsentAccountBody": "Store my profile, check-ins and results so Mettafy works for me.",
+  "profConsentPersonalisationTitle": "Personalise suggestions",
+  "profConsentPersonalisationBody": "Use my answers and activity to shape routines, suggestions and trends.",
+  "profConsentClinicalTitle": "Share with my professional",
+  "profConsentClinicalBody": "Let {pro} see the results and summaries I choose, for booked consultations only.",
+  "@profConsentClinicalBody": {
+    "placeholders": {
+      "pro": {
+        "type": "String",
+        "example": "Dr. [Name]"
+      }
+    }
+  },
+  "profConsentAiTitle": "AI processing",
+  "profConsentAiBody": "Let the AI companion read my results and check-ins to answer me. It is not a clinician.",
+  "profConsentAudioTitle": "Voice recording",
+  "profConsentAudioBody": "Record my voice for voice check-ins. Not kept unless I choose, then deleted after 7 days.",
+  "profConsentVideoTitle": "Video recording",
+  "profConsentVideoBody": "Record video for a check-in. Used for that session only, never analysed for emotion.",
+  "profConsentRemindersTitle": "Reminders",
+  "profConsentRemindersBody": "Send me gentle reminders for my routine and appointments.",
+  "profConsentImprovementTitle": "Help improve Mettafy",
+  "profConsentImprovementBody": "Use de-identified, aggregated data for research and to improve the product. Never used to train models on my clinical or media data.",
+  "profYourProfessional": "your professional",
+  "@profYourProfessional": {
+    "description": "Stands in for a professional's name inside sentences, before any booking"
+  },
+  "profViaOnboarding": "Onboarding",
+  "@profViaOnboarding": {
+    "description": "Where a consent choice was made"
+  },
+  "profViaSettings": "Settings",
+  "@profViaSettings": {
+    "description": "Where a consent choice was made"
+  },
+  "profViaVoiceCheckIn": "Voice check-in",
+  "@profViaVoiceCheckIn": {
+    "description": "Where a consent choice was made"
+  },
+  "profViaBooking": "Booking",
+  "@profViaBooking": {
+    "description": "Where a consent choice was made"
+  },
+  "profViaCompanion": "Companion",
+  "@profViaCompanion": {
+    "description": "Where a consent choice was made (the AI companion)"
+  },
+  "profRetRecordings": "Voice and video recordings",
+  "profRetRecordingsKept": "Not kept unless you choose",
+  "profRetRecordingsDetail": "If you keep a recording, it is deleted after 7 days.",
+  "profRetConversations": "Companion conversations",
+  "profRetConversationsKept": "Until you delete them",
+  "profRetConversationsDetail": "Delete one or all at any time.",
+  "profRetCheckIns": "Check-ins and mood",
+  "profRetWhileOpen": "While your account is open",
+  "profRetDeletedWithAccount": "Deleted with your account.",
+  "profRetScreening": "Screening results",
+  "profRetClinicalNotes": "Clinical notes",
+  "profRetClinicalNotesKept": "As the law requires",
+  "profRetClinicalNotesDetail": "Written and held by your professional under medical record rules.",
+  "profSeeYou": "You",
+  "profSeeYouSees": "Everything in your account.",
+  "profSeePro": "Your professional",
+  "profSeeProSees": "Only what you share for a booked consultation. Access ends when you stop sharing.",
+  "profSeeProNever": "Your companion conversations, unless you share a summary.",
+  "profSeeAi": "AI companion",
+  "profSeeAiSees": "Your results and check-ins, while AI processing is on.",
+  "profSeeAiNever": "Clinical notes. It can read a shared care plan but never change it.",
+  "profSeeAdmins": "Mettafy administrators",
+  "profSeeAdminsSees": "Account status and safety events, for governance.",
+  "profSeeAdminsNever": "The body of any note, result or conversation.",
+  "profSeeOthers": "Employers and others",
+  "profSeeOthersSees": "Nothing about you.",
+  "profSeeOthersNever": "Any individual data, ever.",
+  "profGrantNothing": "Nothing right now",
+  "profGrantCatScreening": "screening results",
+  "@profGrantCatScreening": {
+    "description": "Shared data category, lower case, joined in a list"
+  },
+  "profGrantCatTrends": "trends",
+  "@profGrantCatTrends": {
+    "description": "Shared data category, lower case, joined in a list"
+  },
+  "profGrantCatAiSummaries": "AI summaries",
+  "@profGrantCatAiSummaries": {
+    "description": "Shared data category, joined in a list"
+  },
+  "profGrantCatCheckIns": "check-ins",
+  "@profGrantCatCheckIns": {
+    "description": "Shared data category, lower case, joined in a list"
+  },
+  "profGoalSleep": "Sleep better",
+  "profGoalCalm": "Feel calmer",
+  "profGoalStress": "Handle stress",
+  "profGoalMood": "Lift my mood",
+  "profGoalFocus": "Focus better",
+  "profGoalHabit": "Build a daily habit",
+  "profDeviceBrowser": "This browser",
+  "profDevicePhone": "This phone",
+  "profDeviceIos": "This iPhone or iPad",
+  "profDeviceWindows": "This Windows computer",
+  "profDeviceMac": "This Mac",
+  "profDeviceOther": "This device",
+  "profDeviceActiveNow": "Active now",
+  "profTopicAll": "All",
+  "@profTopicAll": {
+    "description": "Resource topic filter: all topics"
+  },
+  "profTopicSleep": "Sleep",
+  "@profTopicSleep": {
+    "description": "Resource topic filter"
+  },
+  "profTopicStress": "Stress",
+  "@profTopicStress": {
+    "description": "Resource topic filter"
+  },
+  "profTopicMood": "Mood",
+  "@profTopicMood": {
+    "description": "Resource topic filter"
+  },
+  "profTopicCare": "Getting care",
+  "@profTopicCare": {
+    "description": "Resource topic filter"
+  },
+  "profTopicPrivacy": "Privacy",
+  "@profTopicPrivacy": {
+    "description": "Resource topic filter"
+  },
+  "profGuideSleepTitle": "Why winding down takes time",
+  "profGuideSleepSummary": "What happens in the hour before sleep, and three small ways to help it along.",
+  "profGuideSleepBody1": "Your body starts preparing for sleep well before you lie down. Bright screens, work messages and busy thoughts can push that process later.",
+  "profGuideSleepBody2": "Try a fixed wind-down time, dim lights after it, and a short body scan once you are in bed.",
+  "profGuideSleepBody3": "If sleep problems last for several weeks or affect your days, talk to a professional.",
+  "profGuideStressTitle": "Stress: what it is and what helps",
+  "profGuideStressSummary": "Stress is a normal response. Here is how to notice it early and bring it down.",
+  "profGuideStressBody1": "Short bursts of stress help us act. When it stays switched on, sleep, mood and focus can suffer.",
+  "profGuideStressBody2": "Slow breathing with a longer out-breath, a short walk or naming what you feel can lower it in minutes.",
+  "profGuideLowTitle": "Low days and how to meet them",
+  "profGuideLowSummary": "Small steps for days when everything feels heavy.",
+  "profGuideLowBody1": "On a low day, aim small: one glass of water, one message to a friend, five minutes outside.",
+  "profGuideLowBody2": "If low mood lasts most days for two weeks or more, a professional can help.",
+  "profGuideChooseTitle": "Choosing a professional",
+  "profGuideChooseSummary": "Psychiatrist, psychologist or counsellor? What each does and how to choose.",
+  "profGuideChooseBody1": "Psychiatrists are medical doctors who can diagnose and prescribe. Psychologists and counsellors offer talking therapies.",
+  "profGuideChooseBody2": "You can filter by language, time of day and mode, and change professionals at any time.",
+  "profGuideScreeningTitle": "What a screening result means",
+  "profGuideScreeningSummary": "A screening result is a starting point for a conversation, not a diagnosis.",
+  "profGuideScreeningBody1": "Questionnaires point to areas worth attention. Only a qualified professional can make a diagnosis.",
+  "profGuideScreeningBody2": "Results are shown in neutral bands and you decide who sees them.",
+  "profGuideDataTitle": "Your data, your choice",
+  "profGuideDataSummary": "What Mettafy keeps, for how long, and how to take it with you.",
+  "profGuideDataBody1": "Each use of your data has its own consent, and you can turn any optional one off.",
+  "profGuideDataBody2": "Export a copy or request deletion in Settings, Privacy and data.",
+  "profFaqTherapyQ": "Is Mettafy a replacement for therapy?",
+  "profFaqTherapyA": "No. Mettafy supports your wellbeing day to day and helps you reach qualified professionals. It does not diagnose or treat.",
+  "profFaqClinicianQ": "Is the AI companion a clinician?",
+  "profFaqClinicianA": "No. The companion is an AI. It can help you reflect and find activities, and it will point you to people when that would help.",
+  "profFaqWatchQ": "Does anyone watch my conversations?",
+  "profFaqWatchA": "No one monitors your conversations in real time. Mettafy is not an emergency service. If you need urgent help, use Help now.",
+  "profFaqResultsQ": "Who can see my results?",
+  "profFaqResultsA": "Only you, unless you choose to share them with a professional for a booked consultation. You can stop sharing at any time.",
+  "profFaqCrisisQ": "Is crisis support part of Pro?",
+  "profFaqCrisisA": "No. Help now, crisis lines and grounding exercises are free for everyone, always.",
+  "profFaqDeleteQ": "How do I delete my data?",
+  "profFaqDeleteA": "Go to Settings, Privacy and data. Recordings, conversations and results can each be deleted in one step, or you can delete your whole account.",
+  "profProfileTitle": "Profile",
+  "profSettingsTitle": "Settings",
+  "profDisclaimer": "Mettafy supports wellbeing. It does not diagnose.",
+  "profResourcesTitle": "Resources",
+  "profResourcesSubtitle": "Guides, answers and people to call.",
+  "profGuidesHeader": "Guides",
+  "profCommonQuestions": "Common questions",
+  "profAccountCardLabel": "Account, {name}",
+  "@profAccountCardLabel": {
+    "description": "Screen reader label for the account card",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "profGroupAccount": "Account",
+  "@profGroupAccount": {
+    "description": "Settings group heading"
+  },
+  "profPlanProSubtitle": "Mettafy Pro. Help now is always free",
+  "profPlanFreeSubtitle": "Free plan. Help now is always free",
+  "profGroupPrivacy": "Privacy",
+  "@profGroupPrivacy": {
+    "description": "Settings group heading"
+  },
+  "profGroupPreferences": "Preferences",
+  "@profGroupPreferences": {
+    "description": "Settings group heading"
+  },
+  "profAppearance": "Appearance",
+  "@profAppearance": {
+    "description": "Light/dark theme setting"
+  },
+  "profGroupSupport": "Support",
+  "@profGroupSupport": {
+    "description": "Settings group heading"
+  },
+  "profHelpNow": "Help now",
+  "@profHelpNow": {
+    "description": "Name of the crisis help feature; keep consistent with the app's Help now"
+  },
+  "profHelpNowSubtitle": "Crisis lines and grounding. Always free.",
+  "profSecAccount": "Account",
+  "@profSecAccount": {
+    "description": "Settings section title"
+  },
+  "profSecAccountSub": "Name, email, sign-in and devices",
+  "profSecAccountIntro": "The details that identify you, and the devices signed in.",
+  "profSecNotifications": "Notifications",
+  "@profSecNotifications": {
+    "description": "Settings section title"
+  },
+  "profSecNotificationsSub": "Reminders, quiet hours, pause all",
+  "profSecNotificationsIntro": "Choose when Mettafy may nudge you. Notifications never show results, professional names or conversation text on the lock screen.",
+  "profSecPrivacy": "Privacy and data",
+  "@profSecPrivacy": {
+    "description": "Settings section title"
+  },
+  "profSecPrivacySub": "Access, export, delete and retention",
+  "profSecPrivacyIntro": "You own your data. See what is held, take a copy, or ask us to delete it.",
+  "profSecConsents": "Consents",
+  "@profSecConsents": {
+    "description": "Settings section title"
+  },
+  "profSecConsentsSub": "What you agreed to, when, and how to change it",
+  "profSecConsentsIntro": "Each use of your data has its own consent. Optional ones can be turned off at any time, and every change is recorded.",
+  "profSecAccessibility": "Accessibility",
+  "@profSecAccessibility": {
+    "description": "Settings section title"
+  },
+  "profSecAccessibilitySub": "Text size, motion, captions, contrast",
+  "profSecAccessibilityIntro": "Make Mettafy easier to read, hear and use. Your device settings are always respected too.",
+  "profSecSubscription": "Subscription",
+  "@profSecSubscription": {
+    "description": "Settings section title"
+  },
+  "profSecSubscriptionSub": "Your plan. Help now is always free",
+  "profSecSubscriptionIntro": "Choose the plan that suits you. Safety support is never part of a plan.",
+  "profSecLanguage": "Language",
+  "@profSecLanguage": {
+    "description": "Settings section title"
+  },
+  "profSecLanguageSub": "The language Mettafy speaks",
+  "profSecLanguageIntro": "Content not yet translated is shown in English.",
+  "profSecAppearance": "Appearance",
+  "@profSecAppearance": {
+    "description": "Settings section title (light/dark theme)"
+  },
+  "profSecAppearanceSub": "Light, dark or match your device",
+  "profSecAppearanceIntro": "Dark is a full theme, not an inversion.",
+  "profSecHelp": "Help and legal",
+  "@profSecHelp": {
+    "description": "Settings section title"
+  },
+  "profSecHelpSub": "Support, terms and privacy notice",
+  "profSecHelpIntro": "Answers, people to talk to, and the documents that govern Mettafy.",
+  "profSaveIdle": "Saved to your account, on every device.",
+  "profSaveSaving": "Saving…",
+  "profSaveSaved": "Saved to your account.",
+  "profSaveFailed": "Not saved to your account yet. It still applies on this device; change it again when you are back online.",
+  "profSearchGuides": "Search guides",
+  "profA11yTextSize": "Text size",
+  "profPercent": "{percent}%",
+  "@profPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "profPercentSpoken": "{percent} percent",
+  "@profPercentSpoken": {
+    "description": "Screen reader value",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "profA11yScaleNote": "{percent}%. Your device text size is added on top.",
+  "@profA11yScaleNote": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "profA11yScaleNoteDefault": "{percent}% · default. Your device text size is added on top.",
+  "@profA11yScaleNoteDefault": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "profA11yMotion": "Motion",
+  "profA11yReduceMotion": "Reduce motion",
+  "profA11yReduceMotionSystem": "On in your device settings, so Mettafy already keeps still.",
+  "profA11yReduceMotionBody": "Stops looping animations and swaps slides for gentle fades.",
+  "profA11yBreathCount": "Count breaths on screen",
+  "profA11yBreathCountBody": "A visual count alongside the breathing circle.",
+  "profA11yHearing": "Hearing",
+  "profA11yCaptions": "Captions on by default",
+  "profA11yCaptionsBody": "For every video session and consultation recording.",
+  "profA11yTranscripts": "Show transcripts",
+  "profA11yTranscriptsBody": "A readable transcript under every audio session.",
+  "profA11ySeeing": "Seeing and touch",
+  "profA11yContrast": "High contrast",
+  "profA11yContrastBody": "Stronger borders and text. Colour never carries meaning on its own.",
+  "profA11yHaptics": "Haptics",
+  "profA11yHapticsBody": "Gentle vibration for breathing cues and confirmations.",
+  "profA11yScreenReaders": "Mettafy works with TalkBack, VoiceOver and keyboard navigation. Every control has a label and a visible focus ring.",
+  "profA11yPreviewLabel": "Preview at {percent} percent",
+  "@profA11yPreviewLabel": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "profA11yPreview": "PREVIEW",
+  "@profA11yPreview": {
+    "description": "Small uppercase label above a sample card"
+  },
+  "profA11yPreviewTitle": "Steadier evenings",
+  "@profA11yPreviewTitle": {
+    "description": "Sample insight title used to preview text size"
+  },
+  "profA11yPreviewBody": "You checked in on 5 of the last 7 days, and winding down is taking you less time.",
+  "profErrorGeneric": "Something went wrong. Try again.",
+  "profYourDetails": "Your details",
+  "profChangePassword": "Change password",
+  "profTwoStepSetupTitle": "Set up two-step verification",
+  "profNameRequired": "Tell us what to call you",
+  "profDetailsSaved": "Details saved",
+  "profCallYouLabel": "What should we call you?",
+  "profFullName": "Full name",
+  "profFullNameHelper": "Shown to a professional you book with.",
+  "profChangeEmailNote": "To change your email, contact support.",
+  "profSave": "Save",
+  "profCurrentPasswordRequired": "Enter your current password",
+  "profPasswordRule": "At least 12 characters. A short phrase works well.",
+  "profPasswordsDiffer": "The two new passwords are different",
+  "profPasswordChanged": "Password changed",
+  "profCurrentPassword": "Current password",
+  "profNewPassword": "New password",
+  "profNewPasswordAgain": "New password again",
+  "profCodeRequired": "Enter the 6-digit code",
+  "profTwoStepOn": "Two-step verification is on",
+  "profTwoStepLoadError": "We could not start setup",
+  "profTwoStepStep1": "1. In an authenticator app (such as Google Authenticator or Microsoft Authenticator), add an account and choose to enter a setup key.",
+  "profSetupKeyCaption": "Setup key · Mettafy",
+  "profSetupKeyLabel": "Setup key {key}",
+  "@profSetupKeyLabel": {
+    "description": "Screen reader label",
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "profCopySetupKey": "Copy setup key",
+  "profKeyCopied": "Key copied",
+  "profTwoStepTimeBased": "Choose \"time based\" if asked. Keep this key private.",
+  "profTwoStepStep2": "2. Enter the 6-digit code the app shows.",
+  "profCode": "Code",
+  "@profCode": {
+    "description": "Verification code field label"
+  },
+  "profChecking": "Checking…",
+  "profTurnOn": "Turn on",
+  "profConsentsLoadError": "We could not load your consents",
+  "profCheckConnection": "Check your connection and try again.",
+  "profConsentsIntro": "Turning a consent off stops that use from now on. It does not delete what is already stored; you can do that in Privacy and data.",
+  "profAuditTrail": "Audit trail",
+  "profAuditTrailBody": "Every choice you have made, newest first.",
+  "profShowFewer": "Show fewer",
+  "profShowAllChanges": "Show all {count} changes",
+  "@profShowAllChanges": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profConsentOffPersonalisation": "Suggestions and routines will stop adapting to you, and trends stop updating. Your routine stays as it is.",
+  "profConsentOffClinical": "{pro} will no longer see anything you shared. Your appointment stays booked.",
+  "@profConsentOffClinical": {
+    "placeholders": {
+      "pro": {
+        "type": "String",
+        "example": "Dr. [Name]"
+      }
+    }
+  },
+  "profConsentOffAi": "The companion will stop reading your results and check-ins. It can still talk with you in general terms.",
+  "profConsentOffAudio": "Voice check-ins will be unavailable. You can always type instead.",
+  "profConsentOffVideo": "Video check-ins will be unavailable. Nothing else changes.",
+  "profConsentOffReminders": "Mettafy will stop sending you reminders. Booking confirmations still arrive by email.",
+  "profConsentOffImprovement": "Your de-identified data will no longer be used for research or to improve Mettafy.",
+  "profConsentTurnOffTitle": "Turn off {consent}?",
+  "@profConsentTurnOffTitle": {
+    "placeholders": {
+      "consent": {
+        "type": "String",
+        "example": "voice recording"
+      }
+    }
+  },
+  "profTurnOff": "Turn off",
+  "profKeepOn": "Keep on",
+  "profConsentTurnedOnToast": "{consent} turned on. Recorded in your audit trail.",
+  "@profConsentTurnedOnToast": {
+    "placeholders": {
+      "consent": {
+        "type": "String"
+      }
+    }
+  },
+  "profConsentTurnedOffToast": "{consent} turned off. Recorded in your audit trail.",
+  "@profConsentTurnedOffToast": {
+    "placeholders": {
+      "consent": {
+        "type": "String"
+      }
+    }
+  },
+  "profRequired": "Required",
+  "profStatusOn": "On",
+  "profStatusOff": "Off",
+  "profStatusOnSince": "On since {stamp} · {via}",
+  "@profStatusOnSince": {
+    "placeholders": {
+      "stamp": {
+        "type": "String",
+        "example": "12 Oct 2026, 9:14 am"
+      },
+      "via": {
+        "type": "String",
+        "example": "Settings"
+      }
+    }
+  },
+  "profStatusOffSince": "Off since {stamp} · {via}",
+  "@profStatusOffSince": {
+    "placeholders": {
+      "stamp": {
+        "type": "String",
+        "example": "12 Oct 2026, 9:14 am"
+      },
+      "via": {
+        "type": "String",
+        "example": "Settings"
+      }
+    }
+  },
+  "profHideHistoryOf": "Hide history of {consent}",
+  "@profHideHistoryOf": {
+    "placeholders": {
+      "consent": {
+        "type": "String"
+      }
+    }
+  },
+  "profShowHistoryOf": "Show history of {consent}",
+  "@profShowHistoryOf": {
+    "placeholders": {
+      "consent": {
+        "type": "String"
+      }
+    }
+  },
+  "profHistory": "History",
+  "profConsentRequiredNote": "Needed while you have an account. To withdraw it, delete your account in Privacy and data.",
+  "profTurnedOn": "Turned on",
+  "profTurnedOff": "Turned off",
+  "profConsentTurnedOn": "{consent} turned on",
+  "@profConsentTurnedOn": {
+    "placeholders": {
+      "consent": {
+        "type": "String"
+      }
+    }
+  },
+  "profConsentTurnedOff": "{consent} turned off",
+  "@profConsentTurnedOff": {
+    "placeholders": {
+      "consent": {
+        "type": "String"
+      }
+    }
+  },
+  "profStampVia": "{stamp} · {via}",
+  "@profStampVia": {
+    "placeholders": {
+      "stamp": {
+        "type": "String"
+      },
+      "via": {
+        "type": "String"
+      }
+    }
+  },
+  "profPauseAll": "Pause all reminders",
+  "profPauseAllOn": "Paused until you turn them back on. Booking confirmations still arrive by email.",
+  "profPauseAllOff": "Take a break from every nudge. Nothing is lost.",
+  "profRoutineReminders": "Routine reminders",
+  "profRoutineRemindersBody": "One gentle nudge per part of your day.",
+  "profSlotReminder": "{slot} reminder",
+  "@profSlotReminder": {
+    "placeholders": {
+      "slot": {
+        "type": "String",
+        "example": "Morning"
+      }
+    }
+  },
+  "profOtherNotifications": "Other notifications",
+  "profQuietHours": "Quiet hours",
+  "profQuietHoursBody": "No reminders between these times.",
+  "profQuietFrom": "From",
+  "@profQuietFrom": {
+    "description": "Start time of quiet hours"
+  },
+  "profQuietStart": "Quiet hours start",
+  "profQuietUntil": "Until",
+  "@profQuietUntil": {
+    "description": "End time of quiet hours"
+  },
+  "profQuietEnd": "Quiet hours end",
+  "profLockScreenNote": "Notifications never show results, professional names or conversation text on the lock screen.",
+  "profSlotTimeLabel": "{slot} reminder time, {time}. Change",
+  "@profSlotTimeLabel": {
+    "description": "Screen reader label for a button that changes the time",
+    "placeholders": {
+      "slot": {
+        "type": "String",
+        "example": "Morning"
+      },
+      "time": {
+        "type": "String",
+        "example": "8:00 am"
+      }
+    }
+  },
+  "profOwnDataTitle": "You own your data",
+  "profOwnDataBody": "A professional sees your results only after you share them for a booked consultation, and loses access when you stop sharing.",
+  "profRequestsLoadError": "We could not load your data requests",
+  "profYourData": "Your data",
+  "profSeeWhatWeHold": "See what we hold",
+  "profSeeWhatWeHoldSub": "Every type of data in your account",
+  "profManageConsents": "Manage consents",
+  "profManageConsentsSub": "Turn each use of your data on or off",
+  "profDeleteOneStep": "Delete in one step",
+  "profDeleteOneStepBody": "Each of these deletes now, from this device and our servers.",
+  "profKeptRecordings": "Kept recordings",
+  "profDeleteRecordingsSub": "{summary}. Check-in summaries stay",
+  "@profDeleteRecordingsSub": {
+    "placeholders": {
+      "summary": {
+        "type": "String",
+        "example": "3 recordings"
+      }
+    }
+  },
+  "profEverySavedConversation": "Every saved conversation",
+  "profEveryResult": "Every result",
+  "profDeleteResultsSub": "{summary}. Shared copies are withdrawn too",
+  "@profDeleteResultsSub": {
+    "placeholders": {
+      "summary": {
+        "type": "String",
+        "example": "4 results"
+      }
+    }
+  },
+  "profDeletionRequested": "Deletion requested",
+  "profDeleteAccountData": "Delete my account and data",
+  "profCancelBefore": "Cancel any time before {date}",
+  "@profCancelBefore": {
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "12 Oct 2026"
+      }
+    }
+  },
+  "profDeleteAccountDataSub": "Completes 30 days after you ask, unless you cancel",
+  "profDeleteConfirmTitle": "Delete your account and data?",
+  "profDeleteConfirmBody": "We will delete your account 30 days from today. Until then you can sign in and cancel. After that your data leaves Mettafy for secure storage: sign in with the same email and password to restore it, or ask us to erase it for good.",
+  "profRequestDeletion": "Request deletion",
+  "profKeepMyAccount": "Keep my account",
+  "profDeletionRequestedToast": "Deletion requested. Sign in within 30 days to cancel.",
+  "profWhatWeHold": "What we hold",
+  "profLoadErrorThis": "We could not load this",
+  "profWhatWeHoldNote": "Export a copy to see the contents. Nothing here is used to train AI models.",
+  "profYourExport": "Your export",
+  "profExportCopied": "A copy of your data (JSON, {kb} KB) is on your clipboard. Paste it into a file to keep it.",
+  "@profExportCopied": {
+    "placeholders": {
+      "kb": {
+        "type": "int"
+      }
+    }
+  },
+  "profNotIncludedYet": "Not included yet",
+  "profDone": "Done",
+  "profExportCopy": "Export a copy",
+  "profExportCopySub": "A file with everything in your account",
+  "profExportRequested": "Export requested",
+  "profExportPreparing": "Preparing your export",
+  "profExportPreparingSub": "Requested {date}. Tap to check if it is ready.",
+  "@profExportPreparingSub": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "profCancel": "Cancel",
+  "profCancelExport": "Cancel export",
+  "profExportCancelled": "Export cancelled",
+  "profExportReady": "Your export is ready",
+  "profExportAvailable7": "Available for 7 days",
+  "profExportAvailableUntil": "Available until {date}",
+  "@profExportAvailableUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "profRemove": "Remove",
+  "profRemoveExport": "Remove this export",
+  "profExportRemoved": "Export removed",
+  "profDownload": "Download",
+  "profDeleteWhatTitle": "Delete {what}?",
+  "@profDeleteWhatTitle": {
+    "placeholders": {
+      "what": {
+        "type": "String",
+        "example": "companion conversations"
+      }
+    }
+  },
+  "profDeleteWhatBody": "This cannot be undone. Everything else stays as it is.",
+  "profDelete": "Delete",
+  "profDeletedToast": "{what} deleted",
+  "@profDeletedToast": {
+    "placeholders": {
+      "what": {
+        "type": "String",
+        "example": "Companion conversations"
+      }
+    }
+  },
+  "profDeleting": "Deleting…",
+  "profDeleteWhatLabel": "Delete {what}",
+  "@profDeleteWhatLabel": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "profDeletionCancelled": "Deletion cancelled. Nothing was removed.",
+  "profDeletionPendingTitle": "Your account will be deleted on {date}",
+  "@profDeletionPendingTitle": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "profDeletionPendingBody": "Until then everything works as usual. Cancel if you change your mind.",
+  "profCancelDeletion": "Cancel deletion request",
+  "profRetentionTitle": "How long we keep things",
+  "profWhoSeesTitle": "Who can see what",
+  "profSees": "Sees: {what}",
+  "@profSees": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "profNever": "Never: {what}",
+  "@profNever": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "profNoGrants": "Right now no professional can see anything of yours.",
+  "profGrantPaused": "Paused. Sharing with professionals is off in Consents",
+  "profGrantSees": "Sees {categories}",
+  "@profGrantSees": {
+    "placeholders": {
+      "categories": {
+        "type": "String",
+        "example": "screening results, trends"
+      }
+    }
+  },
+  "profGrantSeesUntil": "Sees {categories} · until {date}",
+  "@profGrantSeesUntil": {
+    "placeholders": {
+      "categories": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "profGrantsError": "Could not check who has access. Retry",
+  "profFreePlan": "Free plan",
+  "profSince": "Since {date}",
+  "@profSince": {
+    "description": "Member since date badge",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "profEditProfile": "Edit profile",
+  "profPrivacyButton": "Privacy",
+  "@profPrivacyButton": {
+    "description": "Button that opens privacy settings"
+  },
+  "profYourGoals": "Your goals",
+  "profEdit": "Edit",
+  "profGoalsBody": "These shape your routine and suggestions.",
+  "profGoalsEmpty": "No goals chosen. Suggestions stay general until you pick one.",
+  "profGoalsSheetTitle": "What would you like more of?",
+  "profGoalsSheetBody": "Choose as many as fit. This shapes your routine.",
+  "profYourCare": "Your care",
+  "profAppointments": "Appointments",
+  "profNothingBooked": "Nothing booked",
+  "profNextAppointment": "{day}, {time} with {name}",
+  "@profNextAppointment": {
+    "placeholders": {
+      "day": {
+        "type": "String",
+        "example": "Tomorrow"
+      },
+      "time": {
+        "type": "String",
+        "example": "4:30 pm"
+      },
+      "name": {
+        "type": "String",
+        "example": "Dr. [Name]"
+      }
+    }
+  },
+  "profCarePlan": "Care plan",
+  "profCarePlanNone": "Your professional can share one after a consultation",
+  "profSharedBy": "Shared by {name}",
+  "@profSharedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "profFindProfessional": "Find a professional",
+  "profFindProfessionalSub": "Psychiatrists, psychologists and counsellors",
+  "profMore": "More",
+  "@profMore": {
+    "description": "Group heading for other links"
+  },
+  "profResourcesLinkSub": "Guides, questions and crisis lines",
+  "profSettingsLinkSub": "Account, privacy, notifications, accessibility",
+  "profSignOut": "Sign out",
+  "profSignOutTitle": "Sign out of Mettafy?",
+  "profSignOutBody": "Everything stays saved in your account. Help now works without signing in.",
+  "profNeedHelpNow": "Need help right now?",
+  "profFreeOnEveryPlan": "Free on every plan, always.",
+  "profCrisisLine": "{name} · {number}",
+  "@profCrisisLine": {
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Tele-MANAS"
+      },
+      "number": {
+        "type": "String",
+        "example": "14416"
+      }
+    }
+  },
+  "profCallLine": "Call {name}, {number}",
+  "@profCallLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "profOpenHelpNow": "Open Help now",
+  "profGuideLabel": "{title}. {minutes} minute read.",
+  "@profGuideLabel": {
+    "description": "Screen reader label for a guide card",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "profMinRead": "{minutes} min read",
+  "@profMinRead": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "profNotMedicalAdvice": "General information, not medical advice.",
+  "profClose": "Close",
+  "profNoGuidesTitle": "No guides match that",
+  "profNoGuidesBody": "Try a different word or topic. Help now is always one tap away.",
+  "profClearSearch": "Clear search",
+  "profCancelProTitle": "Cancel Mettafy Pro?",
+  "profCancelProNoRenew": "Your plan will not renew.",
+  "profCancelProBody": "Pro stays on until {date}, then your account moves to Free. Nothing is deleted, and crisis help stays free.",
+  "@profCancelProBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "profKeepPro": "Keep Pro",
+  "profCancelPro": "Cancel Pro",
+  "profProCancelled": "Pro cancelled",
+  "profProCancelledUntil": "Pro cancelled. It stays on until {date}.",
+  "@profProCancelledUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "profCrisisFreeTitle": "Crisis help is always free",
+  "profCrisisFreeBody": "Help now, crisis lines and grounding exercises never need a subscription, on any plan, signed in or not. Check-ins, your appointments and exporting or deleting your data are never behind Pro either.",
+  "profYearlySave": "Yearly · save {percent}%",
+  "@profYearlySave": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "profYearly": "Yearly",
+  "profMonthly": "Monthly",
+  "profPlanFree": "Free",
+  "@profPlanFree": {
+    "description": "Name of the free plan"
+  },
+  "profPerAlways": "always",
+  "@profPerAlways": {
+    "description": "After the price ₹0, lower case"
+  },
+  "profPerYear": "a year",
+  "@profPerYear": {
+    "description": "After a price, lower case"
+  },
+  "profPerMonth": "a month",
+  "@profPerMonth": {
+    "description": "After a price, lower case"
+  },
+  "profAboutPerMonth": "About {amount} a month",
+  "@profAboutPerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "₹208"
+      }
+    }
+  },
+  "profYouSaveVsMonthly": "You save {amount} compared with monthly",
+  "@profYouSaveVsMonthly": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "profYouSaveVs12": "You save {amount} compared with 12 × {monthly}",
+  "@profYouSaveVs12": {
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "₹1,089"
+      },
+      "monthly": {
+        "type": "String",
+        "example": "₹299"
+      }
+    }
+  },
+  "profPrepaidNote": "Prepaid: it does not renew by itself.",
+  "profPaymentsUnavailable": "Payments are not available right now.",
+  "profAddMonths": "Add {months, plural, =1{1 month} other{{months} months}}",
+  "@profAddMonths": {
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "profGetProYearly": "Get Pro yearly",
+  "profGetProMonthly": "Get Pro monthly",
+  "profConsultSeparate": "Consultations are separate",
+  "profConsultSubPro": "Paid per booking. Pro takes {percent}% off; the professional still earns their full fee.",
+  "@profConsultSubPro": {
+    "placeholders": {
+      "percent": {
+        "type": "String",
+        "example": "15"
+      }
+    }
+  },
+  "profConsultSubFree": "Paid per booking, on any plan. Pro takes {percent}% off.",
+  "@profConsultSubFree": {
+    "placeholders": {
+      "percent": {
+        "type": "String",
+        "example": "15"
+      }
+    }
+  },
+  "profEndsRenewYearly": "Ends on {date} · Renew yearly",
+  "@profEndsRenewYearly": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "profEndsRenewMonthly": "Ends on {date} · Renew monthly",
+  "@profEndsRenewMonthly": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "profPlanEndsAsChosen": "Your plan ends on {date}, as you chose.",
+  "@profPlanEndsAsChosen": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "profRenewingAdds": "Renewing adds {months, plural, =1{1 month} other{{months} months}} from {date} and keeps {percent}% off consultations. Nothing you've saved is lost either way.",
+  "@profRenewingAdds": {
+    "placeholders": {
+      "months": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "profRenewYearlyPrice": "Renew yearly · {price}",
+  "@profRenewYearlyPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "profRenewMonthlyPrice": "Renew monthly · {price}",
+  "@profRenewMonthlyPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "profProCancelledStatus": "Cancelled. Pro stays on until {date}, then your account moves to Free.",
+  "@profProCancelledStatus": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "profPaidUntilYearly": "Paid until {date} (yearly plan). It does not renew by itself; add time whenever you like.",
+  "@profPaidUntilYearly": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "profPaidUntilMonthly": "Paid until {date} (monthly plan). It does not renew by itself; add time whenever you like.",
+  "@profPaidUntilMonthly": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "profBillingHistory": "Billing history",
+  "profNoPayments": "No payments yet. Receipts for Pro and consultations appear here.",
+  "profReceipt": "Receipt {id}",
+  "@profReceipt": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "profDemoNoMoney": "demo, no money moved",
+  "profStatusPaid": "Paid",
+  "profStatusRefunded": "Refunded",
+  "profStatusFailed": "Failed",
+  "profStatusPending": "Being confirmed",
+  "profYourPlan": "Your plan",
+  "profMoreSupport": "More support",
+  "profProfileWebSubtitle": "Your details, your goals and everything around your care.",
+  "profResourcesWebSubtitle": "Guides reviewed by clinicians, answers to common questions, and people to call.",
+  "profHelpNowAlwaysFree": "Help now, always free",
+  "profSettingsWebSubtitle": "Your account, your privacy, and how Mettafy works for you.",
+  "profDetailName": "Name",
+  "profDetailEmail": "Email",
+  "profDetailPhone": "Phone",
+  "profDetailAge": "Age",
+  "profNotAdded": "Not added",
+  "profAgeConfirmed": "Adult, 18 or over (confirmed)",
+  "profAgeNotConfirmed": "Not confirmed",
+  "profMemberSince": "Member since",
+  "profSignInSecurity": "Sign-in and security",
+  "profTwoStep": "Two-step verification",
+  "profTwoStepOnBody": "On. We ask for a code from your authenticator app when you sign in.",
+  "profTwoStepOffBody": "Ask for a code from an authenticator app when you sign in.",
+  "profTwoStepOffToast": "To turn two-step off, contact support. It keeps your account safer.",
+  "profAppLock": "Lock after inactivity",
+  "profAppLockBody": "Ask for your fingerprint or PIN after 5 minutes away.",
+  "profBlurPreview": "Hide in app switcher",
+  "profBlurPreviewBody": "Blur Mettafy when you switch between apps.",
+  "profSignedInDevices": "Signed-in devices",
+  "profThisDevice": "This device",
+  "profDeleteAccount": "Delete account",
+  "profDeleteAccountSub": "Request deletion of your account and data",
+  "profThemeLight": "Light",
+  "profThemeLightBody": "Bright surfaces, for daytime",
+  "profThemeDark": "Dark",
+  "profThemeDarkBody": "Stepped dark surfaces, easier at night",
+  "profThemeMatchDevice": "Match my device",
+  "profThemeMatchDeviceBody": "Follows your phone or computer setting",
+  "profThemeSystem": "System",
+  "@profThemeSystem": {
+    "description": "Theme follows the device setting; short segment label"
+  },
+  "profOpensHere": "{what} opens here",
+  "@profOpensHere": {
+    "placeholders": {
+      "what": {
+        "type": "String",
+        "example": "Terms of use"
+      }
+    }
+  },
+  "profGuidesAndQuestions": "Guides and questions",
+  "profGuidesAndQuestionsSub": "Articles, answers and crisis resources",
+  "profContactSupport": "Contact support",
+  "profContactSupportSub": "We usually reply within one working day",
+  "profReportProblem": "Report a problem",
+  "profLegal": "Legal",
+  "profTerms": "Terms of use",
+  "profPrivacyNotice": "Privacy notice",
+  "profClinicalSafety": "Clinical safety statement",
+  "profLicences": "Open-source licences",
+  "profVersion": "Version {version}",
+  "@profVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "1.0.0"
+      }
+    }
+  }
+}

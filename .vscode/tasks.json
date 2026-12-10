@@ -1,0 +1,30 @@
+{
+  // Public website for local development. The site's Sign in / Get started /
+  // Book buttons point at the Flutter debug app on port 5000 (see launch.json).
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Website: build (dev)",
+      "type": "process",
+      "command": "python",
+      "args": ["tool/build_site.py", "--out", "build/www-dev"],
+      "options": { "env": { "APP_URL": "http://localhost:5000/" } },
+      "presentation": { "reveal": "silent" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Website: serve on 8765",
+      "type": "process",
+      "command": "python",
+      "args": ["-u", "tool/serve_web.py", "8765", "build/www-dev"],
+      "dependsOn": "Website: build (dev)",
+      "isBackground": true,
+      "presentation": { "reveal": "silent" },
+      "problemMatcher": {
+        "owner": "mettafy-site",
+        "pattern": { "regexp": "^__never__$" },
+        "background": { "activesBegin": true, "beginsPattern": "^Mettafy web", "endsPattern": "^Mettafy web" }
+      }
+    }
+  ]
+}

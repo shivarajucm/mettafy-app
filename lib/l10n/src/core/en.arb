@@ -1,0 +1,21 @@
+{
+  "appTitle": "Mettafy",
+  "@appTitle": {
+    "description": "App name. Do not translate."
+  },
+  "languageIndianGroup": "Indian languages",
+  "languageGlobalGroup": "Other languages",
+  "languageCrisisTitle": "Crisis information stays local",
+  "languageCrisisBody": "Help now always shows {crisisLine} and emergency services for India, whatever language you choose.",
+  "@languageCrisisBody": {
+    "placeholders": {
+      "crisisLine": {
+        "type": "String",
+        "example": "Tele-MANAS 14416"
+      }
+    }
+  },
+  "languageAiTitle": "The companion speaks your language",
+  "languageAiNote": "The companion replies in the language you choose. Some answers may be simpler than in English while we improve it.",
+  "languageSaveFailed": "Changed on this device. We couldn't save it to your account; it will try again next time."
+}

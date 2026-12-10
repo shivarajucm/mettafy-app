@@ -1,0 +1,952 @@
+{
+  "wellTagBeginner": "Beginner",
+  "@wellTagBeginner": {
+    "description": "Explore filter chip: practices for beginners"
+  },
+  "wellTagGentle": "Gentle",
+  "@wellTagGentle": {
+    "description": "Explore filter chip"
+  },
+  "wellTagChair": "Chair",
+  "@wellTagChair": {
+    "description": "Explore filter chip: can be done sitting on a chair"
+  },
+  "wellTagRestorative": "Restorative",
+  "@wellTagRestorative": {
+    "description": "Explore filter chip"
+  },
+  "wellTagMobility": "Mobility",
+  "@wellTagMobility": {
+    "description": "Explore filter chip"
+  },
+  "wellTagMorning": "Morning",
+  "@wellTagMorning": {
+    "description": "Explore filter chip: suits the morning"
+  },
+  "wellTagEvening": "Evening",
+  "@wellTagEvening": {
+    "description": "Explore filter chip: suits the evening"
+  },
+  "wellCatYoga": "Yoga",
+  "wellCatMeditation": "Meditation",
+  "wellCatBreathing": "Breathing",
+  "wellStageOwnPace": "{step}. Go at your own pace.",
+  "@wellStageOwnPace": {
+    "description": "Player line for a practice step",
+    "placeholders": {
+      "step": {
+        "type": "String",
+        "example": "Neck rolls"
+      }
+    }
+  },
+  "wellBreathPattern": "{inhale} s in · {exhale} s out",
+  "@wellBreathPattern": {
+    "description": "Breathing rhythm, seconds breathing in and out",
+    "placeholders": {
+      "inhale": {
+        "type": "int"
+      },
+      "exhale": {
+        "type": "int"
+      }
+    }
+  },
+  "wellNeedsYoga": "A mat or a sturdy chair, and enough room to stretch your arms.",
+  "wellNeedsMeditation": "Somewhere you can sit or lie comfortably. Headphones help.",
+  "wellNeedsBreathing": "Nothing. Sit or stand however is comfortable.",
+  "wellNeedsReflection": "Something to write on, or just your thoughts.",
+  "wellNeedsOther": "Nothing special. Adjust it to your space and energy.",
+  "wellSafetyYoga": "Move within a range that feels comfortable. If anything hurts, ease off or skip that pose.",
+  "wellSafetyBreathing": "Keep the breath gentle and never hold it. If you feel dizzy, light-headed or more anxious, stop and breathe normally.",
+  "wellSafetyMeditation": "You can keep your eyes open, move, or stop at any point. If focusing inward feels uncomfortable, try an eyes-open option.",
+  "wellSafetySleep": "If sleep difficulty lasts for weeks or affects your days, it is worth talking to a professional.",
+  "wellSafetyOther": "Adjust everything to what your body and energy allow today.",
+  "wellSafetyFull": "{lead} {stopIf} This practice supports general wellbeing and is not a treatment.",
+  "@wellSafetyFull": {
+    "description": "Safety note: category advice, then when to stop (from the server)",
+    "placeholders": {
+      "lead": {
+        "type": "String"
+      },
+      "stopIf": {
+        "type": "String"
+      }
+    }
+  },
+  "wellPracticeFallback": "Practice",
+  "@wellPracticeFallback": {
+    "description": "Placeholder title of a practice that has not loaded"
+  },
+  "wellOfflineNotSaved": "You are offline. That change was not saved.",
+  "wellDurationAny": "Any length",
+  "wellDurationShort": "Under 5 min",
+  "wellDurationMedium": "5 to 15 min",
+  "wellDurationLong": "Over 15 min",
+  "wellFormatAny": "Any format",
+  "wellFormatVideo": "Video",
+  "wellFormatAudio": "Audio",
+  "wellFormatGuided": "Guided",
+  "wellFormatRead": "To read",
+  "wellFeedbackHelpful": "Helpful",
+  "wellFeedbackNotHelpful": "Not helpful",
+  "wellFeedbackUncomfortable": "Uncomfortable",
+  "wellFeedbackWorse": "Made me feel worse",
+  "wellSleepRestless": "Restless",
+  "wellSleepOkay": "Okay",
+  "wellSleepRested": "Rested",
+  "@wellSleepRested": {
+    "description": "How last night's sleep felt"
+  },
+  "wellBreathingTitle": "Breathing",
+  "@wellBreathingTitle": {
+    "description": "Breathing page title"
+  },
+  "wellForSleep": "For sleep",
+  "wellDayFeelsHeavy": "When the day feels heavy",
+  "wellDayFeelsHeavySub": "Short stress tools, most with eyes open.",
+  "wellSleepStressTitle": "Sleep and stress",
+  "wellSleepSettings": "Sleep settings",
+  "wellBack": "Back",
+  "@wellBack": {
+    "description": "Back button label"
+  },
+  "wellOtherWays": "Other ways to practise",
+  "wellPreferDifferent": "Prefer something different?",
+  "wellNotToday": "Not today?",
+  "@wellNotToday": {
+    "description": "Button to swap today's routine practice for another"
+  },
+  "wellStartSession": "Start session",
+  "wellExploreTitle": "Explore",
+  "@wellExploreTitle": {
+    "description": "Explore page title (wellness hub)"
+  },
+  "wellSavedSessions": "Saved sessions",
+  "wellSearchHint": "Search yoga, breathing, sleep",
+  "wellSearching": "Searching…",
+  "wellNoSessionsFound": "No sessions found",
+  "wellSessionCount": "{count, plural, =1{1 session} other{{count} sessions}}",
+  "@wellSessionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wellNothingMatches": "Nothing matches “{query}”",
+  "@wellNothingMatches": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "wellNothingMatchesBody": "Try a shorter word, or browse the library by category.",
+  "wellOpenLibrary": "Open the library",
+  "wellLoadPracticesFailed": "We could not load the practices",
+  "wellNothingTagged": "Nothing tagged “{tag}” right now",
+  "@wellNothingTagged": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "wellNothingTaggedBody": "Try another tag, or browse the full library.",
+  "wellBrowseLibrary": "Browse the full library",
+  "wellRoutineLinkSemantic": "Today’s routine, {done} of {total} done",
+  "@wellRoutineLinkSemantic": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "wellTodaysRoutine": "Today’s routine",
+  "wellDoneOf": "{done} of {total} done",
+  "@wellDoneOf": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "wellDoneOfMinLeft": "{done} of {total} done · about {minutes} min left",
+  "@wellDoneOfMinLeft": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "wellLibraryTitle": "Yoga and meditation",
+  "@wellLibraryTitle": {
+    "description": "Library page title when no category is chosen"
+  },
+  "wellSearchLibrary": "Search the library",
+  "wellFilters": "Filters",
+  "wellFiltersCount": "Filters · {count}",
+  "@wellFiltersCount": {
+    "description": "Filters button with number of active filters",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wellChairFriendly": "Chair-friendly",
+  "wellEyesOpen": "Eyes-open",
+  "@wellEyesOpen": {
+    "description": "Filter/badge: practice can be done with eyes open"
+  },
+  "wellLoadLibraryFailed": "We could not load the library",
+  "wellEditRoutine": "Edit routine",
+  "wellDone": "Done",
+  "@wellDone": {
+    "description": "Button: finish editing"
+  },
+  "wellEditRoutineIntro": "Choose what fits each part of the day. Leaving a slot free is fine.",
+  "wellSaveRoutine": "Save routine",
+  "wellNothingPlanned": "Nothing planned today",
+  "wellNothingPlannedBody": "A free day is fine. Add something small if you would like to.",
+  "wellPlanSomething": "Plan something",
+  "wellNotTodaySwapSkip": "Not today? Swap or skip",
+  "wellMyWellness": "My Wellness",
+  "@wellMyWellness": {
+    "description": "Name of the wellness hub (breadcrumb)"
+  },
+  "wellBreathingSubtitle": "Short, gentle pacing you can change at any time. Nothing to hold, nothing to get right.",
+  "wellExercises": "Exercises",
+  "wellSleepStressSubtitle": "A steady wind-down, a look at your week, and short tools for heavier moments.",
+  "wellWindDownTime": "Wind-down time",
+  "wellExploreWebSubtitle": "Your plan for today, and practices to explore when you want them.",
+  "wellSaved": "Saved",
+  "@wellSaved": {
+    "description": "Button opening saved (bookmarked) sessions"
+  },
+  "wellExploreByNeed": "Explore by what you need",
+  "wellSessions": "Sessions",
+  "wellSeeAll": "See all",
+  "wellTodaysPlan": "Today’s plan",
+  "wellOpenRoutine": "Open routine",
+  "wellNothingPlannedShort": "Nothing planned today. A free day is fine.",
+  "wellForThisEvening": "For this evening",
+  "@wellForThisEvening": {
+    "description": "Eyebrow label, shown in capitals"
+  },
+  "wellGentleClose": "A gentle way to close the day.",
+  "wellStart": "Start",
+  "wellStartNamed": "Start {title}",
+  "@wellStartNamed": {
+    "description": "Screen reader label",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "wellDetails": "Details",
+  "wellDetailsFor": "Details for {title}",
+  "@wellDetailsFor": {
+    "description": "Screen reader label",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "wellClear": "Clear",
+  "@wellClear": {
+    "description": "Clear all filters"
+  },
+  "wellLibrary": "Library",
+  "wellLibrarySubtitle": "Beginner-friendly by default, with chair-based and eyes-open versions throughout.",
+  "wellEditEachPart": "Edit each part of the day",
+  "wellYourDay": "Your day",
+  "wellDailyRoutine": "Daily routine",
+  "wellDailyRoutineSubtitle": "A short plan for today, built around your time and energy. Swap or skip anything.",
+  "wellEyebrow": "{category} · {detail}",
+  "@wellEyebrow": {
+    "description": "Eyebrow over a practice title, e.g. 'Yoga · Evening' or 'Yoga · 15 min'",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "wellMinutesShort": "{minutes} min",
+  "@wellMinutesShort": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "wellYouWillNeed": "You will need",
+  "wellThePoses": "The poses",
+  "wellWhatHappens": "What happens",
+  "wellComfortSafety": "Comfort and safety",
+  "wellRemoveFromSaved": "Remove from saved",
+  "wellSaveForLater": "Save for later",
+  "wellSavedForLater": "Saved for later",
+  "wellRemovedFromSaved": "Removed from saved",
+  "wellLoadPracticeFailed": "We could not load this practice",
+  "wellPracticeUnavailable": "This practice is not available",
+  "wellPracticeUnavailableBody": "It may have been updated or withdrawn after review. The library has similar sessions.",
+  "wellOneMinute": "One minute",
+  "@wellOneMinute": {
+    "description": "Eyebrow label, shown in capitals"
+  },
+  "wellPauseAnywhere": "A pause you can take anywhere",
+  "wellSixBreaths": "Six slow breaths. Eyes open or closed, sitting or standing.",
+  "wellStartOneMinuteReset": "Start one-minute reset",
+  "wellBreathCardSemantic": "{title}, {pattern}, {minutes, plural, =1{1 minute} other{{minutes} minutes}}",
+  "@wellBreathCardSemantic": {
+    "description": "Screen reader label for a breathing exercise",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "pattern": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "wellPatternMinutes": "{pattern} · {minutes} min",
+  "@wellPatternMinutes": {
+    "placeholders": {
+      "pattern": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "wellGentleByDesign": "Gentle by design",
+  "wellGentleByDesignBody": "No breath holding and nothing forceful. If you feel dizzy, light-headed or more anxious, stop and breathe normally.",
+  "wellPreferNotBreath": "Prefer not to focus on the breath?",
+  "wellPreferNotBreathBody": "That is common. Grounding through your senses keeps attention outside the body.",
+  "wellAll": "All",
+  "@wellAll": {
+    "description": "Category chip: all categories"
+  },
+  "wellLength": "Length",
+  "@wellLength": {
+    "description": "Filter group: session length"
+  },
+  "wellFormat": "Format",
+  "wellComfort": "Comfort",
+  "wellChairFriendlyDesc": "Every movement has a seated version.",
+  "wellEyesOpenDesc": "Nothing asks you to close your eyes or turn inward.",
+  "wellShowSessions": "{count, plural, =1{Show 1 session} other{Show {count} sessions}}",
+  "@wellShowSessions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wellNoFilterMatches": "Nothing matches those filters",
+  "wellNoFilterMatchesBody": "Try fewer filters or a different word. Chair-based and eyes-open versions exist for most sessions.",
+  "wellClearFilters": "Clear filters",
+  "wellLoading": "Loading",
+  "wellOffline": "You are offline",
+  "wellLoadFailed": "We could not load this",
+  "wellCheckConnection": "Check your connection and try again.",
+  "wellLoadRoutineFailed": "We could not load today’s routine",
+  "wellMetaAudioTranscript": "audio with transcript",
+  "@wellMetaAudioTranscript": {
+    "description": "Lower-case item in a 'Yoga · 15 min · ...' meta line"
+  },
+  "wellMetaChairOption": "chair option",
+  "@wellMetaChairOption": {
+    "description": "Lower-case item in a meta line"
+  },
+  "wellMetaEyesOpen": "eyes open",
+  "@wellMetaEyesOpen": {
+    "description": "Lower-case item in a meta line"
+  },
+  "wellFormatReadShort": "Read",
+  "@wellFormatReadShort": {
+    "description": "Format of a practice: text to read"
+  },
+  "wellBadgeChairOption": "Chair option",
+  "wellBadgeEyesOpen": "Eyes open",
+  "wellBadgeEyesOpenOption": "Eyes-open option",
+  "wellBadgeCaptions": "Captions",
+  "wellBadgeTranscript": "Transcript",
+  "wellTileSemantic": "{label}. {caption}",
+  "@wellTileSemantic": {
+    "description": "Screen reader label for a category tile",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "caption": {
+        "type": "String"
+      }
+    }
+  },
+  "wellTileYogaCaption": "Gentle movement, chair options",
+  "wellTileMeditationCaption": "Eyes-open options throughout",
+  "wellTileBreathingCaption": "Gentle pacing, no holding",
+  "wellTileSleepCaption": "Wind-down and grounding",
+  "wellSuggestedBecause": "Suggested because: {reason}",
+  "@wellSuggestedBecause": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "wellFootnote": "Wellness practices support general wellbeing. They do not treat any condition or replace professional care.",
+  "wellNothingSaved": "Nothing saved yet",
+  "wellNothingSavedBody": "Tap the bookmark on any session to keep it here.",
+  "wellPause": "Pause",
+  "wellPlay": "Play",
+  "wellTimeOf": "{position} of {total}",
+  "@wellTimeOf": {
+    "description": "Progress, e.g. '2:10 of 10:00'",
+    "placeholders": {
+      "position": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "wellStopWhenever": "Stop whenever you need to",
+  "wellUnsafeHelp": "If you feel unsafe or overwhelmed, you can get help right now. It is always free.",
+  "wellStopSession": "Stop the session",
+  "wellGetHelpNow": "Get help now",
+  "wellClose": "Close",
+  "wellOpenPracticeFailed": "We could not open this practice",
+  "wellLoadingPractice": "Loading the practice",
+  "wellAllDoneToday": "All done for today",
+  "wellMinLeftToday": "About {minutes} min left today",
+  "@wellMinLeftToday": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "wellNothingElsePlanned": "Nothing else planned today",
+  "wellMinimumDay": "Minimum-effort day",
+  "wellMinimumDayDesc": "Keeps one short activity. Your week stays intact.",
+  "wellMinimumDayOn": "Today is down to one short activity",
+  "wellMinimumDayOff": "Your full plan is back",
+  "wellMetaAudio": "audio",
+  "@wellMetaAudio": {
+    "description": "Lower-case item in a meta line: audio-only practice"
+  },
+  "wellMarkDone": "Mark done: {title}",
+  "@wellMarkDone": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "wellMarkNotDone": "Mark not done: {title}",
+  "@wellMarkNotDone": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "wellItemSemantic": "{title}, {meta}",
+  "@wellItemSemantic": {
+    "description": "Screen reader label: practice title and its details",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "meta": {
+        "type": "String"
+      }
+    }
+  },
+  "wellItemSemanticSkipped": "{title}, {meta}, skipped for today",
+  "@wellItemSemanticSkipped": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "meta": {
+        "type": "String"
+      }
+    }
+  },
+  "wellSkippedTomorrowFresh": "Skipped for today · tomorrow starts fresh",
+  "wellUndo": "Undo",
+  "wellUndoSkip": "Undo skip: {title}",
+  "@wellUndoSkip": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "wellReplaceOrSkip": "Replace or skip",
+  "wellSwapAudioOnly": "audio only",
+  "wellSwapSimilar": "similar calming effect",
+  "wellSwapSheetIntro": "{slot} · {minutes} min. Not feeling it today?",
+  "@wellSwapSheetIntro": {
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "wellSwapFor": "Swap for {title}",
+  "@wellSwapFor": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "wellSwappedFor": "Swapped for {title}",
+  "@wellSwappedFor": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "wellSkipForToday": "Skip for today",
+  "wellSkipForTodayDesc": "No streak to break. Tomorrow starts fresh.",
+  "wellSkippedToast": "Skipped for today. Nothing is lost.",
+  "wellEditWholeRoutine": "Edit the whole routine",
+  "wellChooseFor": "Choose for {slot}",
+  "@wellChooseFor": {
+    "description": "Sheet title; slot is a lower-case time of day, e.g. 'morning'",
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "wellLoadOptionsFailed": "We could not load the options",
+  "wellNothingSuitsSlot": "Nothing suits this slot right now",
+  "wellLeavingFreeFine": "Leaving it free is fine.",
+  "wellLeaveSlotFree": "Leave {slot} free",
+  "@wellLeaveSlotFree": {
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "wellSlotIntentMorning": "Morning · 3 to 10 min. An achievable start with some movement.",
+  "wellSlotIntentMidday": "Midday · 2 to 5 min. A pause that fits around work.",
+  "wellSlotIntentAfternoon": "Afternoon · 5 to 15 min. Something active or meaningful.",
+  "wellSlotIntentEvening": "Evening · 5 to 15 min. A gentle transition out of the day.",
+  "wellSlotIntentBeforeSleep": "Before sleep · 3 to 10 min. Supports a steady bedtime.",
+  "wellAddSomethingFor": "Add something for {slot}",
+  "@wellAddSomethingFor": {
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "wellFreeSlotFine": "Optional. A free slot is fine.",
+  "wellChange": "Change",
+  "wellChangeSlotActivity": "Change {slot} activity",
+  "@wellChangeSlotActivity": {
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "wellRemoveFromSlot": "Remove from {slot}",
+  "@wellRemoveFromSlot": {
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "wellSlotNowFree": "{slot} is now free",
+  "@wellSlotNowFree": {
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "wellLighterDay": "A lighter day",
+  "wellLighterDayBody": "The rest of today’s plan is resting, not lost. Switch it off whenever you like.",
+  "wellTodayDone": "That is today, done",
+  "wellRestIsPlan": "Rest is part of the plan too.",
+  "wellHowPlanned": "How today was planned",
+  "wellHowPlannedGoals": "From your goals: steadier evenings and less daily stress.",
+  "wellHowPlannedTime": "Sized to the time you said you have on weekdays.",
+  "wellHowPlannedRatings": "Shaped by what you rated helpful, and less of what was not.",
+  "wellHowPlannedNoStreak": "Skipping never counts against you. There is no streak to break.",
+  "wellTonight": "Tonight",
+  "@wellTonight": {
+    "description": "Eyebrow label, shown in capitals"
+  },
+  "wellTonightWindDownOn": "Tonight · wind-down on",
+  "@wellTonightWindDownOn": {
+    "description": "Eyebrow label, shown in capitals"
+  },
+  "wellTakeItSlowly": "Take it slowly",
+  "wellWindDownStartsAt": "Wind-down starts at {time}",
+  "@wellWindDownStartsAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "wellWindDownOnBody": "Lights low, phone quiet. Start the body scan whenever you are ready, or simply rest.",
+  "wellWindDownPlanBody": "About {minutes} minutes, ending with lights out at {time}.",
+  "@wellWindDownPlanBody": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "wellBeginBodyScan": "Begin body scan",
+  "wellEndWindDown": "End wind-down",
+  "wellStartWindDownNow": "Start wind-down now",
+  "wellWindDownChecklist": "Wind-down checklist",
+  "wellHowDidYouSleep": "How did you sleep?",
+  "wellLastNight": "Last night",
+  "wellHoursMinutes": "{hours} h {minutes} m",
+  "@wellHoursMinutes": {
+    "description": "Sleep duration; minutes is two digits",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "wellLoadSleepWeekFailed": "We could not load your sleep week",
+  "wellRateFewNights": "Rate a few nights and your week appears here.",
+  "wellSleepWeekSemantic": "Sleep this week, between {low} and {high} a night",
+  "@wellSleepWeekSemantic": {
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "wellSleepAverage": "Average this week {average}, from your own check-ins.",
+  "@wellSleepAverage": {
+    "placeholders": {
+      "average": {
+        "type": "String"
+      }
+    }
+  },
+  "wellSteadyBedtimeFallback": "Why a steady bedtime helps",
+  "wellMinRead": "{minutes} min read",
+  "@wellMinRead": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "wellPoorSleepTitle": "If poor sleep keeps going",
+  "wellPoorSleepBody": "When sleep difficulty lasts for weeks or affects your days, a professional can help look at why. These practices support a routine; they do not treat insomnia.",
+  "wellFindHelp": "Find help",
+  "wellWindDownReminder": "A gentle reminder 20 minutes before lights out. It stays quiet and never repeats.",
+  "wellStartAt": "Start at {time}",
+  "@wellStartAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "wellLightsOutAt": "Lights out at {time}",
+  "@wellLightsOutAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "wellBreatheIn": "Breathe in",
+  "@wellBreatheIn": {
+    "description": "Breathing cue shown in the circle"
+  },
+  "wellBreatheOut": "Breathe out",
+  "@wellBreatheOut": {
+    "description": "Breathing cue shown in the circle"
+  },
+  "wellBreatheRest": "Rest",
+  "@wellBreatheRest": {
+    "description": "Breathing cue: short natural pause between breaths (not holding)"
+  },
+  "wellPaused": "Paused",
+  "wellSlower": "Slower",
+  "wellFaster": "Faster",
+  "wellPaceSemantic": "Your pace: {inhale} seconds in, {exhale} seconds out",
+  "@wellPaceSemantic": {
+    "placeholders": {
+      "inhale": {
+        "type": "int"
+      },
+      "exhale": {
+        "type": "int"
+      }
+    }
+  },
+  "wellYourPace": "Your pace",
+  "wellResume": "Resume",
+  "wellFinish": "Finish",
+  "wellLightHeaded": "Feeling light-headed? Stop and breathe normally.",
+  "wellTryGrounding": "Try grounding instead",
+  "wellStopAndClose": "Stop and close",
+  "wellSafetyInfo": "Safety information",
+  "wellBreathStopInfo": "Keep the breath gentle and never hold it. If you feel dizzy, light-headed, short of breath, panicky or more distressed, stop and breathe normally.",
+  "wellBreathHowReduced": "Breathe in while the count runs on “{inCue}”, and out on “{outCue}”. Through your nose if that is comfortable.",
+  "@wellBreathHowReduced": {
+    "description": "Instruction when animations are off; the cues are the 'Breathe in'/'Breathe out' labels",
+    "placeholders": {
+      "inCue": {
+        "type": "String"
+      },
+      "outCue": {
+        "type": "String"
+      }
+    }
+  },
+  "wellBreathHow": "In as it grows, out as it shrinks. Breathe through your nose if that is comfortable.",
+  "wellTranscript": "Transcript",
+  "@wellTranscript": {
+    "description": "Written text of an audio session"
+  },
+  "wellSleepTimer": "Sleep timer",
+  "wellSleepTimerOff": "Off · play to the end",
+  "wellPauseAfter": "Pause after {minutes} min",
+  "@wellPauseAfter": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "wellCloseSession": "Close session",
+  "wellCaptionsOn": "Captions on",
+  "wellCaptionsOff": "Captions off",
+  "wellClosePlayer": "Close player",
+  "wellSleepTimerSet": "{minutes, plural, =1{Sleep timer, 1 minute} other{Sleep timer, {minutes} minutes}}",
+  "@wellSleepTimerSet": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "wellPoseOf": "Pose {current} of {total}",
+  "@wellPoseOf": {
+    "description": "Yoga player progress; shown in capitals",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "wellStageOf": "Stage {current} of {total}",
+  "@wellStageOf": {
+    "description": "Audio player progress; shown in capitals",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "wellSeated": "Seated: {line}",
+  "@wellSeated": {
+    "description": "Instruction for the chair version of a pose",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "wellBack10": "Back 10 seconds",
+  "wellForward10": "Forward 10 seconds",
+  "wellStandingVersion": "Standing version",
+  "wellChairVersion": "Chair version",
+  "wellNextPose": "Next pose",
+  "wellBackgroundSound": "Background sound",
+  "wellBackgroundSoundOn": "Background sound on",
+  "wellBackgroundSoundOff": "Background sound off",
+  "wellPlaybackSpeed": "Playback speed {speed}",
+  "@wellPlaybackSpeed": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "wellSafetyWhenStop": "Safety: when to stop",
+  "wellPainDizziness": "Pain, dizziness or distress?",
+  "wellStopAnyTime": "Stop at any time",
+  "wellHideTranscript": "Hide transcript",
+  "wellVideoSemantic": "{title} video",
+  "@wellVideoSemantic": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "wellVideoChairSemantic": "{title} video, chair version",
+  "@wellVideoChairSemantic": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "wellTranscriptLineSemantic": "{time}, {title}. {line}",
+  "@wellTranscriptLineSemantic": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      },
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "wellRestWell": "Rest well",
+  "wellNicelyDone": "Nicely done",
+  "wellAnyPracticeCounts": "Any practice counts.",
+  "wellEverythingToday": "That is everything for today.",
+  "wellProgressToday": "That is {done} of {total} for today.",
+  "@wellProgressToday": {
+    "description": "done/total are number words from wellNumberWord",
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "wellNumberWord": "{n, select, 0{none} 1{one} 2{two} 3{three} 4{four} 5{five} 6{six} 7{seven} 8{eight} other{{n}}}",
+  "@wellNumberWord": {
+    "description": "A small number (given as digits) written as a word inside a sentence; keep other{{n}} for larger numbers",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "wellDoneBody": "{title} · {minutes} min. {progress}",
+  "@wellDoneBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      },
+      "progress": {
+        "type": "String"
+      }
+    }
+  },
+  "wellDoneBodyQuiet": "{title} · {minutes} min. {progress} Nothing else to do tonight.",
+  "@wellDoneBodyQuiet": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      },
+      "progress": {
+        "type": "String"
+      }
+    }
+  },
+  "wellStoppingFine": "Stopping is always fine",
+  "wellPractisedFor": "You practised for {minutes} min. That still counts, if you want it to.",
+  "@wellPractisedFor": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "wellListeningIsPractice": "Listening to what you need is part of the practice.",
+  "wellCountItToday": "Count it for today",
+  "wellBackToToday": "Back to today",
+  "wellTalkWithCompanion": "Talk about it with the companion",
+  "wellFeedbackPrompt": "Your answer shapes what we suggest next.",
+  "wellFeedbackHelpfulReply": "Thank you. We will suggest more like this.",
+  "wellFeedbackNotHelpfulReply": "Thanks for saying. We will suggest it less often and try something different.",
+  "wellFeedbackUncomfortableReply": "Thank you for telling us. We will stop suggesting this one. You never need to push through discomfort.",
+  "wellGentlerOption": "A gentler option",
+  "wellHowDidThatFeel": "How did that feel?",
+  "wellFeedbackNotSaved": "Your answer did not save. Try again in a moment.",
+  "wellWorseReply": "We are sorry it made things harder. We will not suggest it again. If the feeling stays with you, talking to someone can help.",
+  "wellTalkItThrough": "Talk it through",
+  "wellTalkItThroughSub": "AI companion · not a clinician",
+  "wellFindProfessional": "Find a professional",
+  "wellFindProfessionalSub": "Counsellors and psychologists with time this week",
+  "wellNeedHelpNow": "Need help right now?",
+  "wellNeedHelpNowSub": "Free, immediate support, any time",
+  "wellMettafyDisclaimer": "Mettafy supports wellbeing. It does not diagnose or treat.",
+  "@wellMettafyDisclaimer": {
+    "description": "Keep the name Mettafy untranslated"
+  }
+}

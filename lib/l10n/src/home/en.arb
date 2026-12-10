@@ -1,0 +1,666 @@
+{
+  "homeGoodMorning": "Good morning, {name}",
+  "@homeGoodMorning": {
+    "description": "Greeting before noon.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Asha"
+      }
+    }
+  },
+  "homeGoodAfternoon": "Good afternoon, {name}",
+  "@homeGoodAfternoon": {
+    "description": "Greeting from noon to 5 pm.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Asha"
+      }
+    }
+  },
+  "homeGoodEvening": "Good evening, {name}",
+  "@homeGoodEvening": {
+    "description": "Greeting after 5 pm.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Asha"
+      }
+    }
+  },
+  "homeWelcomeName": "Welcome, {name}",
+  "@homeWelcomeName": {
+    "description": "Greeting for a new person.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Asha"
+      }
+    }
+  },  "homeGoodMorningPlain": "Good morning",
+  "@homeGoodMorningPlain": {
+    "description": "Home greeting when the person has not given a name"
+  },
+  "homeGoodAfternoonPlain": "Good afternoon",
+  "@homeGoodAfternoonPlain": {
+    "description": "Home greeting when the person has not given a name"
+  },
+  "homeGoodEveningPlain": "Good evening",
+  "@homeGoodEveningPlain": {
+    "description": "Home greeting when the person has not given a name"
+  },
+  "homeWelcomePlain": "Welcome",
+  "@homeWelcomePlain": {
+    "description": "Home greeting when the person has not given a name"
+  },
+
+  "homeNotifications": "Notifications",
+  "homeYourProfile": "Your profile",
+  "@homeYourProfile": {
+    "description": "Screen reader label for the avatar button."
+  },
+  "homeWebSubtitleNew": "A few small steps make Mettafy yours. Take them in any order.",
+  "homeWebSubtitle": "One activity left today, and Thursday’s consultation is confirmed.",
+  "homeDailyCheckIn": "Daily check-in",
+  "homeContinueRoutine": "Continue routine",
+  "homePreviewStates": "Preview home states",
+  "@homePreviewStates": {
+    "description": "Design-review tool button."
+  },
+  "homePreviewState": "Preview home state",
+  "@homePreviewState": {
+    "description": "Design-review tool sheet title."
+  },
+  "homeNotDiagnoseFooter": "Mettafy supports wellbeing. It does not diagnose.",
+  "homeSignInToContinue": "Sign in to continue",
+  "homeLeadNewUser": "New User",
+  "@homeLeadNewUser": {
+    "description": "Design-review state name."
+  },
+  "homeLeadReturning": "Returning User",
+  "@homeLeadReturning": {
+    "description": "Design-review state name."
+  },
+  "homeLeadIncomplete": "Incomplete Assessment",
+  "@homeLeadIncomplete": {
+    "description": "Design-review state name."
+  },
+  "homeLeadCompleted": "Completed Assessment",
+  "@homeLeadCompleted": {
+    "description": "Design-review state name."
+  },
+  "homeLeadAppointment": "Upcoming Appointment",
+  "@homeLeadAppointment": {
+    "description": "Design-review state name."
+  },
+  "homeLeadInactive": "No Recent Activity",
+  "@homeLeadInactive": {
+    "description": "Design-review state name."
+  },
+  "homeLeadReview": "Professional Review Recommended",
+  "@homeLeadReview": {
+    "description": "Design-review state name."
+  },
+  "homeCheckInsThisWeek": "{count} of {total} check-ins this week",
+  "@homeCheckInsThisWeek": {
+    "description": "Screen reader label of the week ring.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "homeOverviewEyebrowWide": "Wellness overview · this week",
+  "homeThisWeek": "This week",
+  "homeHeroTitle": "Steadier evenings",
+  "homeHeroBodyWide": "You checked in on {count} of the last {days} days, and winding down is taking you less time than a fortnight ago.",
+  "@homeHeroBodyWide": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "homeHeroBody": "You checked in on {count} of the last {days} days, and winding down is taking you less time.",
+  "@homeHeroBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "homeCountOfTotal": "{count} of {total}",
+  "@homeCountOfTotal": {
+    "description": "Week stat value, e.g. \"4 of 7\".",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "homeStatCheckIns": "Check-ins",
+  "@homeStatCheckIns": {
+    "description": "Week stat label."
+  },
+  "homeMinutes": "{minutes} min",
+  "@homeMinutes": {
+    "description": "Duration, short form.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "homeStatPractice": "Practice",
+  "@homeStatPractice": {
+    "description": "Week stat label (minutes practised)."
+  },
+  "homeStatAverageSleep": "Average sleep",
+  "@homeStatAverageSleep": {
+    "description": "Week stat label."
+  },
+  "homeSeeInsights": "See insights",
+  "homeFirstStepsTitle": "Three small steps to make this yours",
+  "homeFirstStepsBody": "Take them in any order, or come back later.",
+  "homeFirstStepAccount": "Create your account",
+  "@homeFirstStepAccount": {
+    "description": "Checklist item (already done)."
+  },
+  "homeFirstStepCheck": "Take the wellbeing check",
+  "homeFirstStepBreathing": "Try a breathing reset",
+  "homeStepsDone": "{done} of {total} steps done",
+  "@homeStepsDone": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "homeResumeCheckTitle": "Pick up your wellbeing check",
+  "homeResumeCheckProgress": "{answered} of {total} answered · about {minutes} min left",
+  "@homeResumeCheckProgress": {
+    "placeholders": {
+      "answered": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "homeAnswered": "{answered} of {total} answered",
+  "@homeAnswered": {
+    "placeholders": {
+      "answered": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "homeResumeCheckSaved": "Your answers so far are saved on your account.",
+  "homeResume": "Resume",
+  "@homeResume": {
+    "description": "Button: continue the wellbeing check."
+  },
+  "homeResultReadyTitle": "Your wellbeing check is ready",
+  "homeCompletedToday": "Completed today",
+  "homeResultReadyBody": "Most areas sit in a typical range. Sleep stands out as the one worth some attention.",
+  "homeScreeningNotDiagnosis": "A screening result, not a diagnosis.",
+  "homeViewResults": "View results",
+  "homeNoCatchUpTitle": "No catching up needed",
+  "homeNoCatchUpBody": "It has been a little while, and that is fine. Nothing was lost. Start with a single minute.",
+  "homeOneMinuteReset": "One-minute reset",
+  "homeLighterPlan": "Lighter plan",
+  "homeLighterPlanToast": "Today is down to one short activity",
+  "homeReviewTitle": "A professional view could help",
+  "homeReviewBody": "Your recent screening suggests it may be worth talking things through with a qualified professional. This is a suggestion, not a diagnosis.",
+  "homeFindProfessional": "Find a professional",
+  "homeNotNow": "Not now",
+  "homeToday": "Today",
+  "@homeToday": {
+    "description": "Appointment day."
+  },
+  "homeTomorrow": "Tomorrow",
+  "@homeTomorrow": {
+    "description": "Appointment day."
+  },
+  "homeInDays": "{days, plural, =1{In 1 day} other{In {days} days}}",
+  "@homeInDays": {
+    "description": "Appointment day, counted in calendar days.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "homeAppointmentWhen": "Appointment · {when}",
+  "@homeAppointmentWhen": {
+    "description": "Eyebrow, e.g. \"Appointment · tomorrow\".",
+    "placeholders": {
+      "when": {
+        "type": "String",
+        "example": "tomorrow"
+      }
+    }
+  },
+  "homeVideoConsultation": "Video consultation · {minutes} min",
+  "@homeVideoConsultation": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "homeKindVideo": "{kind} · Video, {minutes} min",
+  "@homeKindVideo": {
+    "description": "Professional kind and session length.",
+    "placeholders": {
+      "kind": {
+        "type": "String",
+        "example": "Psychologist"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "homeDetails": "Details",
+  "homeReschedule": "Reschedule",
+  "homeJoinOpens": "Join opens 10 minutes before the start.",
+  "homeAppointmentsEyebrow": "Appointments",
+  "@homeAppointmentsEyebrow": {
+    "description": "Eyebrow (shown in capitals)."
+  },
+  "homeNothingBooked": "Nothing booked",
+  "homeNothingBookedBody": "When you want to talk to someone, you can find a time here.",
+  "homeMoodQuestion": "How are you right now?",
+  "homeTapToCheckIn": "Tap to check in",
+  "homeCheckInSavedMood": "Check-in saved · {mood}",
+  "@homeCheckInSavedMood": {
+    "description": "Toast after saving; mood is the chosen mood label.",
+    "placeholders": {
+      "mood": {
+        "type": "String",
+        "example": "Okay"
+      }
+    }
+  },
+  "homeAddDetail": "Add detail",
+  "@homeAddDetail": {
+    "description": "Toast action: open the full check-in."
+  },
+  "homeRoutineLoadError": "Your routine didn’t load",
+  "homeDailyPlan": "Daily activity plan",
+  "homeTodaysRoutine": "Today’s routine",
+  "homeDoneCount": "{done} of {total} done",
+  "@homeDoneCount": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "homeSeeAll": "See all",
+  "homeNothingPlanned": "Nothing planned for today. Rest counts too.",
+  "homeRoutineMeta": "{slot} · {minutes} min",
+  "@homeRoutineMeta": {
+    "description": "Routine row, e.g. \"Morning · 8 min\".",
+    "placeholders": {
+      "slot": {
+        "type": "String",
+        "example": "Morning"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "homeRoutineMetaWeb": "{slot} · {minutes} min · {category}",
+  "@homeRoutineMetaWeb": {
+    "placeholders": {
+      "slot": {
+        "type": "String",
+        "example": "Morning"
+      },
+      "minutes": {
+        "type": "int"
+      },
+      "category": {
+        "type": "String",
+        "example": "Yoga"
+      }
+    }
+  },
+  "homeRoutineRowLabel": "{title}, {meta}",
+  "@homeRoutineRowLabel": {
+    "description": "Screen reader label of a routine row.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Gentle stretch"
+      },
+      "meta": {
+        "type": "String",
+        "example": "Morning · 8 min"
+      }
+    }
+  },
+  "homeRoutineSkipped": "{meta} · skipped",
+  "@homeRoutineSkipped": {
+    "placeholders": {
+      "meta": {
+        "type": "String",
+        "example": "Morning · 8 min"
+      }
+    }
+  },
+  "homeReplaceOrSkip": "Replace or skip",
+  "homeNotTodayTitle": "Not today?",
+  "homeSwapShorter": "Swap for something shorter",
+  "homeSwappedToast": "Swapped for a 3-minute grounding",
+  "homeSkipKeepWeek": "Skip for today",
+  "homeSkippedToast": "Skipped. That is completely fine.",
+  "homeTalkItThrough": "Talk it through",
+  "homeTalkPrompt": "Want to talk it through?",
+  "@homeTalkPrompt": {
+    "description": "Home: full-width invitation to open the AI companion (phone)"
+  },
+  "homeAiCompanion": "AI companion",
+  "homeHumanSupport": "Human support",
+  "homeAiNotClinician": "AI · not a clinician",
+  "homeCompanionPrompt": "Whatever is on your mind, you can talk it through here, in your own words.",
+  "homeContinueConversation": "Continue the conversation",
+  "homeTalkByVoice": "Talk by voice",
+  "homeMoodWeekFew": "Check in on a few more days to see your week take shape.",
+  "homeMoodWeekSteady": "Steady across the days you checked in.",
+  "homeMoodWeekRange": "Lowest on {low}, highest on {high}.",
+  "@homeMoodWeekRange": {
+    "description": "Weekday names.",
+    "placeholders": {
+      "low": {
+        "type": "String",
+        "example": "Tue"
+      },
+      "high": {
+        "type": "String",
+        "example": "Sat"
+      }
+    }
+  },
+  "homeMoodMonthFew": "A few more weeks of check-ins will show your trend.",
+  "homeMoodMonthUp": "A gentle upward drift over the last few weeks.",
+  "homeMoodMonthDown": "A little lower than a few weeks ago.",
+  "homeMoodMonthSteady": "Fairly steady over the last few weeks.",
+  "homeMoodThisWeek": "Mood this week",
+  "homeMoodThisMonth": "Mood this month",
+  "homeRangeWeek": "Week",
+  "@homeRangeWeek": {
+    "description": "Chart range toggle."
+  },
+  "homeRangeMonth": "Month",
+  "@homeRangeMonth": {
+    "description": "Chart range toggle."
+  },
+  "homeChartLabel": "{title}. {summary}",
+  "@homeChartLabel": {
+    "description": "Screen reader label of the mood chart.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Mood this week"
+      },
+      "summary": {
+        "type": "String",
+        "example": "Steady across the days you checked in."
+      }
+    }
+  },
+  "homeAssessmentSummary": "Assessment summary",
+  "homeMoodCheckTypical": "Mood check · typical range",
+  "homeTodayScreening": "Today · a screening, not a diagnosis",
+  "homeResultTypicalLabel": "Result in the typical part of the range",
+  "homeWellbeingCheck": "Wellbeing check",
+  "homeSleepThisWeek": "Sleep this week",
+  "homeSleep": "Sleep",
+  "@homeSleep": {
+    "description": "Card title."
+  },
+  "homeAverage": "average",
+  "@homeAverage": {
+    "description": "After the average sleep value, e.g. \"7h 10m average\"."
+  },
+  "homeSleepChartLabel": "Sleep each night this week, from your check-ins. Average {average}.",
+  "@homeSleepChartLabel": {
+    "placeholders": {
+      "average": {
+        "type": "String",
+        "example": "7h 10m"
+      }
+    }
+  },
+  "homeSleepLongest": "Longest on {day}, from your check-in answers.",
+  "@homeSleepLongest": {
+    "placeholders": {
+      "day": {
+        "type": "String",
+        "example": "Sat"
+      }
+    }
+  },
+  "homeSleepEmpty": "Answer the sleep question in your check-in to see your nights here.",
+  "homeSupportTitle": "Support, when you want it",
+  "homeSupportBody": "Psychiatrists, psychologists and counsellors with time this week.",
+  "homeNeedHelpNow": "Need help right now?",
+  "homeContactEmergency": "Contact local emergency services or {crisisLine}.",
+  "@homeContactEmergency": {
+    "placeholders": {
+      "crisisLine": {
+        "type": "String",
+        "example": "Tele-MANAS 14416"
+      }
+    }
+  },
+  "homeEyebrow": "Home",
+  "@homeEyebrow": {
+    "description": "Page eyebrow: the Home section."
+  },
+  "homeCheckInSubtitle": "A minute to notice how you are. Only the mood is needed; everything else is optional.",
+  "homeCancel": "Cancel",
+  "homeSaveCheckIn": "Save check-in",
+  "homeScaleEnergyQuestion": "How is your energy?",
+  "homeEnergyLow": "Low",
+  "@homeEnergyLow": {
+    "description": "Energy level."
+  },
+  "homeEnergySteady": "Steady",
+  "@homeEnergySteady": {
+    "description": "Energy level."
+  },
+  "homeEnergyHigh": "High",
+  "@homeEnergyHigh": {
+    "description": "Energy level."
+  },
+  "homeScaleSleepQuestion": "How did you sleep last night?",
+  "homeSleepPoorly": "Poorly",
+  "@homeSleepPoorly": {
+    "description": "How you slept."
+  },
+  "homeSleepLightly": "Lightly",
+  "@homeSleepLightly": {
+    "description": "How you slept."
+  },
+  "homeSleepOkay": "Okay",
+  "@homeSleepOkay": {
+    "description": "How you slept."
+  },
+  "homeSleepWell": "Well",
+  "@homeSleepWell": {
+    "description": "How you slept."
+  },
+  "homeScaleStressQuestion": "How much stress have you felt today?",
+  "homeStressVeryLittle": "Very little",
+  "@homeStressVeryLittle": {
+    "description": "Amount of stress."
+  },
+  "homeStressSome": "Some",
+  "@homeStressSome": {
+    "description": "Amount of stress."
+  },
+  "homeStressQuiteALot": "Quite a lot",
+  "@homeStressQuiteALot": {
+    "description": "Amount of stress."
+  },
+  "homeChooseOne": "Choose one",
+  "@homeChooseOne": {
+    "description": "Shown until a mood is chosen."
+  },
+  "homeOptional": "Optional",
+  "@homeOptional": {
+    "description": "Marks an optional question."
+  },
+  "homeNoteLabel": "Anything you want to remember? (optional)",
+  "homeNoteHint": "A word or a few lines about today",
+  "homeNoteHelper": "Only you can see this note.",
+  "homeCheckInPrivacy": "Check-ins help you notice patterns over time. They are private to you and are not a diagnosis. Skip anything you like.",
+  "homeSupportSheetTitle": "You don’t have to face this alone",
+  "@homeSupportSheetTitle": {
+    "description": "Safety: shown when a check-in note suggests risk."
+  },
+  "homeSupportSheetBody": "Your check-in is saved. What you wrote sounds really hard. If you might act on thoughts of harming yourself, or you are not safe right now, please talk to someone now.",
+  "@homeSupportSheetBody": {
+    "description": "Safety text: have it reviewed by a native speaker."
+  },
+  "homeCall": "Call",
+  "@homeCall": {
+    "description": "Button: phone a crisis line."
+  },
+  "homeMoreHelp": "More ways to get help now",
+  "homeBackToHome": "Back to Home",
+  "homeNotEmergency": "Mettafy is not an emergency service and does not monitor check-ins.",
+  "homeConnectionError": "Check your connection and try again.",
+  "homeMarkAllRead": "Mark all as read",
+  "homeNotificationSettings": "Notification settings",
+  "homeNotificationsNew": "New",
+  "@homeNotificationsNew": {
+    "description": "Group of new notifications."
+  },
+  "homeNotificationsEarlier": "Earlier",
+  "@homeNotificationsEarlier": {
+    "description": "Group of older notifications."
+  },
+  "homeAllCaughtUpSentence": "You are all caught up.",
+  "homeNewSinceLastLooked": "{count, plural, =1{1 new since you last looked.} other{{count} new since you last looked.}}",
+  "@homeNewSinceLastLooked": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeNotificationLabel": "{title}. {body}. {when}",
+  "@homeNotificationLabel": {
+    "description": "Screen reader label of a notification.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "body": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String",
+        "example": "2 h ago"
+      }
+    }
+  },
+  "homeNotificationUnreadLabel": "Unread. {title}. {body}. {when}",
+  "@homeNotificationUnreadLabel": {
+    "description": "Screen reader label of an unread notification.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "body": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String",
+        "example": "2 h ago"
+      }
+    }
+  },
+  "homeNotificationPrivacy": "Notifications never show results, professional names or conversation text on your lock screen.",
+  "homeFilterAll": "All",
+  "@homeFilterAll": {
+    "description": "Filter chip."
+  },
+  "homeFilterUnread": "Unread",
+  "@homeFilterUnread": {
+    "description": "Filter chip."
+  },
+  "homeFilterUnreadCount": "Unread · {count}",
+  "@homeFilterUnreadCount": {
+    "description": "Filter chip with the unread count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeAllCaughtUp": "You are all caught up",
+  "homeAllCaughtUpBody": "New reminders and updates will appear here.",
+  "homeNothingHereYet": "Nothing here yet",
+  "homeNothingHereYetBody": "Reminders, appointment updates and your weekly review will appear here.",
+  "homeShowAll": "Show all",
+  "homeNotificationsLoadError": "We could not load your notifications",
+  "homeJustNow": "Just now",
+  "@homeJustNow": {
+    "description": "Notification time."
+  },
+  "homeMinutesAgo": "{minutes} min ago",
+  "@homeMinutesAgo": {
+    "description": "Notification time.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "homeHoursAgo": "{hours} h ago",
+  "@homeHoursAgo": {
+    "description": "Notification time.",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "homeYesterday": "Yesterday",
+  "@homeYesterday": {
+    "description": "Notification time."
+  }
+}

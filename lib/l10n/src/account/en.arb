@@ -1,0 +1,22 @@
+{
+  "accountRestoreTitle": "Restore your account?",
+  "@accountRestoreTitle": {
+    "description": "Sign-in found a deleted account in cold storage: dialog title."
+  },
+  "accountRestoreBody": "This account was deleted. Everything in it is kept safely and can come back now, just as you left it.",
+  "@accountRestoreBody": {
+    "description": "Dialog body: the account was deleted but can be restored as it was."
+  },
+  "accountRestoreAction": "Restore my account",
+  "@accountRestoreAction": {
+    "description": "Button that restores the deleted account."
+  },
+  "accountRestoreNotNow": "Not now",
+  "@accountRestoreNotNow": {
+    "description": "Button that closes the restore dialog."
+  },
+  "accountRestoreDeclined": "Your account stays deleted. To have it erased for good, contact us.",
+  "@accountRestoreDeclined": {
+    "description": "Shown on the sign-in screen after choosing not to restore."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "appTitle": "Mettafy",
+  "languageIndianGroup": "印度语言",
+  "languageGlobalGroup": "其他语言",
+  "languageCrisisTitle": "危机信息保持本地化",
+  "languageCrisisBody": "无论你选择哪种语言，“立即求助”都会显示 {crisisLine} 和印度的紧急服务。",
+  "languageAiTitle": "AI 伙伴会说你的语言",
+  "languageAiNote": "AI 伙伴会用你选择的语言回复。在我们改进期间，部分回答可能比英文版更简单。",
+  "languageSaveFailed": "已在此设备上更改。暂时无法保存到你的账户，下次会自动重试。"
+}

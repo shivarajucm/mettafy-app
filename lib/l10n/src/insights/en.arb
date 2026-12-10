@@ -1,0 +1,1071 @@
+{
+  "insRangeWeek": "Week",
+  "@insRangeWeek": {
+    "description": "Range selector option."
+  },
+  "insRangeMonth": "Month",
+  "@insRangeMonth": {
+    "description": "Range selector option."
+  },
+  "insRangeQuarter": "3 months",
+  "@insRangeQuarter": {
+    "description": "Range selector option."
+  },
+  "insRangeWeekPhrase": "this week",
+  "@insRangeWeekPhrase": {
+    "description": "Used inside sentences, e.g. \"Mood over this week\"."
+  },
+  "insRangeMonthPhrase": "the last four weeks",
+  "@insRangeMonthPhrase": {
+    "description": "Used inside sentences, e.g. \"Mood over the last four weeks\"."
+  },
+  "insRangeQuarterPhrase": "the last three months",
+  "@insRangeQuarterPhrase": {
+    "description": "Used inside sentences, e.g. \"Mood over the last three months\"."
+  },
+  "insPeriod": "{start} to {end}",
+  "@insPeriod": {
+    "description": "Date range, e.g. \"30 November to 6 December\".",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "insMetricMood": "Mood",
+  "@insMetricMood": {
+    "description": "Metric name."
+  },
+  "insMetricSleep": "Sleep",
+  "@insMetricSleep": {
+    "description": "Metric name."
+  },
+  "insMetricStress": "Stress",
+  "@insMetricStress": {
+    "description": "Metric name."
+  },
+  "insMetricEnergy": "Energy",
+  "@insMetricEnergy": {
+    "description": "Metric name."
+  },
+  "insMetricPractice": "Practice",
+  "@insMetricPractice": {
+    "description": "Metric name: minutes of wellbeing practice."
+  },
+  "insMetricCheckins": "Check-ins",
+  "@insMetricCheckins": {
+    "description": "Metric name: daily check-ins."
+  },
+  "insLegendMood": "Mood, self-rated",
+  "@insLegendMood": {
+    "description": "Chart legend."
+  },
+  "insLegendSleep": "Sleep, hours (estimated)",
+  "@insLegendSleep": {
+    "description": "Chart legend."
+  },
+  "insLegendStress": "Stress, self-rated",
+  "@insLegendStress": {
+    "description": "Chart legend."
+  },
+  "insLegendEnergy": "Energy, self-rated",
+  "@insLegendEnergy": {
+    "description": "Chart legend."
+  },
+  "insLegendPractice": "Practice, minutes",
+  "@insLegendPractice": {
+    "description": "Chart legend."
+  },
+  "insLegendCheckins": "Check-ins",
+  "@insLegendCheckins": {
+    "description": "Chart legend."
+  },
+  "insMinutes": "{count} min",
+  "@insMinutes": {
+    "description": "Minutes, abbreviated.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "insCheckedIn": "Checked in",
+  "@insCheckedIn": {
+    "description": "Value: the person checked in that day."
+  },
+  "insNoCheckIn": "No check-in",
+  "@insNoCheckIn": {
+    "description": "Value: no check-in that day."
+  },
+  "insDaysOfTotal": "{count} of {total} days",
+  "@insDaysOfTotal": {
+    "description": "e.g. \"5 of 7 days\".",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "insCountOfTotal": "{count} of {total}",
+  "@insCountOfTotal": {
+    "description": "e.g. \"5 of 7\" (days checked in).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "insHoursMinutes": "{hours} h {minutes} m",
+  "@insHoursMinutes": {
+    "description": "Duration, e.g. \"7 h 05 m\"; minutes are always two digits.",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "insYouAddedNote": "You added a note.",
+  "@insYouAddedNote": {
+    "description": "Chart marker: a day with a note (the note text is never shown)."
+  },
+  "insUsualForming": "Your usual range is still forming.",
+  "@insUsualForming": {
+    "description": "Neutral comparison with the person's own baseline."
+  },
+  "insUsualClose": "Close to your usual ({value}).",
+  "@insUsualClose": {
+    "description": "Neutral comparison; value like \"3.4\" or \"7 h 05 m\".",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "insUsualLower": "A little lower than your usual ({value}).",
+  "@insUsualLower": {
+    "description": "Neutral comparison, never a judgement.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "insUsualHigher": "A little higher than your usual ({value}).",
+  "@insUsualHigher": {
+    "description": "Neutral comparison, never a judgement.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "insChartNoEntries": "{metric}: no entries for {range}.",
+  "@insChartNoEntries": {
+    "description": "Chart text alternative; range is a phrase like \"this week\".",
+    "placeholders": {
+      "metric": {
+        "type": "String"
+      },
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "insChartSummary": "{metric} over {range}. Lowest {low} on {lowDay}, highest {high} on {highDay}. {baseline}",
+  "@insChartSummary": {
+    "description": "Chart text alternative for screen readers; range like \"this week\", lowDay/highDay are day labels, baseline is a sentence.",
+    "placeholders": {
+      "metric": {
+        "type": "String"
+      },
+      "range": {
+        "type": "String"
+      },
+      "low": {
+        "type": "String"
+      },
+      "lowDay": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      },
+      "highDay": {
+        "type": "String"
+      },
+      "baseline": {
+        "type": "String"
+      }
+    }
+  },
+  "insChartEvent": "{day}, {note}",
+  "@insChartEvent": {
+    "description": "One marked day in the chart text alternative.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "insChartWithMarkers": "{summary} Marked: {markers}",
+  "@insChartWithMarkers": {
+    "description": "Chart text alternative followed by the marked days.",
+    "placeholders": {
+      "summary": {
+        "type": "String"
+      },
+      "markers": {
+        "type": "String"
+      }
+    }
+  },
+  "insSeeTrend": "See the trend",
+  "@insSeeTrend": {
+    "description": "Button / link."
+  },
+  "insFindProfessional": "Find a professional",
+  "@insFindProfessional": {
+    "description": "Button / link."
+  },
+  "insSignInToContinue": "Sign in to continue",
+  "@insSignInToContinue": {
+    "description": "Error message."
+  },
+  "insStateReady": "Overview with data",
+  "@insStateReady": {
+    "description": "Design-review state picker option."
+  },
+  "insStateLoading": "Loading",
+  "@insStateLoading": {
+    "description": "Design-review state picker option."
+  },
+  "insStateEmpty": "Empty · no check-ins yet",
+  "@insStateEmpty": {
+    "description": "Design-review state picker option."
+  },
+  "insStateInsufficient": "Building baseline · fewer than 3 check-ins",
+  "@insStateInsufficient": {
+    "description": "Design-review state picker option."
+  },
+  "insStateConsent": "Trends consent needed",
+  "@insStateConsent": {
+    "description": "Design-review state picker option."
+  },
+  "insStateUpgrade": "Needs Mettafy Pro · 3-month view",
+  "@insStateUpgrade": {
+    "description": "Design-review state picker option. Do not translate \"Mettafy Pro\"."
+  },
+  "insStateError": "Error",
+  "@insStateError": {
+    "description": "Design-review state picker option."
+  },
+  "insSectionMoodStress": "Mood and stress",
+  "@insSectionMoodStress": {
+    "description": "Report section."
+  },
+  "insSectionMoodStressDesc": "Averages and how many days you added a note (never the note itself)",
+  "@insSectionMoodStressDesc": {
+    "description": "Report section description."
+  },
+  "insSectionSleep": "Sleep",
+  "@insSectionSleep": {
+    "description": "Report section."
+  },
+  "insSectionSleepDesc": "Average hours and nights below your usual",
+  "@insSectionSleepDesc": {
+    "description": "Report section description."
+  },
+  "insSectionPractice": "Practice and routine",
+  "@insSectionPractice": {
+    "description": "Report section."
+  },
+  "insSectionPracticeDesc": "Sessions and minutes",
+  "@insSectionPracticeDesc": {
+    "description": "Report section description."
+  },
+  "insSectionCheckins": "Check-in consistency",
+  "@insSectionCheckins": {
+    "description": "Report section."
+  },
+  "insSectionCheckinsDesc": "How many days you checked in",
+  "@insSectionCheckinsDesc": {
+    "description": "Report section description."
+  },
+  "insSectionNotes": "Your check-in notes",
+  "@insSectionNotes": {
+    "description": "Report section."
+  },
+  "insSectionNotesDesc": "Off by default. Notes stay private unless you include them",
+  "@insSectionNotesDesc": {
+    "description": "Report section description."
+  },
+  "insSectionScreenings": "Screening results",
+  "@insSectionScreenings": {
+    "description": "Report section."
+  },
+  "insSectionScreeningsDesc": "Latest results only. A screening result, not a diagnosis",
+  "@insSectionScreeningsDesc": {
+    "description": "Report section description."
+  },
+  "insChartCompared": "{summary} Compared with {metric}: {reading}",
+  "@insChartCompared": {
+    "description": "Chart text alternative with a compared metric; reading is a sentence from the server.",
+    "placeholders": {
+      "summary": {
+        "type": "String"
+      },
+      "metric": {
+        "type": "String"
+      },
+      "reading": {
+        "type": "String"
+      }
+    }
+  },
+  "insLegendUsualRange": "Your usual range",
+  "@insLegendUsualRange": {
+    "description": "Chart legend: the shaded band."
+  },
+  "insLegendNoted": "Something you noted",
+  "@insLegendNoted": {
+    "description": "Chart legend: marker for a day with a note."
+  },
+  "insTableUsualForming": "Usual still forming",
+  "@insTableUsualForming": {
+    "description": "Table cell: the usual range is not known yet."
+  },
+  "insTableNearUsual": "Near your usual",
+  "@insTableNearUsual": {
+    "description": "Table cell."
+  },
+  "insTableAboveUsual": "Above your usual",
+  "@insTableAboveUsual": {
+    "description": "Table cell."
+  },
+  "insTableBelowUsual": "Below your usual",
+  "@insTableBelowUsual": {
+    "description": "Table cell."
+  },
+  "insTableDay": "Day",
+  "@insTableDay": {
+    "description": "Table column heading."
+  },
+  "insTableDate": "Date",
+  "@insTableDate": {
+    "description": "Table column heading."
+  },
+  "insTableCompared": "Compared with usual",
+  "@insTableCompared": {
+    "description": "Table column heading."
+  },
+  "insTableNoEntry": "No entry",
+  "@insTableNoEntry": {
+    "description": "Table cell: nothing recorded that day."
+  },
+  "insTableNotEstimated": "Not estimated",
+  "@insTableNotEstimated": {
+    "description": "Table cell: no value is guessed for missing days."
+  },
+  "insTimeRange": "Time range",
+  "@insTimeRange": {
+    "description": "Screen-reader label of the range selector."
+  },
+  "insCaptionWeek": "This week",
+  "@insCaptionWeek": {
+    "description": "Caption naming the range shown."
+  },
+  "insCaptionMonth": "Last 4 weeks",
+  "@insCaptionMonth": {
+    "description": "Caption naming the range shown."
+  },
+  "insCaptionQuarter": "Last 3 months",
+  "@insCaptionQuarter": {
+    "description": "Caption naming the range shown."
+  },
+  "insOpenTrend": "{metric}, open the detailed trend",
+  "@insOpenTrend": {
+    "description": "Screen-reader label of a card.",
+    "placeholders": {
+      "metric": {
+        "type": "String"
+      }
+    }
+  },
+  "insCheckinsCount": "{count, plural, =1{1 check-in} other{{count} check-ins}}",
+  "@insCheckinsCount": {
+    "description": "Number of check-ins used by the chart.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "insTwoSentences": "{first} {second}",
+  "@insTwoSentences": {
+    "description": "Two sentences shown one after the other (both from the server).",
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "insOutOfFive": "of 5",
+  "@insOutOfFive": {
+    "description": "Follows a score, e.g. \"3.4 of 5\"."
+  },
+  "insUsualFormingProgress": "Usual range forming · {progress}",
+  "@insUsualFormingProgress": {
+    "description": "progress like \"5 of 14 days\".",
+    "placeholders": {
+      "progress": {
+        "type": "String"
+      }
+    }
+  },
+  "insHeatLess": "Less",
+  "@insHeatLess": {
+    "description": "Heatmap legend: low end of the scale."
+  },
+  "insHeatMoreMinutes": "More minutes",
+  "@insHeatMoreMinutes": {
+    "description": "Heatmap legend: high end of the scale."
+  },
+  "insPracticeHeatSemantics": "Practice on {days} of the last {total} days",
+  "@insPracticeHeatSemantics": {
+    "description": "Screen-reader label of the practice heatmap.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "insCheckinConsistency": "Check-in consistency",
+  "@insCheckinConsistency": {
+    "description": "Card title."
+  },
+  "insCheckinHeatSemantics": "Checked in on {days} of the last {total} days",
+  "@insCheckinHeatSemantics": {
+    "description": "Screen-reader label of the check-in heatmap.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "insMissedDaysNote": "Missed days are fine. Trends use what is there and never fill gaps with estimates.",
+  "@insMissedDaysNote": {
+    "description": "Note."
+  },
+  "insPersonalGoals": "Personal goals",
+  "@insPersonalGoals": {
+    "description": "Card title."
+  },
+  "insGoalSemantics": "{title}: {caption}",
+  "@insGoalSemantics": {
+    "description": "Screen-reader label of a goal (both parts from the server).",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "caption": {
+        "type": "String"
+      }
+    }
+  },
+  "insHowWorkedOut": "How this was worked out",
+  "@insHowWorkedOut": {
+    "description": "Expandable section toggle."
+  },
+  "insHideHowWorkedOut": "Hide how this was worked out",
+  "@insHideHowWorkedOut": {
+    "description": "Screen-reader label when expanded."
+  },
+  "insFactUsed": "What it used",
+  "@insFactUsed": {
+    "description": "Label (shown uppercase) before the data an insight used."
+  },
+  "insFactWhen": "When",
+  "@insFactWhen": {
+    "description": "Label (shown uppercase) before when the data was collected."
+  },
+  "insFactMayMean": "What it may mean",
+  "@insFactMayMean": {
+    "description": "Label (shown uppercase)."
+  },
+  "insFactCannotTell": "What it cannot tell you",
+  "@insFactCannotTell": {
+    "description": "Label (shown uppercase)."
+  },
+  "insNotNow": "Not now",
+  "@insNotNow": {
+    "description": "Button."
+  },
+  "insReviewPromptNote": "A suggestion, not a diagnosis. Nothing is shared unless you choose to.",
+  "@insReviewPromptNote": {
+    "description": "Note under a suggestion to talk to a professional."
+  },
+  "insInsufficientTitle": "Nearly enough for a trend",
+  "@insInsufficientTitle": {
+    "description": "State title."
+  },
+  "insCheckinsSoFar": "{count, plural, =0{No check-ins} =1{One check-in} =2{Two check-ins} other{{count} check-ins}}",
+  "@insCheckinsSoFar": {
+    "description": "Start of \"… so far\" in the building-baseline message.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "insMoreToGo": "{count, plural, =1{One more} other{{count} more}}",
+  "@insMoreToGo": {
+    "description": "Check-ins still needed, in the building-baseline message.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "insInsufficientBody": "{soFar} so far. {more} and we can draw your first line without guessing.",
+  "@insInsufficientBody": {
+    "description": "soFar like \"Two check-ins\", more like \"One more\".",
+    "placeholders": {
+      "soFar": {
+        "type": "String"
+      },
+      "more": {
+        "type": "String"
+      }
+    }
+  },
+  "insCheckInNow": "Check in now",
+  "@insCheckInNow": {
+    "description": "Button."
+  },
+  "insInsufficientNote": "We never fill gaps with estimates.",
+  "@insInsufficientNote": {
+    "description": "Note."
+  },
+  "insConsentTitle": "Turn on trends and insights",
+  "@insConsentTitle": {
+    "description": "State title."
+  },
+  "insConsentBody": "Insights compare your own check-ins and practice with your usual, and point out patterns. Nothing is shared with anyone.",
+  "@insConsentBody": {
+    "description": "State body."
+  },
+  "insConsentCta": "Turn on insights",
+  "@insConsentCta": {
+    "description": "Button."
+  },
+  "insConsentNote": "You can turn this off at any time in Privacy settings.",
+  "@insConsentNote": {
+    "description": "Note."
+  },
+  "insErrorTitle": "We could not load your insights",
+  "@insErrorTitle": {
+    "description": "Error title."
+  },
+  "insErrorBody": "This is a problem on our side or with the connection. Your data is safe.",
+  "@insErrorBody": {
+    "description": "Error body."
+  },
+  "insTryAgain": "Try again",
+  "@insTryAgain": {
+    "description": "Button."
+  },
+  "insErrorNote": "Still not working? Check-ins you make now will be added once we are back.",
+  "@insErrorNote": {
+    "description": "Note."
+  },
+  "insEmptyTitle": "Your trends start here",
+  "@insEmptyTitle": {
+    "description": "Empty state title."
+  },
+  "insEmptyBody": "Check in a few times and this page fills with your own patterns: mood, sleep and practice.",
+  "@insEmptyBody": {
+    "description": "Empty state body."
+  },
+  "insEmptyCta": "Do a first check-in",
+  "@insEmptyCta": {
+    "description": "Button."
+  },
+  "insEmptyNote": "It takes about ten seconds.",
+  "@insEmptyNote": {
+    "description": "Note."
+  },
+  "insCheckinsDone": "{done} of {total} check-ins done",
+  "@insCheckinsDone": {
+    "description": "Screen-reader label of the progress dots.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "insLoading": "Loading your insights",
+  "@insLoading": {
+    "description": "Screen-reader label while loading."
+  },
+  "insStatePickerTitle": "Preview insights state",
+  "@insStatePickerTitle": {
+    "description": "Design-review sheet title."
+  },
+  "insMetricAndMetric": "{first} and {second}",
+  "@insMetricAndMetric": {
+    "description": "Title when two metrics are compared, e.g. \"Stress and sleep\".",
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "insEventLine": "{day}: {note}",
+  "@insEventLine": {
+    "description": "A marked day and its note, e.g. \"Tue 2 Dec: You added a note.\"",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "insCompareWith": "Compare with",
+  "@insCompareWith": {
+    "description": "Label before a metric chip."
+  },
+  "insUsualFormingTitle": "Your usual range is still forming",
+  "@insUsualFormingTitle": {
+    "description": "Card title."
+  },
+  "insUsualFormingBody": "We set it from 14 days of {metric} ratings. Until then the line shows only what you entered, and we make no comparisons.",
+  "@insUsualFormingBody": {
+    "description": "metric is a lower-case metric name like \"mood\".",
+    "placeholders": {
+      "metric": {
+        "type": "String"
+      }
+    }
+  },
+  "insUsualRangeProgress": "Usual range: {progress}",
+  "@insUsualRangeProgress": {
+    "description": "Screen-reader label; progress like \"5 of 14 days\".",
+    "placeholders": {
+      "progress": {
+        "type": "String"
+      }
+    }
+  },
+  "insDaysAWeek": "{count} days a week",
+  "@insDaysAWeek": {
+    "description": "count may be a decimal like \"4.5\".",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "insPerWeek": "{value} a week",
+  "@insPerWeek": {
+    "description": "value like \"40 min\".",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "insComparedWithUsual": "Compared with your usual",
+  "@insComparedWithUsual": {
+    "description": "Card title."
+  },
+  "insYourUsual": "Your usual",
+  "@insYourUsual": {
+    "description": "Label under the usual value."
+  },
+  "insUsualExplained": "Your usual is the middle of your own entries over the four weeks before this week.",
+  "@insUsualExplained": {
+    "description": "Explanation."
+  },
+  "insExplainShows": "What this shows",
+  "@insExplainShows": {
+    "description": "Section heading."
+  },
+  "insExplainNotShow": "What it does not show",
+  "@insExplainNotShow": {
+    "description": "Section heading."
+  },
+  "insExplainNext": "What you could do next",
+  "@insExplainNext": {
+    "description": "Section heading."
+  },
+  "insThingsNoted": "Things you noted",
+  "@insThingsNoted": {
+    "description": "Card title."
+  },
+  "insNothingNoted": "Nothing noted in this period. Days you add a note to a check-in are marked here and on the chart; the note itself stays private.",
+  "@insNothingNoted": {
+    "description": "Empty state."
+  },
+  "insKeepItGoing": "Keep it going",
+  "@insKeepItGoing": {
+    "description": "Card title."
+  },
+  "insRelatedActivities": "Related activities",
+  "@insRelatedActivities": {
+    "description": "Card title."
+  },
+  "insActivityMeta": "{minutes} min · {category}",
+  "@insActivityMeta": {
+    "description": "Activity details, e.g. \"5 min · Breathing\".",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "insShareView": "Share this view with a professional",
+  "@insShareView": {
+    "description": "Button."
+  },
+  "insReportWeekly": "Weekly report",
+  "@insReportWeekly": {
+    "description": "Report title."
+  },
+  "insReportMonthly": "Monthly report",
+  "@insReportMonthly": {
+    "description": "Report title."
+  },
+  "insReportQuarterly": "Three-month summary",
+  "@insReportQuarterly": {
+    "description": "Report title."
+  },
+  "insExportCopied": "Summary copied. PDF export is not ready in this version yet.",
+  "@insExportCopied": {
+    "description": "Toast."
+  },
+  "insQuarterlyUpgradeTitle": "The quarterly report comes with Mettafy Pro",
+  "@insQuarterlyUpgradeTitle": {
+    "description": "Upgrade card title. Do not translate \"Mettafy Pro\"."
+  },
+  "insUseMonthlyReport": "Use the monthly report",
+  "@insUseMonthlyReport": {
+    "description": "Button."
+  },
+  "insReportLoadFailed": "We could not load your report",
+  "@insReportLoadFailed": {
+    "description": "Error title."
+  },
+  "insCheckConnection": "Check your connection and try again.",
+  "@insCheckConnection": {
+    "description": "Error body."
+  },
+  "insReportLoading": "Loading your report",
+  "@insReportLoading": {
+    "description": "Screen-reader label while loading."
+  },
+  "insStatCheckins": "Check-ins",
+  "@insStatCheckins": {
+    "description": "Stat tile label."
+  },
+  "insStatPractice": "Practice",
+  "@insStatPractice": {
+    "description": "Stat tile label."
+  },
+  "insStatAvgSleep": "Avg sleep",
+  "@insStatAvgSleep": {
+    "description": "Stat tile label: average sleep."
+  },
+  "insWentWell": "What went well",
+  "@insWentWell": {
+    "description": "Report heading."
+  },
+  "insWorthNoticing": "Worth noticing",
+  "@insWorthNoticing": {
+    "description": "Report heading."
+  },
+  "insSuggestionNextWeek": "SUGGESTION FOR NEXT WEEK",
+  "@insSuggestionNextWeek": {
+    "description": "Small uppercase label."
+  },
+  "insSuggestion": "SUGGESTION",
+  "@insSuggestion": {
+    "description": "Small uppercase label."
+  },
+  "insUpdateRoutine": "Update my routine",
+  "@insUpdateRoutine": {
+    "description": "Button."
+  },
+  "insTryIt": "Try it",
+  "@insTryIt": {
+    "description": "Button."
+  },
+  "insReportFootnote": "Built from your own check-ins and activity. Not a clinical assessment. Weekly, monthly and three-month reports follow the same format.",
+  "@insReportFootnote": {
+    "description": "Footnote."
+  },
+  "insShareWithPro": "Share with a professional",
+  "@insShareWithPro": {
+    "description": "Card title."
+  },
+  "insShareIntro": "Choose what goes in. Nothing is sent until you agree below, and you can withdraw access later.",
+  "@insShareIntro": {
+    "description": "Card intro."
+  },
+  "insSharedWith": "Shared with {name}",
+  "@insSharedWith": {
+    "description": "Banner title / toast; name is a professional's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "insSharedWithGeneric": "Shared with your professional",
+  "@insSharedWithGeneric": {
+    "description": "Banner title when the name is unknown."
+  },
+  "insSharedBody": "{count, plural, =1{They see only the 1 section you chose, for {period}.} other{They see only the {count} sections you chose, for {period}.}}",
+  "@insSharedBody": {
+    "description": "period like \"30 November to 6 December\".",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "insWithdraw": "Withdraw",
+  "@insWithdraw": {
+    "description": "Button: withdraw access to the shared summary."
+  },
+  "insWithdrawn": "Access withdrawn. The summary is no longer shared.",
+  "@insWithdrawn": {
+    "description": "Toast."
+  },
+  "insWhatToInclude": "What to include",
+  "@insWhatToInclude": {
+    "description": "Section label (shown uppercase)."
+  },
+  "insSendTo": "Send to",
+  "@insSendTo": {
+    "description": "Section label (shown uppercase)."
+  },
+  "insCareTeamMember": "{kind} · your care team",
+  "@insCareTeamMember": {
+    "description": "Under a professional's name; kind like \"Psychologist\".",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "insNobodyDownload": "Nobody, I will download it",
+  "@insNobodyDownload": {
+    "description": "Option."
+  },
+  "insKeepCopy": "Keep a copy for yourself",
+  "@insKeepCopy": {
+    "description": "Option description."
+  },
+  "insPreviewWhatTheySee": "Preview what they will see",
+  "@insPreviewWhatTheySee": {
+    "description": "Button."
+  },
+  "insPreview": "Preview",
+  "@insPreview": {
+    "description": "Sheet title."
+  },
+  "insChooseOneSection": "Choose at least one section to continue.",
+  "@insChooseOneSection": {
+    "description": "Hint."
+  },
+  "insShareSummary": "Share summary",
+  "@insShareSummary": {
+    "description": "Button."
+  },
+  "insExportPdf": "Export PDF",
+  "@insExportPdf": {
+    "description": "Button."
+  },
+  "insConsentAgree": "I agree to share this summary with {name}.",
+  "@insConsentAgree": {
+    "description": "Consent checkbox, first sentence; name is a professional's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "insConsentDetail": "They will see only the sections above. I can withdraw access at any time in Privacy settings.",
+  "@insConsentDetail": {
+    "description": "Consent checkbox, second sentence (in the person's own voice)."
+  },
+  "insConsentSemantics": "{agree} {state}",
+  "@insConsentSemantics": {
+    "description": "Screen-reader label: the consent sentence then \"Checked\"/\"Not checked\".",
+    "placeholders": {
+      "agree": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "insChecked": "Checked",
+  "@insChecked": {
+    "description": "Checkbox state for screen readers."
+  },
+  "insNotChecked": "Not checked",
+  "@insNotChecked": {
+    "description": "Checkbox state for screen readers."
+  },
+  "insPreviewNotes": "Your check-in notes from this period, shown in full.",
+  "@insPreviewNotes": {
+    "description": "Preview line for a report section."
+  },
+  "insPreviewScreenings": "Your latest screening results. A screening result, not a diagnosis.",
+  "@insPreviewScreenings": {
+    "description": "Preview line for a report section."
+  },
+  "insPreviewHeader": "{name} · {title}",
+  "@insPreviewHeader": {
+    "description": "Report preview header, e.g. \"Asha · Weekly report\".",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "insPreviewFootnote": "Self-reported data shared by {name} with consent. Not a clinical assessment.",
+  "@insPreviewFootnote": {
+    "description": "name is the person's first name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "insNotIncluded": "Not included: {sections}.",
+  "@insNotIncluded": {
+    "description": "sections is a comma-separated list of section names.",
+    "placeholders": {
+      "sections": {
+        "type": "String"
+      }
+    }
+  },
+  "insNotIncludedNothing": "Not included: nothing left out.",
+  "@insNotIncludedNothing": {
+    "description": "When every section is included."
+  },
+  "insTitle": "Insights",
+  "@insTitle": {
+    "description": "Page title."
+  },
+  "insWhatWeNoticed": "What we noticed",
+  "@insWhatWeNoticed": {
+    "description": "Section heading."
+  },
+  "insOverviewFootnote": "Built from your own check-ins and activity. Not a clinical assessment.",
+  "@insOverviewFootnote": {
+    "description": "Footnote."
+  },
+  "insViewAsChart": "View as chart",
+  "@insViewAsChart": {
+    "description": "Button label."
+  },
+  "insViewAsTable": "View as table",
+  "@insViewAsTable": {
+    "description": "Button label."
+  },
+  "insDownloadPdf": "Download as PDF",
+  "@insDownloadPdf": {
+    "description": "Button label."
+  },
+  "insWebSubtitle": "Your own patterns, compared with your usual. Built from your check-ins and activity.",
+  "@insWebSubtitle": {
+    "description": "Page subtitle."
+  },
+  "insPreviewStates": "Preview insights states",
+  "@insPreviewStates": {
+    "description": "Design-review button label."
+  },
+  "insStatCheckinDays": "Check-in days",
+  "@insStatCheckinDays": {
+    "description": "Stat tile label."
+  },
+  "insStatAverageSleep": "Average sleep",
+  "@insStatAverageSleep": {
+    "description": "Stat tile label."
+  },
+  "insStatAverageMood": "Average mood, out of 5",
+  "@insStatAverageMood": {
+    "description": "Stat tile label."
+  },
+  "insDetailSubtitle": "{source}. {period}.",
+  "@insDetailSubtitle": {
+    "description": "Detail page subtitle: where the data comes from (server text), then the date range.",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "insReportSubtitle": "{period}. Keep it for yourself or share it with someone in your care team.",
+  "@insReportSubtitle": {
+    "description": "period like \"30 November to 6 December\".",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "insDownloadPdfShort": "Download PDF",
+  "@insDownloadPdfShort": {
+    "description": "Button."
+  }
+}

@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en-IN" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mettafy — Your companion for everyday mental wellbeing</title>
+  <meta name="description" content="Check in, practise breathing, sleep and meditation, take standard wellbeing checks, talk to an AI companion and book verified professionals by video. Free to start, in 18 languages.">
+  <link rel="canonical" href="{{SITE_URL}}/">
+  <link rel="alternate" hreflang="en-IN" href="{{SITE_URL}}/">
+  <link rel="alternate" hreflang="x-default" href="{{SITE_URL}}/">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#0D1224">
+  <meta name="color-scheme" content="light">
+  <meta name="application-name" content="Mettafy">
+  <meta name="format-detection" content="telephone=no">
+
+  <!-- Social cards -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mettafy">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:url" content="{{SITE_URL}}/">
+  <meta property="og:title" content="Mettafy — Your companion for everyday mental wellbeing">
+  <meta property="og:description" content="Check-ins, guided practice, standard wellbeing checks, an AI companion and verified professionals by video. Free to start, in 18 languages.">
+  <meta property="og:image" content="{{SITE_URL}}/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mettafy: feel steadier, one day at a time">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mettafy — Your companion for everyday mental wellbeing">
+  <meta name="twitter:description" content="Check-ins, guided practice, wellbeing checks, an AI companion and verified professionals. Free to start.">
+  <meta name="twitter:image" content="{{SITE_URL}}/assets/og.png">
+
+  <!-- Icons and app -->
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM summary">
+
+  <!-- Performance: fonts are self-hosted (no third-party requests) -->
+  <link rel="preload" href="/assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css?v={{VERSION}}">
+  <script src="/assets/site.js?v={{VERSION}}" defer></script>
+
+  <!--@JSONLD-->
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <!-- ═══ Header ═══════════════════════════════════════════════════════ -->
+  <header class="nav" data-nav>
+    <div class="wrap nav__in">
+      <a class="brand" href="/" aria-label="Mettafy home">
+        <img src="/assets/mark.svg" alt="" width="32" height="32">
+        <span class="brand__word">mettafy</span>
+      </a>
+      <nav class="nav__links" aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#care">Professionals</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav__cta">
+        <a class="nav__help" href="#help"><span class="dot" aria-hidden="true"></span>Help now</a>
+        <a class="btn btn--ghost btn--sm" href="{{APP_URL}}#/sign-in" data-track="nav_sign_in">Sign in</a>
+        <a class="btn btn--primary btn--sm" href="{{APP_URL}}#/onboarding" data-track="nav_get_started">Get started</a>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu" data-menu-toggle>
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="menu" id="menu" hidden>
+      <nav aria-label="Mobile">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#care">Professionals</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#help">Help now</a>
+      </nav>
+      <div class="menu__cta">
+        <a class="btn btn--ghost" href="{{APP_URL}}#/sign-in">Sign in</a>
+        <a class="btn btn--primary" href="{{APP_URL}}#/onboarding">Get started free</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ═══ Hero ═══════════════════════════════════════════════════════ -->
+    <section class="hero night" aria-labelledby="hero-title">
+      <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="grain" aria-hidden="true"></div>
+      <div class="wrap hero__in">
+        <div class="hero__copy">
+          <p class="eyebrow eyebrow--light intro"><span class="pulse" aria-hidden="true"></span>Free to start · 18 languages · For adults 18+</p>
+          <h1 id="hero-title" class="hero__title intro">
+            Feel steadier,<br><span class="shine">one day at a time.</span>
+          </h1>
+          <p class="hero__lead intro">
+            Mettafy is a calm companion for your mind. Check in, practise, understand your own
+            patterns and talk to an AI companion, then book a verified professional
+            when you want a person.
+          </p>
+          <div class="hero__actions intro">
+            <a class="btn btn--primary btn--lg magnetic" href="{{APP_URL}}#/onboarding" data-track="hero_get_started">
+              Get started free
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn--glass btn--lg" href="{{APP_URL}}#/care" data-track="hero_book">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4"/></svg>
+              Book a session
+            </a>
+          </div>
+          <ul class="hero__trust intro" aria-label="Our promises">
+            <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg>Never a diagnosis</li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg>Verified professionals</li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg>Crisis help is always free</li>
+          </ul>
+        </div>
+
+        <!-- Product preview: the Home screen from the Mettafy design (tool/app_shot) -->
+        <div class="hero__visual" aria-hidden="true" data-tilt>
+          <div class="orb orb--hero"><i></i></div>
+          <div class="phone">
+            <div class="phone__notch"></div>
+            <div class="screen">
+              <img src="/assets/img/app-home.webp" alt="" width="390" height="844" fetchpriority="high" decoding="async">
+            </div>
+          </div>
+          <div class="float float--a" data-depth="0.7">
+            <span class="ic ic--cy"><svg viewBox="0 0 24 24"><path d="M4 18 9 12l4 3 7-8"/></svg></span>
+            <div><b>Sleep is up</b><small>+38 min vs your usual</small></div>
+          </div>
+          <div class="float float--b" data-depth="0.5">
+            <span class="ic ic--vio"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18"/></svg></span>
+            <div><b>Session confirmed</b><small>Thu · 6:30 pm · Video</small></div>
+          </div>
+          <div class="float float--c" data-depth="0.8">
+            <span class="ic ic--ok"><svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg></span>
+            <div><b>Check-in saved</b><small>Feeling good tonight</small></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Languages marquee -->
+      <div class="langs" aria-label="Mettafy speaks 18 languages">
+        <div class="langs__track">
+          <ul>
+            <li lang="en">English</li><li lang="hi">हिन्दी</li><li lang="bn">বাংলা</li><li lang="mr">मराठी</li><li lang="te">తెలుగు</li><li lang="ta">தமிழ்</li><li lang="gu">ગુજરાતી</li><li lang="ur">اردو</li><li lang="kn">ಕನ್ನಡ</li><li lang="or">ଓଡ଼ିଆ</li><li lang="ml">മലയാളം</li><li lang="zh">中文</li><li lang="es">Español</li><li lang="ar">العربية</li><li lang="fr">Français</li><li lang="pt">Português</li><li lang="ru">Русский</li><li lang="sw">Kiswahili</li>
+          </ul>
+          <ul aria-hidden="true">
+            <li>English</li><li>हिन्दी</li><li>বাংলা</li><li>मराठी</li><li>తెలుగు</li><li>தமிழ்</li><li>ગુજરાતી</li><li>اردو</li><li>ಕನ್ನಡ</li><li>ଓଡ଼ିଆ</li><li>മലയാളം</li><li>中文</li><li>Español</li><li>العربية</li><li>Français</li><li>Português</li><li>Русский</li><li>Kiswahili</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ Features (bento) ═══════════════════════════════════════════ -->
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <header class="head reveal">
+          <p class="eyebrow">Everything in one calm place</p>
+          <h2 id="features-title">Small daily steps, and real care when you need it</h2>
+          <p class="lead">Mettafy brings together the things that help most, so looking after your mind fits into a normal day.</p>
+        </header>
+
+        <div class="bento">
+          <article class="card card--span2 card--checkin reveal" data-spot>
+            <div class="card__body">
+              <span class="chip">Daily check-in</span>
+              <h3>Notice how you are, in under a minute</h3>
+              <p>Mood, energy, sleep and what's on your mind. Mettafy turns it into a small plan for today. Try it:</p>
+            </div>
+            <div class="try" data-try>
+              <div class="try__moods" role="radiogroup" aria-label="How are you feeling right now?">
+                <button type="button" role="radio" aria-checked="false" data-mood="low"><span aria-hidden="true">😞</span>Low</button>
+                <button type="button" role="radio" aria-checked="false" data-mood="tense"><span aria-hidden="true">😣</span>Tense</button>
+                <button type="button" role="radio" aria-checked="false" data-mood="okay"><span aria-hidden="true">🙂</span>Okay</button>
+                <button type="button" role="radio" aria-checked="false" data-mood="tired"><span aria-hidden="true">😴</span>Tired</button>
+                <button type="button" role="radio" aria-checked="false" data-mood="good"><span aria-hidden="true">😄</span>Good</button>
+              </div>
+              <div class="try__out" aria-live="polite" data-try-out>
+                <p class="try__hint">Pick one to see the kind of plan Mettafy suggests.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="card card--dark card--companion reveal" data-spot>
+            <span class="chip chip--light">AI companion</span>
+            <h3>Someone to think out loud with, any hour</h3>
+            <p>Talk by text or voice. Clearly an AI, never a therapist, and safety comes first in every message.</p>
+            <div class="orb orb--card" aria-hidden="true"><i></i></div>
+          </article>
+
+          <article class="card reveal" data-spot>
+            <span class="ic ic--lg ic--ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4h6M9 4a2 2 0 0 0-2 2v0h10v0a2 2 0 0 0-2-2M7 6H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-1M8 13l2.5 2.5L16 10"/></svg></span>
+            <h3>Wellbeing checks</h3>
+            <p>Standard questionnaires like PHQ-9, GAD-7 and WHO-5, scored the published way and explained in plain words.</p>
+          </article>
+
+          <article class="card card--span2 card--practice reveal" data-spot>
+            <div class="card__body">
+              <span class="chip">Practice library</span>
+              <h3>Breathe, rest, move, sleep</h3>
+              <p>Guided sessions from one minute to twenty, plus multi-day programmes. Try a slow breath with us now.</p>
+              <button class="btn btn--soft btn--sm" type="button" data-breathe-toggle aria-pressed="false">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span>Breathe for a minute</span>
+              </button>
+            </div>
+            <div class="breath" data-breath aria-hidden="true">
+              <div class="breath__ring"></div>
+              <div class="breath__core"></div>
+              <span class="breath__txt" data-breath-txt>Ready</span>
+            </div>
+            <p class="sr-only" aria-live="polite" data-breath-sr></p>
+          </article>
+
+          <article class="card reveal" data-spot>
+            <span class="ic ic--lg ic--cy" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h3l3-7 4 14 3-7h5"/></svg></span>
+            <h3>Insights about you</h3>
+            <p>Your recent days compared with your own usual, never with other people, with the reason for every insight.</p>
+          </article>
+
+          <article class="card card--image card--wide reveal" data-spot>
+            <img src="/assets/img/morning-stretch.webp" alt="" width="720" height="538" loading="lazy" decoding="async">
+            <div class="card__over">
+              <span class="chip chip--light">Made for real days</span>
+              <h3>From a morning stretch to a sleep story</h3>
+              <p>Sessions for every part of the day, with a plan that changes with how you feel.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ How it works ═══════════════════════════════════════════════ -->
+    <section class="section section--soft" id="how" aria-labelledby="how-title">
+      <div class="wrap how">
+        <header class="head head--left reveal how__head">
+          <p class="eyebrow">How it works</p>
+          <h2 id="how-title">Four steps that build on each other</h2>
+          <p class="lead">Start with a minute a day. Mettafy keeps it gentle: no streaks to lose, no guilt, at most two reminders a day and never during your quiet hours.</p>
+          <a class="btn btn--primary" href="{{APP_URL}}#/onboarding" data-track="how_start">Start in five minutes</a>
+        </header>
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step__n">01</span>
+            <div><h3>Check in</h3><p>Tell Mettafy how today feels. Skip anything you'd rather not answer.</p></div>
+          </li>
+          <li class="step reveal">
+            <span class="step__n">02</span>
+            <div><h3>Practise</h3><p>Follow a short plan that fits your mood: a breath, a stretch, a story for sleep.</p></div>
+          </li>
+          <li class="step reveal">
+            <span class="step__n">03</span>
+            <div><h3>Understand</h3><p>Take a wellbeing check when you like and watch your own patterns take shape.</p></div>
+          </li>
+          <li class="step reveal">
+            <span class="step__n">04</span>
+            <div><h3>Talk to someone</h3><p>Chat with the companion, or book a verified professional and share only what you choose.</p></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ═══ Companion ══════════════════════════════════════════════════ -->
+    <section class="section night night--section" id="companion" aria-labelledby="comp-title">
+      <div class="aurora aurora--soft" aria-hidden="true"><i></i><i></i></div>
+      <div class="wrap split">
+        <div class="split__copy reveal">
+          <p class="eyebrow eyebrow--light">The companion</p>
+          <h2 id="comp-title">An AI that listens, and knows its limits</h2>
+          <p class="lead lead--light">Put feelings into words, untangle a worry or plan a small next step, in your own language. The companion is honest about being an AI and points you to people when that's what will help.</p>
+          <ul class="ticks ticks--light">
+            <li>Every message is screened for risk <em>before</em> the AI reads it</li>
+            <li>Crisis support appears first, and is never behind a paywall</li>
+            <li>Never diagnoses, never pretends to be a clinician</li>
+            <li>Replies in the language you write in</li>
+          </ul>
+        </div>
+        <div class="chat reveal" data-chat aria-label="Example conversation with the Mettafy companion" role="img">
+          <div class="chat__head"><span class="orb orb--xs"><i></i></span><b>Companion</b><span class="chat__ai">AI</span></div>
+          <div class="chat__body" data-chat-body aria-hidden="true">
+            <div class="msg msg--me" data-step>Work has been a lot this week. I can't switch off at night.</div>
+            <div class="msg msg--ai" data-step>That sounds tiring. When work follows you to bed, the mind keeps checking for unfinished things. Would it help to park tomorrow's worries on a list first?</div>
+            <div class="msg msg--me" data-step>Yes, maybe.</div>
+            <div class="msg msg--ai" data-step>Let's do it together, then try a 2-minute longer-exhale breath. If this keeps up for weeks, talking to a professional can really help, and I can show you who's available.</div>
+            <div class="msg msg--card" data-step><img src="/assets/img/worry-parking.webp" alt="" width="56" height="56" loading="lazy"><div><b>Worry parking</b><small>5 min · Wind down</small></div></div>
+          </div>
+          <div class="chat__typing" data-typing><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ Care ═══════════════════════════════════════════════════════ -->
+    <section class="section" id="care" aria-labelledby="care-title">
+      <div class="wrap split split--rev">
+        <div class="care-visual reveal" aria-hidden="true">
+          <div class="pro-card">
+            <div class="pro-card__top">
+              <span class="pro-card__av">AR</span>
+              <div><b>Psychiatrist</b><small>MD · English, Hindi, Kannada</small></div>
+              <span class="badge badge--ok"><svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg>Verified</span>
+            </div>
+            <div class="slots">
+              <span>Thu</span><span class="on">6:30 pm</span><span>7:30 pm</span><span>Fri</span><span>10:00 am</span><span>5:00 pm</span>
+            </div>
+            <div class="pro-card__price">
+              <div><small>Session fee</small><b>₹1,500</b></div>
+              <div class="pro-card__pro"><small>With Pro, 15% off</small><b>₹1,275</b></div>
+            </div>
+            <span class="btn btn--primary btn--block">Confirm and pay</span>
+          </div>
+          <div class="video-tile">
+            <div class="video-tile__dot"></div><span>Video session · secure</span>
+          </div>
+        </div>
+        <div class="split__copy reveal">
+          <p class="eyebrow">Care from real people</p>
+          <h2 id="care-title">Book a verified professional in minutes</h2>
+          <p class="lead">Psychiatrists, clinical and counselling psychologists and counsellors. Our team checks every professional's credentials before their profile goes live.</p>
+          <ol class="mini-steps">
+            <li><b>Find</b> by type of professional, language, fee and time</li>
+            <li><b>Book</b> a slot and pay securely with UPI, card or net banking</li>
+            <li><b>Meet</b> by video inside Mettafy and share only what you choose</li>
+          </ol>
+          <div class="row">
+            <a class="btn btn--primary btn--lg magnetic" href="{{APP_URL}}#/care" data-track="care_book">Book a session</a>
+            <a class="link-arrow" href="#pricing">Pro saves 15% on every session</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ Privacy & safety ═══════════════════════════════════════════ -->
+    <section class="section section--soft" id="privacy" aria-labelledby="privacy-title">
+      <div class="wrap">
+        <header class="head reveal">
+          <p class="eyebrow">Privacy and safety</p>
+          <h2 id="privacy-title">Built on trust, by design</h2>
+          <p class="lead">Mental-health data is personal. These are the rules Mettafy is built on.</p>
+        </header>
+        <div class="grid4">
+          <article class="tile reveal">
+            <span class="ic ic--lg ic--vio" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+            <h3>Yours, privately</h3>
+            <p>Check-ins, answers and conversations are private to you. See what we hold, export it or delete your account any time.</p>
+          </article>
+          <article class="tile reveal">
+            <span class="ic ic--lg ic--cy" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h10M4 12h16M4 17h7"/><circle cx="18" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg></span>
+            <h3>Consent, one choice at a time</h3>
+            <p>Trends, sharing with a professional, audio check-ins: each is a separate choice you can change later.</p>
+          </article>
+          <article class="tile reveal">
+            <span class="ic ic--lg ic--coral" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z"/></svg></span>
+            <h3>Safety before anything</h3>
+            <p>Risk language is screened before any AI sees it, and help-now is one tap away on every screen, always free.</p>
+          </article>
+          <article class="tile reveal">
+            <span class="ic ic--lg ic--ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <h3>Supports, never diagnoses</h3>
+            <p>Checks show where you are today. Only a qualified professional diagnoses, and Mettafy helps you reach one.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ For professionals ══════════════════════════════════════════ -->
+    <section class="section" id="professionals" aria-labelledby="pros-title">
+      <div class="wrap">
+        <div class="pros reveal">
+          <div class="pros__copy">
+            <p class="eyebrow eyebrow--light">For professionals</p>
+            <h2 id="pros-title">A calm workspace for your practice</h2>
+            <p class="lead lead--light">Appointments and availability, client profiles, session notes, care plans, secure messages and video sessions, with the check-ins and insights clients choose to share with you.</p>
+            <ul class="pills">
+              <li>Two-step verification</li><li>Consent-based sharing</li><li>Care plans and goals</li><li>Built-in video</li><li>Shared reports</li>
+            </ul>
+            <div class="row">
+              <a class="btn btn--light" href="{{APP_URL}}#/pro/sign-in" data-track="pro_sign_in">Professional sign-in</a>
+              <!--if:contact_email--><a class="link-arrow link-arrow--light" href="mailto:{{CONTACT_EMAIL}}?subject=Joining%20Mettafy%20as%20a%20professional">Apply to join</a><!--endif-->
+            </div>
+          </div>
+          <div class="pros__panel" aria-hidden="true">
+            <div class="ws-row"><span class="ws-dot ws-dot--ok"></span><b>Today</b><small>4 sessions · 2 notes to finish</small></div>
+            <div class="ws-row"><span class="ws-dot ws-dot--vio"></span><b>Shared insights</b><small>Sleep steadier over 3 weeks</small></div>
+            <div class="ws-row"><span class="ws-dot ws-dot--cy"></span><b>Care plan</b><small>Evening routine · 2 of 3 goals</small></div>
+            <div class="ws-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ Pricing ════════════════════════════════════════════════════ -->
+    <section class="section section--soft" id="pricing" aria-labelledby="pricing-title">
+      <div class="wrap">
+        <header class="head reveal">
+          <p class="eyebrow">Pricing</p>
+          <h2 id="pricing-title">Free to start. Pro when you want more.</h2>
+          <p class="lead">Prepaid, never renews on its own. Crisis support is never behind a paywall.</p>
+          <div class="toggle" role="group" aria-label="Billing period" data-billing>
+            <button type="button" aria-pressed="false" data-period="monthly">Monthly</button>
+            <button type="button" aria-pressed="true" data-period="yearly">Yearly <span class="save">Save 30%</span></button>
+            <span class="toggle__thumb" aria-hidden="true"></span>
+          </div>
+        </header>
+        <div class="plans">
+          <article class="plan-card reveal">
+            <h3>Free</h3>
+            <p class="plan-card__price"><b>₹0</b><span>forever</span></p>
+            <p class="plan-card__sub">Everything you need to start.</p>
+            <ul class="ticks">
+              <li>Daily check-ins and a daily plan</li>
+              <li>Breathing, meditation, sleep and movement sessions</li>
+              <li>Standard wellbeing checks with plain-language results</li>
+              <li>The AI companion, by text and voice</li>
+              <li>Week and month insights</li>
+              <li>Book verified professionals</li>
+              <li>Help now, always</li>
+            </ul>
+            <a class="btn btn--ghost btn--block" href="{{APP_URL}}#/onboarding" data-track="pricing_free">Get started free</a>
+          </article>
+          <article class="plan-card plan-card--pro reveal" data-spot>
+            <span class="plan-card__tag">Best value</span>
+            <h3>Mettafy Pro</h3>
+            <p class="plan-card__price">
+              <b data-price data-monthly="₹299" data-yearly="₹2,499">₹2,499</b>
+              <span data-per data-monthly="per month" data-yearly="per year">per year</span>
+            </p>
+            <p class="plan-card__sub" data-note data-monthly="Billed monthly, prepaid." data-yearly="About ₹208 a month, prepaid for the year.">About ₹208 a month, prepaid for the year.</p>
+            <ul class="ticks ticks--light">
+              <li>Everything in Free</li>
+              <li><b>15% off every consultation</b>. Your professional still earns their full fee</li>
+              <li>Long-term insights over three months and more</li>
+              <li>Longer reports to share with your professional</li>
+              <li>Reminders before it ends, no auto-renewal</li>
+            </ul>
+            <a class="btn btn--light btn--block" href="{{APP_URL}}#/settings/subscription" data-track="pricing_pro">Go Pro</a>
+          </article>
+        </div>
+        <p class="fine">Prices in Indian rupees. Professionals set their own session fees.</p>
+      </div>
+    </section>
+
+    <!-- ═══ FAQ + Ask ══════════════════════════════════════════════════ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq">
+        <header class="head head--left reveal faq__head">
+          <p class="eyebrow">Questions</p>
+          <h2 id="faq-title">Questions, answered</h2>
+          <p class="lead">Can't find it here? Ask our assistant. It answers from these same facts, and never gives medical advice.</p>
+          <form class="ask-inline" data-ask-inline>
+            <label class="sr-only" for="ask-inline-q">Ask a question about Mettafy</label>
+            <span class="sparkle" aria-hidden="true">✦</span>
+            <input id="ask-inline-q" name="q" type="text" maxlength="500" placeholder="e.g. Can I see a therapist in Tamil?" autocomplete="off">
+            <button class="btn btn--primary btn--sm" type="submit">Ask</button>
+          </form>
+        </header>
+        <div class="faq__list">
+          <!--@FAQ-->
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ Help now ═══════════════════════════════════════════════════ -->
+    <section class="help" id="help" aria-labelledby="help-title">
+      <div class="wrap help__in">
+        <div>
+          <h2 id="help-title">Need help right now?</h2>
+          <p>Mettafy is not an emergency service. If you or someone else is in danger, call now. Free, confidential, any hour.</p>
+        </div>
+        <div class="help__calls">
+          <a class="call call--urgent" href="tel:112"><small>Emergency</small><b>112</b></a>
+          <a class="call" href="tel:14416"><small>Tele-MANAS mental-health line</small><b>14416</b></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ Final CTA ══════════════════════════════════════════════════ -->
+    <section class="final night" aria-labelledby="final-title">
+      <div class="aurora aurora--soft" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="wrap final__in reveal">
+        <div class="orb orb--final" aria-hidden="true"><i></i></div>
+        <h2 id="final-title">Start with one minute today</h2>
+        <p class="lead lead--light">Free to start, about five minutes to set up, and yours to shape.</p>
+        <div class="hero__actions hero__actions--center">
+          <a class="btn btn--primary btn--lg magnetic" href="{{APP_URL}}#/onboarding" data-track="final_get_started">Create your free account</a>
+          <a class="btn btn--glass btn--lg" href="{{APP_URL}}#/sign-in" data-track="final_sign_in">I already have an account</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══ Footer ═════════════════════════════════════════════════════════ -->
+  <!--@FOOTER-->
+
+  <!-- ═══ Ask Mettafy (assistant) ═══════════════════════════════════════ -->
+  <button class="ask-fab" type="button" data-ask-open aria-controls="ask" aria-expanded="false">
+    <span class="orb orb--xs" aria-hidden="true"><i></i></span><span>Ask Mettafy</span>
+  </button>
+  <section class="ask" id="ask" role="dialog" aria-modal="false" aria-labelledby="ask-title" hidden>
+    <header class="ask__head">
+      <span class="orb orb--xs" aria-hidden="true"><i></i></span>
+      <div><h2 id="ask-title">Ask Mettafy</h2><small>AI assistant · answers about Mettafy only</small></div>
+      <button class="ask__x" type="button" data-ask-close aria-label="Close assistant">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </header>
+    <div class="ask__log" data-ask-log aria-live="polite">
+      <div class="bubble bubble--ai">Hi! I can tell you about Mettafy: what it does, pricing, privacy, professionals and booking. What would you like to know?</div>
+    </div>
+    <div class="ask__chips" data-ask-chips></div>
+    <form class="ask__form" data-ask-form>
+      <label class="sr-only" for="ask-q">Your question</label>
+      <input id="ask-q" name="q" type="text" maxlength="500" placeholder="Ask a question…" autocomplete="off" required>
+      <button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+    </form>
+    <p class="ask__fine">Not medical advice. In danger? Call 112 or Tele-MANAS 14416.</p>
+  </section>
+
+  <script type="application/json" id="site-config">{"apiBase": "{{API_BASE}}", "appUrl": "{{APP_URL}}"}</script>
+  <!--@KB-->
+</body>
+</html>

@@ -1,0 +1,82 @@
+# Mettafy API in production (one VPS). The website and app are static files
+# on Cloudflare Pages; this serves only https://api.mettafy.in.
+#
+#   cp .env.production.example .env.production   # fill it in
+#   docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build
+#
+# Database: Supabase (DATABASE_URL in .env.production). Caddy gets and renews
+# the HTTPS certificate by itself; point the API_DOMAIN DNS record at this
+# server first and open ports 80 and 443 only. See docs/DEPLOY.md.
+
+services:
+  api:
+    build: .
+    env_file: .env.production
+    environment:
+      - ENV=production
+    # Not published: only Caddy reaches it (that's why --forwarded-allow-ips * is safe).
+    expose:
+      - "8000"
+    volumes:
+      - ./media:/srv/media
+      - ./licensed:/srv/licensed:ro
+    depends_on:
+      - ollama
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if b'\"database\":true' in urllib.request.urlopen('http://localhost:8000/health', timeout=5).read() else 1)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    restart: unless-stopped
+    logging: &logs
+      driver: json-file
+      options: { max-size: "10m", max-file: "5" }
+
+  ollama:
+    image: ollama/ollama:latest
+    expose:
+      - "11434"
+    volumes:
+      - ollama:/root/.ollama
+    environment:
+      - OLLAMA_KEEP_ALIVE=30m
+    restart: unless-stopped
+    logging: *logs
+
+  ollama-init:
+    image: ollama/ollama:latest
+    depends_on:
+      - ollama
+    environment:
+      - OLLAMA_HOST=ollama:11434
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >
+        sleep 5 &&
+        ollama pull ${CHAT_MODEL:-gemma3:4b} &&
+        ollama pull ${EMBED_MODEL:-nomic-embed-text} &&
+        echo "models ready"
+    restart: "no"
+
+  caddy:
+    image: caddy:2
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      - API_DOMAIN=${API_DOMAIN:-api.mettafy.in}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - api
+    restart: unless-stopped
+    logging: *logs
+
+volumes:
+  ollama:
+  caddy_data:
+  caddy_config:

@@ -1,0 +1,7 @@
+{
+  "accountRestoreTitle": "هل تريد استعادة حسابك؟",
+  "accountRestoreBody": "تم حذف هذا الحساب. كل ما فيه محفوظ بأمان ويمكن أن يعود الآن كما تركته.",
+  "accountRestoreAction": "استعادة حسابي",
+  "accountRestoreNotNow": "ليس الآن",
+  "accountRestoreDeclined": "سيبقى حسابك محذوفًا. لمسحه نهائيًا، تواصل معنا."
+}

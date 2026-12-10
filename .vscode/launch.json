@@ -1,0 +1,22 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      // App on a fixed port (5000 is in the API's CORS_ORIGINS) plus the public
+      // website on http://localhost:8765, whose buttons open this app.
+      "name": "Mettafy web + website",
+      "type": "dart",
+      "request": "launch",
+      "program": "lib/main.dart",
+      "deviceId": "chrome",
+      "args": ["--web-port", "5000", "--dart-define=SITE_URL=http://localhost:8765"],
+      "preLaunchTask": "Website: serve on 8765"
+    },
+    {
+      "name": "Mettafy (current device)",
+      "type": "dart",
+      "request": "launch",
+      "program": "lib/main.dart"
+    }
+  ]
+}

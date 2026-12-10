@@ -1,0 +1,1440 @@
+{
+  "careNoTimesSoon": "No times soon",
+  "@careNoTimesSoon": {
+    "description": "Shown instead of a professional's next open time when there is none soon."
+  },
+  "careScopeCardPsychiatrist": "Can assess, diagnose and prescribe medication.",
+  "careScopeCardClinical": "Assessment and psychotherapy. Does not prescribe.",
+  "careScopeCardCounsellingPsych": "Talking therapy for life stress and relationships. Does not prescribe.",
+  "careScopeCardCounsellor": "Supportive counselling. Does not diagnose or prescribe.",
+  "careExplainerPsychiatrist": "A medical doctor who can assess, diagnose and prescribe medication, and may also offer therapy.",
+  "careExplainerClinical": "A psychologist trained to assess and provide structured psychological therapy, such as CBT. Does not prescribe medication.",
+  "careExplainerCounsellingPsych": "A psychologist offering talking therapy for life stress, relationships, grief and transitions. Does not prescribe, and refers on for clinical assessment.",
+  "careExplainerCounsellor": "Offers a calm, practical space to talk. Not a clinician: does not diagnose or prescribe, and refers on when a clinical assessment is needed.",
+  "careCanDoPsychiatrist": "Assess, diagnose and prescribe medication. May also offer therapy.",
+  "careCanDoClinical": "Assess and provide structured psychological therapy.",
+  "careCanDoCounsellingPsych": "Talking therapy for life stress, relationships and grief.",
+  "careCanDoCounsellor": "Listen, support and help you think things through.",
+  "careCannotDoPsychiatrist": "Usually offers fewer, shorter follow-ups than a therapist.",
+  "careCannotDoClinical": "Does not prescribe medication.",
+  "careCannotDoCounsellingPsych": "Does not prescribe. Refers on for clinical assessment.",
+  "careCannotDoCounsellor": "Not a clinician. Does not diagnose or prescribe.",
+  "careGoodWhenPsychiatrist": "Sleep, mood or worry is affecting daily life, or you want to talk about medication.",
+  "careGoodWhenClinical": "You want to understand patterns and learn skills over several sessions.",
+  "careGoodWhenCounsellingPsych": "Something in life feels heavy and you want a structured space to talk.",
+  "careGoodWhenCounsellor": "You would like someone to listen while you find your footing.",
+  "carePluralPsychiatrists": "Psychiatrists",
+  "carePluralClinical": "Clinical psychologists",
+  "carePluralCounsellingPsych": "Counselling psychologists",
+  "carePluralCounsellors": "Counsellors",
+  "careQualificationMdPsychiatry": "MD (Psychiatry)",
+  "@careQualificationMdPsychiatry": {
+    "description": "Medical degree shown for psychiatrists whose credential is MD."
+  },
+  "careVerifiedRecently": "recently",
+  "@careVerifiedRecently": {
+    "description": "Used in 'Verified {date}' when the verification date is unknown."
+  },
+  "careTimeRange": "{start} to {end}",
+  "@careTimeRange": {
+    "description": "A time range, e.g. '6:30 to 7:20 pm'.",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "careDateTimeLong": "{date}, {time}",
+  "@careDateTimeLong": {
+    "description": "e.g. 'Thursday 10 December, 6:30 pm'.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "careDateTimeShort": "{date} · {time}",
+  "@careDateTimeShort": {
+    "description": "e.g. 'Thu 10 Dec · 6:30 pm'.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "careDayTime": "{day} {time}",
+  "@careDayTime": {
+    "description": "Short slot label, e.g. 'Today 6:30 pm' or 'Thu 6:30 pm'.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "careToday": "Today",
+  "careTomorrow": "Tomorrow",
+  "careInDays": "{count, plural, =1{In 1 day} other{In {count} days}}",
+  "careFreeWindowLabel": "24 hours",
+  "@careFreeWindowLabel": {
+    "description": "Free cancellation window, used inside sentences ('within 24 hours of the start')."
+  },
+  "careRefundPeriod": "5 to 7 working days",
+  "@careRefundPeriod": {
+    "description": "How long refunds take, used inside a sentence ('in 5 to 7 working days')."
+  },
+  "careWhenToday": "Today",
+  "@careWhenToday": {
+    "description": "Availability filter chip."
+  },
+  "careWhenThisWeek": "This week",
+  "careWhenEvenings": "Evenings",
+  "careWhenWeekends": "Weekends",
+  "careFeeAny": "Any fee",
+  "@careFeeAny": {
+    "description": "Fee filter: no limit."
+  },
+  "careFeeUpTo": "Up to {amount}",
+  "@careFeeUpTo": {
+    "description": "Fee filter, e.g. 'Up to ₹1,000'.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "careGenderWoman": "A woman",
+  "@careGenderWoman": {
+    "description": "Filter: professional's gender preference."
+  },
+  "careGenderMan": "A man",
+  "@careGenderMan": {
+    "description": "Filter: professional's gender preference."
+  },
+  "careShareResultsLabel": "My latest screening results",
+  "careShareResultsDescription": "Scores and bands from completed checks. Screening results, not a diagnosis.",
+  "careShareTrendsLabel": "My four-week trends",
+  "careShareTrendsDescription": "Mood, sleep and practice over the last 28 days.",
+  "careShareAiSummaryLabel": "A summary from the AI companion",
+  "careShareAiSummaryDescription": "A short summary you can read first. Never the conversation itself.",
+  "careShareNothing": "Nothing shared",
+  "careShareResultsShort": "latest screening results",
+  "@careShareResultsShort": {
+    "description": "Item in a comma-separated list of what is shared (lower case mid-sentence)."
+  },
+  "careShareTrendsShort": "four-week trends",
+  "careShareAiSummaryShort": "AI companion summary",
+  "careListSeparator": ", ",
+  "@careListSeparator": {
+    "description": "Separator between items in a short list. Keep the trailing space where the language uses one."
+  },
+  "careTabUpcoming": "Upcoming",
+  "careTabPast": "Past",
+  "careTabCancelled": "Cancelled",
+  "careRatingHelpful": "Helpful",
+  "careRatingMixed": "Mixed",
+  "careRatingNotHelpful": "Not helpful",
+  "careReviewWeekOf": "Review · week of {date}",
+  "@careReviewWeekOf": {
+    "description": "Care plan next review label, e.g. 'Review · week of 4 Jan'.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "careYourProfessional": "Your professional",
+  "@careYourProfessional": {
+    "description": "Fallback name when the professional is not known."
+  },
+  "@careInDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "careProNotFoundTitle": "We could not find this professional",
+  "careProNotFoundBody": "They may no longer be taking new bookings. Everyone listed in search is verified and available.",
+  "careFindAProfessional": "Find a professional",
+  "careAppointmentsTitle": "Appointments",
+  "careRemindersPrivacyNote": "Reminders never show a professional’s name on your lock screen.",
+  "careAppointmentTitle": "Appointment",
+  "careAppointmentNotFoundTitle": "We could not find this appointment",
+  "careAppointmentNotFoundBody": "It may have been moved or removed.",
+  "careAllAppointments": "All appointments",
+  "careBookingTitle": "Booking",
+  "careBookingClosePending": "Close, booking stays pending",
+  "careBookingBackToReview": "Back to review",
+  "careViewAppointment": "View appointment",
+  "careBackToHome": "Back to Home",
+  "careYourAppointments": "Your appointments",
+  "careFilters": "Filters",
+  "careFiltersOn": "Filters, {count} on",
+  "@careFiltersOn": {
+    "description": "Button label when some filters are active.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "careNoMatches": "No matches",
+  "careVerifiedProCount": "{count, plural, =1{1 verified professional} other{{count} verified professionals}}",
+  "careRegistrationCheckedNote": "Every professional’s registration is checked by Mettafy before they can be booked.",
+  "careRemoveFromSaved": "Remove from saved",
+  "careSaveProfile": "Save profile",
+  "careSavedToList": "Saved to your list",
+  "careRemovedFromSaved": "Removed from saved",
+  "careSeeAllAvailability": "See all availability",
+  "@careVerifiedProCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "careTabWithCount": "{label} · {count}",
+  "@careTabWithCount": {
+    "description": "Appointments tab label with number of items, e.g. 'Upcoming · 2'.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "careCarePlanLinkSemantics": "Your care plan, written by {name}. Updated {date}",
+  "careYourCarePlan": "Your care plan",
+  "careWrittenByUpdated": "Written by {name} · updated {date}",
+  "careOfflineTitle": "You’re offline",
+  "careLoadFailedTitle": "We could not load this",
+  "careCheckConnection": "Check your connection and try again.",
+  "careAppointmentMissingTitle": "We couldn’t find that appointment",
+  "careAppointmentMissingBody": "It may have been cancelled or moved.",
+  "careSearchHint": "Name, language or concern",
+  "careSearchLabel": "Search by name, language or concern",
+  "careTypeOfProfessional": "Type of professional",
+  "careKindAll": "All",
+  "@careKindAll": {
+    "description": "Chip: show all types of professional."
+  },
+  "careClearFilters": "Clear filters",
+  "careClear": "Clear",
+  "@careClear": {
+    "description": "Short button to clear filters."
+  },
+  "@careCarePlanLinkSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@careWrittenByUpdated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "careCredentialsVerified": "Credentials verified",
+  "careProCardSemantics": "{name}, {kind}. {scope} Next: {next}. {languages}. {fee}",
+  "@careProCardSemantics": {
+    "description": "Screen reader label for a professional result card. {languages} is a list of language names; {fee} a formatted amount.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "kind": {
+        "type": "String"
+      },
+      "scope": {
+        "type": "String"
+      },
+      "next": {
+        "type": "String"
+      },
+      "languages": {
+        "type": "String"
+      },
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "careKindQualification": "{kind} · {qualification}",
+  "careNextSlot": "Next: {time}",
+  "@careNextSlot": {
+    "description": "Badge with the next open time, e.g. 'Next: Thu 6:30 pm'.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "careKindGuideCardSemantics": "Not sure who to see? What each kind of professional can and cannot do",
+  "careNotSureWhoToSee": "Not sure who to see?",
+  "careKindGuideCardBody": "What each kind of professional can and cannot do",
+  "careKindGuideTitle": "Which professional is right for me?",
+  "careKindGuideIntro": "Any of them is a good first step. If you are unsure, a counsellor or psychologist can help you decide and refer you on.",
+  "careClinician": "Clinician",
+  "careNotAClinician": "Not a clinician",
+  "careSeeKind": "See {kinds}",
+  "@careSeeKind": {
+    "description": "Button applying a type filter, e.g. 'See psychiatrists'. {kinds} is the plural type name in lower case.",
+    "placeholders": {
+      "kinds": {
+        "type": "String"
+      }
+    }
+  },
+  "careNeedHelpNowLead": "Need help right now? ",
+  "@careNeedHelpNowLead": {
+    "description": "Bold lead-in, followed by careNeedHelpNowBody. Keep the trailing space."
+  },
+  "careNeedHelpNowBody": "Use Help now, or call {crisisLine}. It is free and always available.",
+  "@careNeedHelpNowBody": {
+    "description": "'Help now' is the name of the app's crisis button.",
+    "placeholders": {
+      "crisisLine": {
+        "type": "String"
+      }
+    }
+  },
+  "careFilterProfessional": "Professional",
+  "@careFilterProfessional": {
+    "description": "Filter group heading: type of professional."
+  },
+  "careFilterConsultationType": "Consultation type",
+  "careFilterLanguage": "Language",
+  "careFilterWhen": "When",
+  "careFilterFee": "Fee per session",
+  "careFilterPreferToSee": "I would prefer to see",
+  "careNoPreference": "No preference",
+  "careClearAll": "Clear all",
+  "careNoMatchesYet": "No matches yet",
+  "careShowProfessionals": "{count, plural, =1{Show 1 professional} other{Show {count} professionals}}",
+  "@careKindQualification": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "qualification": {
+        "type": "String"
+      }
+    }
+  },
+  "@careShowProfessionals": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "careNoResultsQuery": "Nothing matches “{query}”. Try a name, a language or a concern such as sleep.",
+  "careNoResultsFilters": "{filters} together returned no one this week. Widening one filter usually helps.",
+  "careNoResultsTitle": "No one matches all of these filters",
+  "careClearSearch": "Clear search",
+  "careRemoveFilter": "Remove “{filter}”",
+  "careClearAllFilters": "Clear all filters",
+  "careListAnd": "{items} and {last}",
+  "@careListAnd": {
+    "description": "Joins the last item of a list, e.g. 'Today, Hindi and Video'. {items} is the earlier items already joined with commas.",
+    "placeholders": {
+      "items": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "careRatingSummary": "{rating} from {count, plural, =1{1 review} other{{count} reviews}} · {years, plural, =1{1 year} other{{years} years}} in practice",
+  "@careRatingSummary": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "years": {
+        "type": "int"
+      }
+    }
+  },
+  "careWhatKindDoes": "What a {kind} does",
+  "@careWhatKindDoes": {
+    "description": "Heading, e.g. 'What a psychiatrist does'. {kind} is the type of professional in lower case.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "careCompareKinds": "Compare kinds of professional",
+  "careCredentials": "Credentials",
+  "careQualification": "Qualification",
+  "careRegistration": "Registration",
+  "careVerifiedByMettafy": "Verified by Mettafy",
+  "careExperience": "Experience",
+  "careYears": "{count, plural, =1{1 year} other{{count} years}}",
+  "careLanguages": "Languages",
+  "careBasedIn": "Based in",
+  "careBasedInValue": "{city} · sees people across India online",
+  "careConsultations": "Consultations",
+  "careModeMinutes": "{mode} · {minutes} min",
+  "careFreeCancelBefore": "Free to cancel or reschedule until {window} before the start.",
+  "@careFreeCancelBefore": {
+    "description": "{window} is careFreeWindowLabel, e.g. '24 hours'.",
+    "placeholders": {
+      "window": {
+        "type": "String"
+      }
+    }
+  },
+  "careAbout": "About",
+  "careNextAvailable": "Next available",
+  "careNoOpenTimesThreeWeeks": "No open times in the next three weeks.",
+  "careWhatPeopleSay": "What people say",
+  "careRatedSemantics": "Rated {rating} out of 5 from {count, plural, =1{1 review} other{{count} reviews}}",
+  "@careRatedSemantics": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "careRatingShort": "{rating} · {count}",
+  "@careRatingShort": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "careReviewsNote": "Reviews come from people who completed a session. Names are never shown.",
+  "careQuoted": "“{text}”",
+  "@careQuoted": {
+    "description": "A quotation. Use the language's quotation marks.",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "careBookingStepOf": "Booking · step {step} of {total}",
+  "@careBookingStepOf": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "careStepOf": "Step {step} of {total}",
+  "@careStepOf": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@careNoResultsQuery": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "@careNoResultsFilters": {
+    "placeholders": {
+      "filters": {
+        "type": "String"
+      }
+    }
+  },
+  "@careRemoveFilter": {
+    "placeholders": {
+      "filter": {
+        "type": "String"
+      }
+    }
+  },
+  "@careYears": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@careBasedInValue": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "@careModeMinutes": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "careMorning": "Morning",
+  "careAfternoon": "Afternoon",
+  "careEvening": "Evening",
+  "carePreviousWeek": "Previous week",
+  "careNextWeek": "Next week",
+  "careDotMeansOpen": "A dot means there are open times that day.",
+  "careSlotJustBooked": "{time} was just booked by someone else",
+  "careSlotJustBookedBody": "You have not been charged. Choose another time below.",
+  "careDismiss": "Dismiss",
+  "careThatDidntWork": "That didn’t work",
+  "careNoTimesLeftOn": "No times left on {weekday}",
+  "carePickDayWithDot": "Pick a day with a dot, or try next week.",
+  "careTimesInIst": "Times shown in your time zone, India Standard Time.",
+  "careSlotBookedSemantics": "{time}, booked",
+  "careShareBeforeSession": "Share before the session",
+  "careShareConsentNote": "You choose what {name} can see, and can stop sharing at any time. Nothing else from Mettafy is shared.",
+  "careNameKind": "{name} · {kind}",
+  "careConsultationFee": "Consultation fee",
+  "careProSaving": "Pro saving",
+  "@careProSaving": {
+    "description": "Discount from the Mettafy Pro subscription. 'Pro' is a product name."
+  },
+  "careMinusAmount": "−{amount}",
+  "@careMinusAmount": {
+    "description": "A discount amount, e.g. '−₹150'.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "careTaxesAndCharges": "Taxes and charges",
+  "careIncluded": "Included",
+  "careYouPay": "You pay",
+  "careProSavingNote": "Mettafy covers the saving: your professional still earns their full fee.",
+  "carePaymentPending": "Payment pending",
+  "careStatusCancelled": "Cancelled",
+  "careStatusCompleted": "Completed",
+  "careModeMinutesName": "{mode} · {minutes} min · {name}",
+  "careCheckPayment": "Check payment",
+  "careJoinNow": "Join now",
+  "careJoinOpensBefore": "Join opens {minutes} min before",
+  "careDetails": "Details",
+  "careBookAgain": "Book again",
+  "careGiveFeedback": "Give feedback",
+  "careBookAnotherTime": "Book another time",
+  "careEmptyUpcomingTitle": "Nothing booked yet",
+  "careEmptyUpcomingBody": "When you book a consultation it appears here, with a reminder before it starts.",
+  "careEmptyPastTitle": "No past consultations",
+  "careEmptyPastBody": "Sessions you have had will be listed here.",
+  "careEmptyCancelledTitle": "Nothing cancelled",
+  "careEmptyCancelledBody": "Cancelled appointments and their refunds show here.",
+  "@careSlotJustBooked": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@careNoTimesLeftOn": {
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      }
+    }
+  },
+  "@careSlotBookedSemantics": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@careShareConsentNote": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@careNameKind": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "@careModeMinutesName": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@careJoinOpensBefore": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "careChooseTimeToContinue": "Choose a time to continue",
+  "careConfirmNewTime": "Confirm new time",
+  "carePayAndConfirm": "Pay {amount} and confirm",
+  "careContinue": "Continue",
+  "carePayOnWeb": "Pay on the web for now.",
+  "carePaymentsUnavailable": "Payments are not available right now. Nothing has been charged.",
+  "careMoveAppointmentWith": "Move your appointment with {name}",
+  "careChooseTimeWith": "Choose a time with {name}",
+  "careCurrently": "Currently {when}",
+  "careMovingFreeUntil": "Moving is free until {window} before the start.",
+  "careWhatShouldSee": "What would you like {name} to see?",
+  "careShareStepIntro": "{name} sees only what you turn on here, and only for this consultation. Sharing is optional; the session works either way.",
+  "careNeverShared": "Never shared",
+  "careNeverSharedAi": "Your conversations with the AI companion",
+  "careNeverSharedJournal": "Journal entries and voice recordings",
+  "careNeverSharedOther": "Anything from other appointments",
+  "careNoteLabel": "Anything you would like to talk about? (optional)",
+  "careNoteHint": "For example: sleep has been harder since a deadline",
+  "careNoteHelper": "Private to you. Shown on your appointment so you remember.",
+  "careCheckNewTime": "Check the new time",
+  "careReviewAndPay": "Review and pay",
+  "careSlotModeMinutes": "{when} · {mode} · {minutes} min",
+  "careMovingFrom": "Moving from {when}",
+  "careSharingWith": "Sharing with {name}",
+  "careChange": "Change",
+  "careProEndsBeforeSession": "Your Pro plan ends on {date}, before this session. The discount applies because you're paying now.",
+  "carePayWith": "Pay with",
+  "careRazorpayCheckout": "Razorpay secure checkout",
+  "carePayDemoNote": "Payments are in demo mode. You choose how the payment ends; nothing is charged.",
+  "carePayWebOnlyNote": "Pay on the web for now. Razorpay checkout opens in the browser version of Mettafy.",
+  "carePayRazorpayNote": "Card, UPI, net banking or wallet. You enter payment details on Razorpay, never in Mettafy.",
+  "careSlotHeldWhilePay": "Your slot is held for {minutes} minutes while you pay.",
+  "careAddedToCalendar": "Added to your calendar. The event is titled just “Appointment”.",
+  "careTryAnotherMethod": "Try another method",
+  "careTryAgain": "Try again",
+  "carePaymentFailedTitle": "The payment did not go through",
+  "carePaymentFailedBody": "You have not been charged. Your slot with {name} is held for {minutes} more minutes.",
+  "carePaymentConfirmingTitle": "Payment is being confirmed",
+  "carePaymentConfirmingBody": "This can take up to a minute. Please keep this screen open; your slot is being held.",
+  "careCheckStatus": "Check status",
+  "careNeedHelpWithPayment": "Need help with payment?",
+  "careHelpWithPayment": "Help with payment",
+  "careHelpWithPaymentBody": "If money has left your account but the booking is not confirmed within an hour, it is refunded automatically. You can also write to support from Settings, with the time you paid.",
+  "careMovedTo": "Moved to {weekday}, {time}",
+  "careMovedBody": "{when}. {name} has been told. Everything you chose to share stays the same.",
+  "careAddToCalendar": "Add to calendar",
+  "careYouAreBooked": "You are booked",
+  "careBookedBody": "We have sent the details to your email. Nothing about the appointment will show on your lock screen.",
+  "careKindModeMinutes": "{kind} · {mode} · {minutes} min",
+  "careSharingSummary": "Sharing: {items}",
+  "@carePayAndConfirm": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@careMoveAppointmentWith": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@careChooseTimeWith": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@careCurrently": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "@careMovingFreeUntil": {
+    "placeholders": {
+      "window": {
+        "type": "String"
+      }
+    }
+  },
+  "@careWhatShouldSee": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@careShareStepIntro": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@careSlotModeMinutes": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      },
+      "mode": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@careMovingFrom": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "@careSharingWith": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@careProEndsBeforeSession": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@careSlotHeldWhilePay": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@carePaymentFailedBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@careMovedTo": {
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@careMovedBody": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@careKindModeMinutes": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "mode": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@careSharingSummary": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "careStatusConfirmed": "Confirmed",
+  "carePaymentHeldBody": "Your slot is being held. This can take up to a minute; we will let you know when it is confirmed.",
+  "carePaymentReceived": "Payment received. You are booked.",
+  "carePaymentStillConfirming": "Still being confirmed. We will let you know.",
+  "careRangeMode": "{range} · {mode}",
+  "careKindLanguages": "{kind} · {languages}",
+  "careJoinAfterPayment": "Join opens once payment is confirmed",
+  "careJoinConsultation": "Join consultation",
+  "careJoinOpensAt": "Join opens at {time}",
+  "careTestCameraMic": "Test camera and microphone",
+  "careBeforeYouJoin": "Before you join",
+  "careNoteWhatToTalkAbout": "Note what you want to talk about",
+  "careYourNoteValue": "Your note: {note}",
+  "careHowToPrepare": "How to prepare",
+  "careReschedule": "Reschedule",
+  "careCancel": "Cancel",
+  "@careCancel": {
+    "description": "Button: cancel an appointment."
+  },
+  "careCancelAppointment": "Cancel appointment",
+  "careFreeCancelUntil": "Free to cancel or reschedule until {when}. After that the fee is not refunded.",
+  "careWithinWindowNoRefund": "This is within {window} of the start, so the fee is not refunded if you cancel. You can still reschedule once.",
+  "careLockScreenNote": "Nothing about this appointment shows on your lock screen. Reminders say only “You have an appointment”.",
+  "careTimeModeMinutes": "{time} · {mode} · {minutes} min",
+  "careHowWasIt": "How was it?",
+  "careThanksForFeedback": "Thanks for your feedback",
+  "careBookFollowUp": "Book a follow-up",
+  "careWhatYouShared": "What you shared",
+  "careNothingIsShared": "Nothing is shared",
+  "careStillShared": "Still shared: {items}",
+  "careStop": "Stop",
+  "@careStop": {
+    "description": "Short action: stop sharing."
+  },
+  "careNoLongerSees": "{name} can no longer see what you shared.",
+  "careYourCarePlanFrom": "Your care plan from {name}",
+  "careCancelledTitle": "Your appointment is cancelled",
+  "careCancelledBody": "{when} with {name}. Your refund of {amount} will reach your original payment method in {period}.",
+  "@careCancelledBody": {
+    "description": "{period} is careRefundPeriod, e.g. '5 to 7 working days'.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "careTipQuietPlace": "Find a quiet, private place and use headphones if you can.",
+  "careTipWifi": "Join on Wi-Fi if possible. Audio-only works on a weak connection.",
+  "careTipJotDown": "Jot down two or three things you most want to talk about.",
+  "careTipMedicines": "Have a list of any medicines you take, if relevant.",
+  "careNothingPreparedOk": "It is fine to arrive with nothing prepared. {name} will guide the conversation.",
+  "careActionRowSemantics": "{text}. {action}",
+  "careWhatCanSee": "What {name} can see",
+  "careManageSharingBody": "{name} loses access as soon as you turn an item off. Clinical notes they write are theirs; what you share stays yours.",
+  "careDone": "Done",
+  "careStopSharingEverything": "Stop sharing everything",
+  "careStarterSleep": "Sleep has been harder lately",
+  "@careStarterSleep": {
+    "description": "Suggestion chip that adds this text to the person's own note."
+  },
+  "careStarterWorry": "Worry after work",
+  "careStarterMedication": "Questions about medication",
+  "careStarterScreening": "What the screening result means",
+  "careWhatToTalkAbout": "What would you like to talk about?",
+  "careNotePrivate": "This note is private to you. Bring it up in the session if you want to.",
+  "careYourNote": "Your note",
+  "careNoteFewWords": "A few words is enough",
+  "careSaveNote": "Save note",
+  "careNoteSaved": "Note saved",
+  "careCancelThisTitle": "Cancel this appointment?",
+  "careCancelRefundBody": "You are within the free cancellation period, so {amount} will be refunded to your original payment method.",
+  "careCancelNoRefundBody": "This is less than {window} before the start, so the fee is not refunded. Rescheduling once is still free.",
+  "careKeepAppointment": "Keep my appointment",
+  "careRescheduleInstead": "Reschedule instead",
+  "careCancelFailed": "We could not cancel this. Try again in a moment.",
+  "careCancelDone": "Appointment cancelled. {name} has been told.",
+  "@careRangeMode": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      },
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "@careKindLanguages": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "languages": {
+        "type": "String"
+      }
+    }
+  },
+  "@careJoinOpensAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@careYourNoteValue": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "@careFreeCancelUntil": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "@careWithinWindowNoRefund": {
+    "placeholders": {
+      "window": {
+        "type": "String"
+      }
+    }
+  },
+  "@careTimeModeMinutes": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "mode": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@careStillShared": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "@careNoLongerSees": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@careYourCarePlanFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@careNothingPreparedOk": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@careActionRowSemantics": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      },
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "@careWhatCanSee": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@careManageSharingBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@careCancelRefundBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@careCancelNoRefundBody": {
+    "placeholders": {
+      "window": {
+        "type": "String"
+      }
+    }
+  },
+  "@careCancelDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "careAppointmentsWebSubtitle": "Join opens {minutes} minutes before each consultation. You decide what each professional can see.",
+  "careCarePlan": "Care plan",
+  "careAppointmentNotFoundBodyWeb": "It may have been moved or removed. Your other appointments are below.",
+  "@careAppointmentsWebSubtitle": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "careBook": "Book",
+  "@careBook": {
+    "description": "Breadcrumb: booking step."
+  },
+  "careBackToProfile": "Back to profile",
+  "careBack": "Back",
+  "careYourBooking": "Your booking",
+  "careSummaryWhen": "When",
+  "@careSummaryWhen": {
+    "description": "Booking summary label for the chosen date and time."
+  },
+  "careNotChosenYet": "Not chosen yet",
+  "careSummaryConsultation": "Consultation",
+  "careSummarySharing": "Sharing",
+  "careFindWebSubtitle": "Psychiatrists, psychologists and counsellors, each verified. Every profile says what that professional can and cannot do.",
+  "careFiltersCount": "Filters · {count}",
+  "carePreviewOf": "Preview of {name}",
+  "careFeeMinutes": "{fee} · {minutes} min",
+  "careViewFullProfile": "View full profile",
+  "@careFiltersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@carePreviewOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@careFeeMinutes": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "careNoPlanTitle": "No care plan yet",
+  "careNoPlanBody": "After a consultation, a psychiatrist or psychologist may share a plan with you here.",
+  "carePlanWebSubtitle": "Written by {name}. Read only: Mettafy helps you keep to it, and never changes it.",
+  "careWrittenByClinician": "Written by your clinician",
+  "careReadOnly": "Read only",
+  "careKindUpdated": "{kind} · updated {date}",
+  "careOnlyAuthorCanChange": "Only {name} can change this plan. Mettafy and the AI companion can remind you about it, but never change it.",
+  "careThePlan": "The plan",
+  "careInAuthorsWords": "In {name}’s words",
+  "careGoalsFourWeeks": "Goals for the next four weeks",
+  "careFollowUpTasks": "Follow-up tasks",
+  "careTasksDoneOf": "{done} of {total} yours done",
+  "@careTasksDoneOf": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "careTaskMineSemantics": "{title}, for you, {due}{done, select, true{, done} other{}}",
+  "@careTaskMineSemantics": {
+    "description": "Screen reader label for one of the person's own care plan tasks. {due} is when it is due (from the clinician).",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "due": {
+        "type": "String"
+      },
+      "done": {
+        "type": "String"
+      }
+    }
+  },
+  "careTaskYouDue": "You · {due}",
+  "careOpenTask": "Open {title}",
+  "careTaskTheirsSemantics": "{title}, for {name}, {due}",
+  "careTaskNameDue": "{name} · {due}",
+  "careTickingNote": "Ticking a task tracks your progress. It does not change the plan.",
+  "careNextReview": "Next review",
+  "careReviewNotBooked": "{when} · not booked yet",
+  "careBookedFor": "Booked for {when}",
+  "careFindATime": "Find a time",
+  "careBetweenSessions": "Between sessions",
+  "careHelpNow": "Help now",
+  "@careHelpNow": {
+    "description": "Name of the app's crisis support button."
+  },
+  "careQuestionsAboutPlan": "Questions about the plan? Bring them to your next consultation.",
+  "@carePlanWebSubtitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@careKindUpdated": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@careOnlyAuthorCanChange": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@careInAuthorsWords": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@careTaskYouDue": {
+    "placeholders": {
+      "due": {
+        "type": "String"
+      }
+    }
+  },
+  "@careOpenTask": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@careTaskTheirsSemantics": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "due": {
+        "type": "String"
+      }
+    }
+  },
+  "@careTaskNameDue": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "due": {
+        "type": "String"
+      }
+    }
+  },
+  "@careReviewNotBooked": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "@careBookedFor": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "careLeaveConsultationTitle": "Leave the consultation?",
+  "careLeaveConsultationBody": "You can rejoin from your appointment until {time}.",
+  "careStay": "Stay",
+  "careLeave": "Leave",
+  "careYourCameraPreview": "Your camera preview",
+  "careCameraNotAvailable": "Camera not available",
+  "careStartingCamera": "Starting your camera…",
+  "careCameraIsOff": "Camera is off",
+  "careCouldntConnect": "We couldn’t connect you",
+  "careCameraNotWorkingTitle": "Your camera is not working",
+  "careCameraNotWorkingBody": "You can join with audio only while you sort it out. {name} will be told you are on audio.",
+  "careCheckCameraMic": "Check your camera and microphone",
+  "careReadyToJoin": "Ready to join?",
+  "careDeviceCheckNote": "Nothing is recorded or sent. This only checks your devices.",
+  "careReadyToJoinBody": "{when} with {name}. Sessions are never recorded.",
+  "careMicPickingUp": "Microphone is picking up sound",
+  "careMicIsOff": "Microphone is off",
+  "careMuteMic": "Mute microphone",
+  "careUnmuteMic": "Unmute microphone",
+  "careTurnCameraOff": "Turn camera off",
+  "careTurnCameraOn": "Turn camera on",
+  "careJoinWithAudio": "Join with audio",
+  "careTestCameraAgain": "Test camera again",
+  "careEverythingWorks": "Everything works",
+  "careMyCameraNotWorking": "My camera is not working",
+  "careClose": "Close",
+  "careDeviceCheck": "Device check",
+  "careVideoConsultation": "Video consultation",
+  "careNetGood": "Good connection",
+  "careNetWeak": "Weak connection",
+  "careNetReconnecting": "Reconnecting",
+  "carePrivateSessionElapsed": "Private session, {clock} elapsed",
+  "@carePrivateSessionElapsed": {
+    "description": "{clock} is elapsed call time, e.g. '12:04'.",
+    "placeholders": {
+      "clock": {
+        "type": "String"
+      }
+    }
+  },
+  "carePrivateSession": "Private session",
+  "carePrivateClock": "Private · {clock}",
+  "carePrivate": "Private",
+  "careNetSemantics": "{status}. Connection details",
+  "careVideoOf": "Video of {name}",
+  "carePeerLeft": "{name} has left the call",
+  "carePeerTold": "{name} has been told you are here",
+  "careConnecting": "Connecting…",
+  "carePeerMutedCamOff": "{name} is muted · camera off",
+  "careCameraOff": "Camera off",
+  "careStayHereRejoin": "Stay here: {name} can rejoin until {time}.",
+  "careWaitingRoom": "You are in the waiting room. {name} will let you in at {time}.",
+  "careYourCameraIsOff": "Your camera is off",
+  "careYou": "You",
+  "@careYou": {
+    "description": "Label on your own video tile."
+  },
+  "careYouAreMuted": "You are muted",
+  "careCloseChat": "Close chat",
+  "careOpenChat": "Open chat",
+  "careLeaveConsultation": "Leave consultation",
+  "careLeaveWaitingRoom": "Leave the waiting room",
+  "careSlowConnectionTitle": "The connection is slow",
+  "careSlowConnectionBody": "Video may pause. Audio-only works well on a weak connection.",
+  "careAudioOnly": "Audio only",
+  "careOnAudio": "On audio",
+  "careConnectionProblem": "Connection problem",
+  "careChatNotReady": "Chat connects a moment after {name} joins. Try again shortly.",
+  "careConnection": "Connection",
+  "careNetGoodBody": "Your connection is good. Video and audio should be clear.",
+  "careNetWeakBody": "Your connection is slow. Video may pause; switching to audio only usually helps.",
+  "careNetReconnectingBody": "We lost the connection for a moment and are reconnecting.",
+  "careSwitchToAudio": "Switch to audio only",
+  "careTurnVideoOn": "Turn video back on",
+  "careReconnectingEllipsis": "Reconnecting…",
+  "careReconnectingBody": "You are still in the session. This usually takes a few seconds; the time you lose is not counted.",
+  "careLeaveInstead": "Leave instead",
+  "@careLeaveConsultationBody": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@careCameraNotWorkingBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@careReadyToJoinBody": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@carePrivateClock": {
+    "placeholders": {
+      "clock": {
+        "type": "String"
+      }
+    }
+  },
+  "@careNetSemantics": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "@careVideoOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@carePeerLeft": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@carePeerTold": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@carePeerMutedCamOff": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@careStayHereRejoin": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@careWaitingRoom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@careChatNotReady": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "careFeedbackTitle": "How was your session with {name}?",
+  "careFeedbackIntro": "Your answer goes to Mettafy, not to {name} by name.",
+  "careFeedbackRatingGroup": "How was the session",
+  "careFeedbackCommentLabel": "Anything you would like us to know?",
+  "careOptional": "Optional",
+  "careFollowUpSuggested": "{name} suggested a follow-up in two weeks",
+  "careCarePlanUnderAppointments": "Your care plan is under Appointments",
+  "careConcernSemantics": "Something felt wrong. Ask the care team to contact me",
+  "careConcernTitle": "Something felt wrong",
+  "careConcernBody": "Mettafy’s care team will contact you privately. {name} is not told who raised it.",
+  "careSendFeedback": "Send feedback",
+  "careThankYou": "Thank you",
+  "careFeedbackThanksConcern": "We have your feedback. Someone from the care team will contact you within one working day.",
+  "careFeedbackThanks": "Your feedback helps keep care on Mettafy safe and useful.",
+  "careViewCarePlan": "View care plan",
+  "careSkip": "Skip",
+  "careSkipFeedback": "Skip feedback",
+  "@careFeedbackTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@careFeedbackIntro": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@careFollowUpSuggested": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@careConcernBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
+}

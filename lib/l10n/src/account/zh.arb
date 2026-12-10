@@ -1,0 +1,7 @@
+{
+  "accountRestoreTitle": "恢复你的账户？",
+  "accountRestoreBody": "这个账户已被删除。其中的一切都已妥善保存，现在可以原样恢复。",
+  "accountRestoreAction": "恢复我的账户",
+  "accountRestoreNotNow": "暂不",
+  "accountRestoreDeclined": "你的账户将保持删除状态。如需永久清除，请联系我们。"
+}

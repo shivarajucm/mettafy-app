@@ -1,0 +1,15 @@
+# Unix line endings everywhere (the API, Caddy and scripts run on Linux);
+# Windows-only scripts keep CRLF.
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+*.png binary
+*.jpg binary
+*.webp binary
+*.ico binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.jar binary

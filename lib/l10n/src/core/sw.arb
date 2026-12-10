@@ -1,0 +1,10 @@
+{
+  "appTitle": "Mettafy",
+  "languageIndianGroup": "Lugha za India",
+  "languageGlobalGroup": "Lugha nyingine",
+  "languageCrisisTitle": "Taarifa za dharura hubaki za hapa nchini",
+  "languageCrisisBody": "Msaada sasa huonyesha {crisisLine} na huduma za dharura za India kila wakati, lugha yoyote utakayochagua.",
+  "languageAiTitle": "Mwenzako anazungumza lugha yako",
+  "languageAiNote": "Mwenzako hujibu kwa lugha unayochagua. Baadhi ya majibu yanaweza kuwa rahisi kuliko kwa Kiingereza tunapoendelea kuiboresha.",
+  "languageSaveFailed": "Imebadilishwa kwenye kifaa hiki. Hatukuweza kuihifadhi kwenye akaunti yako; itajaribu tena wakati ujao."
+}

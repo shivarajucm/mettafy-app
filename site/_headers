@@ -1,0 +1,32 @@
+# Security and caching headers in Netlify / Cloudflare Pages format. For
+# nginx or another host, copy the same values (docs/WEBSITE.md).
+# tool/serve_web.py applies these locally too.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), payment=(), usb=(), interest-cohort=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+/
+  Content-Security-Policy: {{CSP}}
+  X-Frame-Options: DENY
+  Cache-Control: public, max-age=0, must-revalidate
+
+/index.html
+  Content-Security-Policy: {{CSP}}
+  X-Frame-Options: DENY
+  Cache-Control: public, max-age=0, must-revalidate
+
+/404.html
+  Content-Security-Policy: {{CSP}}
+
+/assets/*
+  Cache-Control: public, max-age=604800
+
+/app/*
+  X-Frame-Options: DENY
+  Cache-Control: public, max-age=0, must-revalidate
+
+/.well-known/*
+  Content-Type: text/plain; charset=utf-8

@@ -1,0 +1,21 @@
+# Mettafy public site. The signed-in app (/app/) holds nothing for search.
+User-agent: *
+Allow: /
+Disallow: /app/
+
+# AI assistants and answer engines are welcome to read the public pages.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+Allow: /
+Disallow: /app/
+
+Sitemap: {{SITE_URL}}/sitemap.xml

@@ -1,0 +1,338 @@
+{
+  "commonLoading": "Loading",
+  "@commonLoading": {
+    "description": "Screen-reader label for a loading placeholder."
+  },
+  "commonLoadFailedTitle": "We could not load this",
+  "commonLoadFailedBody": "Check your connection and try again.",
+  "commonRetry": "Retry",
+  "commonClose": "Close",
+  "commonCancel": "Cancel",
+  "commonConfirm": "Confirm",
+  "commonCompanionTyping": "Companion is typing",
+  "@commonCompanionTyping": {
+    "description": "Screen-reader label for the AI companion's typing indicator."
+  },
+  "commonScreenBeingBuilt": "This screen is being built.",
+  "commonNumberCopied": "{number} copied. Call it from your phone.",
+  "@commonNumberCopied": {
+    "description": "Toast when the phone app can't open; the number was copied instead.",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "example": "14416"
+      }
+    }
+  },
+  "commonNamedNumberCopied": "{name} · {number} copied. Call it from your phone.",
+  "@commonNamedNumberCopied": {
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Tele-MANAS"
+      },
+      "number": {
+        "type": "String",
+        "example": "14416"
+      }
+    }
+  },
+  "commonMoodPrompt": "How are you right now?",
+  "commonGetHelpNow": "Get help now",
+  "@commonGetHelpNow": {
+    "description": "Button opening crisis help."
+  },
+  "shellNotFoundGoStart": "Go to the start",
+  "shellNotFoundBackWorkspace": "Back to your workspace",
+  "shellNotFoundBackAdmin": "Back to the admin overview",
+  "shellNotFoundBackHome": "Back to home",
+  "shellNotFoundTitle": "We couldn’t find that page",
+  "shellNotFoundBody": "The link may be old or mistyped. Nothing you’ve saved is affected.",
+  "shellOpenCompanion": "Open the AI companion",
+  "commonCategoryYoga": "Yoga",
+  "commonCategoryYogaLong": "Yoga and gentle movement",
+  "commonCategoryMeditation": "Meditation",
+  "commonCategoryBreathing": "Breathing",
+  "commonCategorySleep": "Sleep",
+  "@commonCategorySleep": {
+    "description": "Activity category."
+  },
+  "commonCategorySleepLong": "Sleep support",
+  "commonCategoryStress": "Stress",
+  "@commonCategoryStress": {
+    "description": "Activity category."
+  },
+  "commonCategoryStressLong": "Stress regulation",
+  "commonCategoryActivation": "Activation",
+  "@commonCategoryActivation": {
+    "description": "Activity category (behavioural activation)."
+  },
+  "commonCategoryActivationLong": "Behavioural activation",
+  "commonCategoryReflection": "Reflection",
+  "commonCategoryReflectionLong": "Reflection and journaling",
+  "commonCategoryLearning": "Learning",
+  "commonCategoryLearningLong": "Lifestyle education",
+  "commonSlotMorning": "Morning",
+  "@commonSlotMorning": {
+    "description": "Time of day in a daily routine."
+  },
+  "commonSlotMidday": "Midday",
+  "commonSlotAfternoon": "Afternoon",
+  "commonSlotEvening": "Evening",
+  "commonSlotBeforeSleep": "Before sleep",
+  "commonFormatVideo": "Video",
+  "@commonFormatVideo": {
+    "description": "Activity format."
+  },
+  "commonFormatAudioTranscript": "Audio with transcript",
+  "commonFormatGuided": "Guided",
+  "commonActivityMeta": "{minutes} min · {format}",
+  "@commonActivityMeta": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "format": {
+        "type": "String",
+        "example": "Video"
+      }
+    }
+  },
+  "commonProPsychiatrist": "Psychiatrist",
+  "commonProPsychiatristScope": "Can assess, diagnose and prescribe.",
+  "commonProClinicalPsychologist": "Clinical psychologist",
+  "commonProClinicalPsychologistScope": "Can assess and provide psychological therapy.",
+  "commonProCounsellingPsychologist": "Counselling psychologist",
+  "commonProCounsellingPsychologistScope": "Talking therapy and structured support.",
+  "commonProCounsellor": "Counsellor",
+  "commonProCounsellorScope": "Talking support for everyday difficulties.",
+  "commonProTitle": "{kind} · {credentials}",
+  "@commonProTitle": {
+    "placeholders": {
+      "kind": {
+        "type": "String",
+        "example": "Psychiatrist"
+      },
+      "credentials": {
+        "type": "String",
+        "example": "MD"
+      }
+    }
+  },
+  "commonModeVideo": "Video",
+  "@commonModeVideo": {
+    "description": "Consultation mode."
+  },
+  "commonModeAudio": "Audio",
+  "@commonModeAudio": {
+    "description": "Consultation mode."
+  },
+  "commonModeInPerson": "In person",
+  "commonModeChat": "Chat",
+  "@commonModeChat": {
+    "description": "Consultation mode."
+  },
+  "commonMoodRough": "Rough",
+  "@commonMoodRough": {
+    "description": "Mood scale, 1 of 5 (worst)."
+  },
+  "commonMoodLow": "Low",
+  "@commonMoodLow": {
+    "description": "Mood scale, 2 of 5."
+  },
+  "commonMoodOkay": "Okay",
+  "@commonMoodOkay": {
+    "description": "Mood scale, 3 of 5."
+  },
+  "commonMoodGood": "Good",
+  "@commonMoodGood": {
+    "description": "Mood scale, 4 of 5."
+  },
+  "commonMoodGreat": "Great",
+  "@commonMoodGreat": {
+    "description": "Mood scale, 5 of 5 (best)."
+  },
+  "commonBandTypical": "Typical range",
+  "@commonBandTypical": {
+    "description": "Screening result band. Never a diagnosis."
+  },
+  "commonBandMild": "Some signs",
+  "commonBandElevated": "Worth a closer look",
+  "shellNavHome": "Home",
+  "shellNavExplore": "Explore",
+  "shellNavAssess": "Assess",
+  "shellNavInsights": "Insights",
+  "shellNavProfile": "Profile",
+  "shellNavMyWellness": "My Wellness",
+  "shellNavAssessments": "Assessments",
+  "shellNavAiCompanion": "AI Companion",
+  "shellNavDailyRoutine": "Daily Routine",
+  "shellNavYogaMeditation": "Yoga & Meditation",
+  "shellNavBreathing": "Breathing",
+  "shellNavSleepStress": "Sleep & Stress",
+  "shellNavProgressInsights": "Progress & Insights",
+  "shellNavFindProfessional": "Find a Professional",
+  "shellNavAppointments": "Appointments",
+  "shellNavResources": "Resources",
+  "shellNavSettings": "Settings",
+  "shellNavOverview": "Overview",
+  "shellNavMyClients": "My Clients",
+  "shellNavClientInsights": "Client Insights",
+  "shellNavClinicalNotes": "Clinical Notes",
+  "shellNavCarePlans": "Care Plans",
+  "shellNavMessages": "Messages",
+  "shellNavAvailability": "Availability",
+  "shellNavReports": "Reports",
+  "shellNavUsers": "Users",
+  "shellNavProfessionals": "Professionals",
+  "shellNavClinicalContent": "Clinical Content",
+  "shellNavAssessmentInstruments": "Assessment Instruments",
+  "shellNavWellnessLibrary": "Wellness Library",
+  "shellNavAiGovernance": "AI Governance",
+  "shellNavSafetyEvents": "Safety Events",
+  "shellNavSubscriptions": "Subscriptions",
+  "shellNavPayments": "Payments",
+  "shellNavAnalytics": "Analytics",
+  "shellNavAuditLogs": "Audit Logs",
+  "@shellNavHome": {
+    "description": "Navigation label."
+  },
+  "@shellNavAssess": {
+    "description": "Phone tab label: assessments (short)."
+  },
+  "@shellNavOverview": {
+    "description": "Workspace navigation: dashboard overview."
+  },
+  "shellNavPrimary": "Primary",
+  "@shellNavPrimary": {
+    "description": "Screen-reader name of the phone bottom navigation bar."
+  },
+  "shellNavMain": "Main",
+  "@shellNavMain": {
+    "description": "Screen-reader name of the sidebar navigation."
+  },
+  "shellSearchHint": "Search sessions, results, people",
+  "shellSearchHintAdmin": "Search people, content, events",
+  "shellSearchHintPro": "Search clients, notes, appointments",
+  "shellSwitchTheme": "Switch theme",
+  "@shellSwitchTheme": {
+    "description": "Button toggling light/dark theme."
+  },
+  "shellNotifications": "Notifications",
+  "shellYourProfile": "Your profile",
+  "shellUrgentHelp": "Urgent help",
+  "@shellUrgentHelp": {
+    "description": "Sidebar item opening crisis help."
+  },
+  "shellRoleAdmin": "Admin",
+  "@shellRoleAdmin": {
+    "description": "Badge next to the logo in the admin workspace."
+  },
+  "shellRoleProfessional": "Professional",
+  "@shellRoleProfessional": {
+    "description": "Badge next to the logo in the professional workspace."
+  },
+  "commonSignOut": "Sign out",
+  "apiOffline": "You're offline or the server can't be reached.",
+  "apiTimeout": "This is taking longer than usual. Try again in a moment.",
+  "apiForbidden": "You don't have access to this.",
+  "apiNotFound": "We couldn't find that.",
+  "apiServerError": "Something went wrong on our side. Try again in a moment.",
+  "apiGenericError": "Something went wrong. Try again.",
+  "flagCompanionPausedTitle": "The AI companion is paused",
+  "flagCompanionPausedBody": "We’ve paused the companion for a short while. Your conversations are safe. Breathing, practices and check-ins all still work.",
+  "flagCapturePausedTitle": "Video check-ins are paused",
+  "flagCapturePausedBody": "We’ve paused video check-ins for a short while. A written check-in works just as well today.",
+  "flagVideoCallsPausedTitle": "Video consultations are paused",
+  "flagVideoCallsPausedBody": "We’ve paused video consultations for a short while. Your appointment isn’t affected: your professional will be in touch about how to meet.",
+  "flagBookingPausedTitle": "New bookings are paused",
+  "flagBookingPausedBody": "We’ve paused new bookings for a short while. Your existing appointments are unchanged.",
+  "flagPausedBody": "{reason}\n\nIf you need help right now, support is always available.",
+  "@flagPausedBody": {
+    "placeholders": {
+      "reason": {
+        "type": "String",
+        "example": "We’ve paused new bookings for a short while."
+      }
+    }
+  },
+  "callChatWith": "Chat with {name}",
+  "@callChatWith": {
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Dr. [Name]"
+      }
+    }
+  },
+  "callChat": "Chat",
+  "@callChat": {
+    "description": "Title of the in-call chat panel."
+  },
+  "callCloseChat": "Close chat",
+  "callChatPrivacy": "Only you and {name} see these messages. They are not saved.",
+  "@callChatPrivacy": {
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Dr. [Name]"
+      }
+    }
+  },
+  "callChatEmpty": "Type here if something is easier to write than to say.",
+  "callWriteMessage": "Write a message",
+  "callSendMessage": "Send message",
+  "callMicUnavailable": "We can’t reach your microphone. Check that the browser or app may use it, then try again.",
+  "callStartFailed": "We couldn’t start the call on this device. Please try joining again.",
+  "callConnectionLost": "We lost the connection. Leave and join again, or check your internet.",
+  "commonShowPassword": "Show password",
+  "commonHidePassword": "Hide password",
+  "commonSearch": "Search",
+  "@commonSearch": {
+    "description": "Default hint in a search field."
+  },
+  "commonBack": "Back",
+  "@commonBack": {
+    "description": "Back button (navigate to previous screen)."
+  },
+  "commonBreadcrumb": "Breadcrumb",
+  "@commonBreadcrumb": {
+    "description": "Screen-reader name of the breadcrumb trail."
+  },
+  "commonRemoveItem": "Remove {item}",
+  "@commonRemoveItem": {
+    "description": "Screen-reader label for the x on a removable chip.",
+    "placeholders": {
+      "item": {
+        "type": "String",
+        "example": "Sleep"
+      }
+    }
+  },
+  "commonPositionOf": "{position} of {duration}",
+  "@commonPositionOf": {
+    "description": "Screen-reader value of a media scrubber, e.g. 1:20 of 10:00.",
+    "placeholders": {
+      "position": {
+        "type": "String",
+        "example": "1:20"
+      },
+      "duration": {
+        "type": "String",
+        "example": "10:00"
+      }
+    }
+  },
+  "commonAiCompanion": "AI companion",
+  "commonStepOf": "Step {current} of {total}",
+  "@commonStepOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "_help": "Values for tool/build_site.py. The top level is for local development; --prod uses the \"production\" block instead. Environment variables SITE_URL, APP_URL, API_BASE and CONTACT_EMAIL override either. site_url is the public origin with no trailing slash (canonical links, sitemap, social cards). To change the domain, edit the production block and backend .env.production (CORS_ORIGINS, API_DOMAIN); see docs/DEPLOY.md.",
+  "site_url": "http://localhost:8765",
+  "app_url": "/app/",
+  "api_base": "http://localhost:8000/api",
+  "contact_email": "",
+  "production": {
+    "site_url": "https://mettafy.in",
+    "app_url": "/app/",
+    "api_base": "https://api.mettafy.in/api",
+    "contact_email": "hello@mettafy.in"
+  }
+}

@@ -1,0 +1,714 @@
+{
+  "compSourceReviewed": "General wellbeing information written for Mettafy · not medical advice",
+  "compSourceFallback": "Source",
+  "@compSourceFallback": {
+    "description": "Name shown for a source the companion cited when it has no title."
+  },
+  "compTopicDifficultDay": "A difficult day",
+  "@compTopicDifficultDay": {
+    "description": "Conversation starter chip."
+  },
+  "compTopicDifficultDayOpener": "I had a difficult day at work.",
+  "@compTopicDifficultDayOpener": {
+    "description": "Sent as the person's first message when they tap \"A difficult day\". Write it in the first person."
+  },
+  "compTopicSleep": "Trouble sleeping",
+  "@compTopicSleep": {
+    "description": "Conversation starter chip."
+  },
+  "compTopicSleepOpener": "I am having trouble sleeping.",
+  "@compTopicSleepOpener": {
+    "description": "Sent as the person's first message. First person."
+  },
+  "compTopicWorry": "A worry I cannot shake",
+  "@compTopicWorry": {
+    "description": "Conversation starter chip."
+  },
+  "compTopicWorryOpener": "There is a worry I cannot shake.",
+  "@compTopicWorryOpener": {
+    "description": "Sent as the person's first message. First person."
+  },
+  "compTopicLow": "Feeling low",
+  "@compTopicLow": {
+    "description": "Conversation starter chip."
+  },
+  "compTopicLowOpener": "I am feeling low.",
+  "@compTopicLowOpener": {
+    "description": "Sent as the person's first message. First person."
+  },
+  "compTopicGood": "Something good happened",
+  "@compTopicGood": {
+    "description": "Conversation starter chip."
+  },
+  "compTopicGoodOpener": "Something good happened today.",
+  "@compTopicGoodOpener": {
+    "description": "Sent as the person's first message. First person."
+  },
+  "compTopicUnsure": "I do not know where to start",
+  "@compTopicUnsure": {
+    "description": "Conversation starter chip."
+  },
+  "compTopicUnsureOpener": "I do not know where to start.",
+  "@compTopicUnsureOpener": {
+    "description": "Sent as the person's first message. First person."
+  },
+  "compPromptCantSwitchOff": "I can’t switch off tonight",
+  "@compPromptCantSwitchOff": {
+    "description": "Quick reply chip; sent as the person's message. First person."
+  },
+  "compPromptPlanTomorrow": "Help me plan tomorrow",
+  "@compPromptPlanTomorrow": {
+    "description": "Quick reply chip; sent as the person's message."
+  },
+  "compPromptFeelingLow": "I feel a bit low",
+  "@compPromptFeelingLow": {
+    "description": "Quick reply chip; sent as the person's message. First person."
+  },
+  "compPromptTellMore": "Tell me more",
+  "@compPromptTellMore": {
+    "description": "Quick reply chip; sent as the person's message."
+  },
+  "compPromptGuideMe": "Guide me through it",
+  "@compPromptGuideMe": {
+    "description": "Quick reply chip that opens the guided reflection."
+  },
+  "compPromptSomethingElse": "Something else",
+  "@compPromptSomethingElse": {
+    "description": "Quick reply chip that opens the list of topics."
+  },
+  "compReflect1": "How would you describe today in a few words?",
+  "@compReflect1": {
+    "description": "Guided reflection prompt 1 of 4."
+  },
+  "compReflect2": "What is one thing from today that is still with you?",
+  "@compReflect2": {
+    "description": "Guided reflection prompt 2 of 4."
+  },
+  "compReflect3": "What would you say to a friend who felt this way?",
+  "@compReflect3": {
+    "description": "Guided reflection prompt 3 of 4."
+  },
+  "compReflect4": "What is one small thing that might help tomorrow?",
+  "@compReflect4": {
+    "description": "Guided reflection prompt 4 of 4."
+  },
+  "compMoodTense": "Tense",
+  "@compMoodTense": {
+    "description": "Mood word chip."
+  },
+  "compMoodTired": "Tired",
+  "@compMoodTired": {
+    "description": "Mood word chip."
+  },
+  "compMoodFlat": "Flat",
+  "@compMoodFlat": {
+    "description": "Mood word chip: emotionally flat."
+  },
+  "compMoodRestless": "Restless",
+  "@compMoodRestless": {
+    "description": "Mood word chip."
+  },
+  "compMoodHopeful": "Hopeful",
+  "@compMoodHopeful": {
+    "description": "Mood word chip."
+  },
+  "compMoodCalm": "Calm",
+  "@compMoodCalm": {
+    "description": "Mood word chip."
+  },
+  "compToday": "Today",
+  "compYesterday": "Yesterday",
+  "compConversationFallback": "Conversation",
+  "@compConversationFallback": {
+    "description": "Title of a past conversation that has no title."
+  },
+  "compVoiceIdleTitle": "Ready when you are",
+  "compVoiceIdleCaption": "Type what you would say below.",
+  "compVoiceMicUnavailable": "Speech is not available yet",
+  "@compVoiceMicUnavailable": {
+    "description": "Label of the microphone button while there is no speech engine."
+  },
+  "compVoiceListeningTitle": "Listening",
+  "compVoiceListeningCaption": "Listening.",
+  "compVoiceProcessingTitle": "Thinking",
+  "compVoiceProcessingCaption": "One moment.",
+  "compVoiceMute": "Mute microphone",
+  "compVoiceSpeakingTitle": "Speaking",
+  "compVoiceSpeakingCaption": "The reply appears here as captions.",
+  "compVoiceInterrupt": "Interrupt and speak",
+  "compVoiceMutedTitle": "You are muted",
+  "compVoiceMutedCaption": "The companion cannot hear you. Tap the microphone to unmute.",
+  "compVoiceUnmute": "Unmute microphone",
+  "compVoiceErrorTitle": "I did not catch that",
+  "compVoiceErrorCaption": "There was a problem with the audio. Nothing was lost.",
+  "compVoiceTryAgain": "Try again",
+  "compVoiceDisconnectedTitle": "Connection lost",
+  "compVoiceDisconnectedCaption": "Your conversation so far is saved. You can reconnect or carry on by typing.",
+  "compVoiceReconnect": "Reconnect",
+  "compVoiceModeIdle": "Idle",
+  "@compVoiceModeIdle": {
+    "description": "Voice mode name (design-review picker)."
+  },
+  "compVoiceModeListening": "Listening",
+  "@compVoiceModeListening": {
+    "description": "Voice mode name (design-review picker)."
+  },
+  "compVoiceModeProcessing": "Processing",
+  "@compVoiceModeProcessing": {
+    "description": "Voice mode name (design-review picker)."
+  },
+  "compVoiceModeSpeaking": "Speaking",
+  "@compVoiceModeSpeaking": {
+    "description": "Voice mode name (design-review picker)."
+  },
+  "compVoiceModeMuted": "Muted",
+  "@compVoiceModeMuted": {
+    "description": "Voice mode name (design-review picker)."
+  },
+  "compVoiceModeError": "Error",
+  "@compVoiceModeError": {
+    "description": "Voice mode name (design-review picker)."
+  },
+  "compVoiceModeDisconnected": "Disconnected",
+  "@compVoiceModeDisconnected": {
+    "description": "Voice mode name (design-review picker)."
+  },
+  "compVoiceTextOnlyNotice": "Speech is not switched on yet. Type what you would say below; the reply appears as captions.",
+  "compVoiceGreeting": "Hi. Tell me what is on your mind whenever you are ready.",
+  "@compVoiceGreeting": {
+    "description": "First line from the companion in voice mode."
+  },
+  "compVoiceNeedsConsent": "The companion needs your permission to use AI first. Tap Type instead to allow it.",
+  "@compVoiceNeedsConsent": {
+    "description": "\"Type instead\" is the button label compVoiceTypeInstead."
+  },
+  "compVoiceNothingLost": "Nothing was lost. Try again in a moment.",
+  "compSourceSheetTitle": "Source",
+  "@compSourceSheetTitle": {
+    "description": "Title of the sheet that explains where an answer came from."
+  },
+  "compExplainsTitle": "The companion explains, it does not diagnose",
+  "compExplainsBody": "Answers are drawn from approved sources and written by AI. Only a qualified professional can diagnose or recommend treatment.",
+  "compUrgentHelp": "Urgent help",
+  "compUrgentBody": "If you feel unsafe or in crisis, you do not have to wait. Contact local emergency services, or call {crisisLine}. They answer day and night, free and confidential.",
+  "@compUrgentBody": {
+    "placeholders": {
+      "crisisLine": {
+        "type": "String",
+        "example": "Tele-MANAS 14416"
+      }
+    }
+  },
+  "compUrgentAiNote": "The companion is an AI and cannot send help to you.",
+  "compOpenHelpNow": "Open Help now",
+  "@compOpenHelpNow": {
+    "description": "\"Help now\" is the name of the crisis screen."
+  },
+  "compTalkToProfessional": "Talk to a professional",
+  "compMenuTitle": "Conversations and privacy",
+  "compPrivateConversation": "Private conversation",
+  "compPrivateOn": "On: this conversation is not saved and no summary is kept.",
+  "compPrivateOff": "Off: saved to your history, visible only to you.",
+  "compConversationHistory": "Conversation history",
+  "compNewConversation": "New conversation",
+  "compEndSummarise": "End and summarise",
+  "compShownOnceDiscarded": "Shown once, then discarded",
+  "compDeleteThisConversation": "Delete this conversation",
+  "compConversationDeleted": "Conversation deleted",
+  "compDeleteAllTitle": "Delete all conversations?",
+  "compDeleteOneTitle": "Delete this conversation?",
+  "compDeleteAllBody": "Every conversation and summary is removed from your account straight away. This cannot be undone.",
+  "compDeleteOneBody": "The messages and any summary are removed from your account straight away. This cannot be undone.",
+  "compDeleteAll": "Delete all",
+  "compDelete": "Delete",
+  "compStopSharing": "Stop sharing the summary",
+  "compShareWith": "Share the summary with {name}",
+  "@compShareWith": {
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Dr. [Name]"
+      }
+    }
+  },
+  "compYourProfessional": "your professional",
+  "@compYourProfessional": {
+    "description": "Used in compShareWith when the professional's name is unknown."
+  },
+  "compSharedSubtitle": "Your professional can see this summary, not the messages.",
+  "compShareSubtitle": "Only the summary is shared, never the messages.",
+  "compShareNeedsSummary": "Only a saved summary can be shared. End and summarise the conversation first.",
+  "compSharingStopped": "Sharing stopped",
+  "compSummaryShared": "Summary shared",
+  "compDeleteConversation": "Delete conversation",
+  "compPreviewStateTitle": "Preview companion state",
+  "@compPreviewStateTitle": {
+    "description": "Design-review tool."
+  },
+  "compPrevIntro": "Introduction",
+  "@compPrevIntro": {
+    "description": "Design-review tool."
+  },
+  "compPrevStreaming": "Streaming reply",
+  "@compPrevStreaming": {
+    "description": "Design-review tool."
+  },
+  "compPrevStreamingDesc": "Typing dots, then words arrive",
+  "@compPrevStreamingDesc": {
+    "description": "Design-review tool."
+  },
+  "compPrevFailed": "Reply failed",
+  "@compPrevFailed": {
+    "description": "Design-review tool."
+  },
+  "compPrevFailedDesc": "Offline or provider error, with retry",
+  "@compPrevFailedDesc": {
+    "description": "Design-review tool."
+  },
+  "compPrevSafety": "Safety interstitial",
+  "@compPrevSafety": {
+    "description": "Design-review tool."
+  },
+  "compPrevSafetyDesc": "Shown when a message raises a safety concern",
+  "@compPrevSafetyDesc": {
+    "description": "Design-review tool."
+  },
+  "compPrevNewDesc": "Empty chat with suggested prompts",
+  "@compPrevNewDesc": {
+    "description": "Design-review tool."
+  },
+  "compPrevPrivateDesc": "Not saved to history",
+  "@compPrevPrivateDesc": {
+    "description": "Design-review tool."
+  },
+  "compPrevTopics": "Suggested topics",
+  "@compPrevTopics": {
+    "description": "Design-review tool."
+  },
+  "compPrevReflectDesc": "4 prompts",
+  "@compPrevReflectDesc": {
+    "description": "Design-review tool."
+  },
+  "compPrevSummaryDesc": "Summary, activity, referral",
+  "@compPrevSummaryDesc": {
+    "description": "Design-review tool."
+  },
+  "compClose": "Close",
+  "compOrbIntroLabel": "The companion orb",
+  "@compOrbIntroLabel": {
+    "description": "Screen-reader label for the animated orb."
+  },
+  "compIntroTitle": "Meet your companion",
+  "compIntroBody": "An AI you can think out loud with. It listens, reflects back what it hears and suggests small next steps.",
+  "compDiscAiLead": "It is an AI, not a clinician.",
+  "@compDiscAiLead": {
+    "description": "Bold first part of a sentence; compDiscAiBody follows it."
+  },
+  "compDiscAiBody": "It cannot diagnose, prescribe or change a care plan from your professional.",
+  "compDiscPrivateLead": "Conversations are private to you.",
+  "@compDiscPrivateLead": {
+    "description": "Bold first part; compDiscPrivateBody follows it."
+  },
+  "compDiscPrivateBody": "Delete any of them, or all of them, whenever you like.",
+  "compDiscUrgentLead": "If things feel urgent,",
+  "@compDiscUrgentLead": {
+    "description": "Bold first half of one sentence; compDiscUrgentBody completes it."
+  },
+  "compDiscUrgentBody": "it will point you to people who can help straight away.",
+  "@compDiscUrgentBody": {
+    "description": "Second half of the sentence begun by compDiscUrgentLead."
+  },
+  "compStartTalking": "Start talking",
+  "compUseVoice": "Use voice instead",
+  "compIntroConsent": "Starting means you allow the AI to process what you write or say. You can turn this off in Privacy at any time.",
+  "compStartConversation": "Start a conversation",
+  "compWhatsOnMind": "What is on your mind?",
+  "compFollowGuide": "Or follow a guide",
+  "@compFollowGuide": {
+    "description": "Section label, shown in capitals."
+  },
+  "compGuidedReflection": "Guided reflection",
+  "compReflectMeta": "4 prompts · 5 min",
+  "compMoodCheckIn": "Mood check-in",
+  "compOneMin": "1 min",
+  "@compOneMin": {
+    "description": "Duration: one minute."
+  },
+  "compMoodQuestion": "How are you feeling right now?",
+  "compMoodWordsQuestion": "Any words that fit?",
+  "compMoodNoteLabel": "Add a note, if you like",
+  "compMoodNoteHint": "What is behind it?",
+  "compMoodNoteHelper": "Only you can see this.",
+  "compSaveCheckIn": "Save check-in",
+  "compMoodMessage": "Mood check-in: {mood}.",
+  "@compMoodMessage": {
+    "description": "Sent to the companion as the person's message.",
+    "placeholders": {
+      "mood": {
+        "type": "String",
+        "example": "Okay"
+      }
+    }
+  },
+  "compMoodMessageWords": "Mood check-in: {mood}. Words that fit: {words}.",
+  "@compMoodMessageWords": {
+    "description": "Sent to the companion as the person's message.",
+    "placeholders": {
+      "mood": {
+        "type": "String",
+        "example": "Okay"
+      },
+      "words": {
+        "type": "String",
+        "example": "tense, tired"
+      }
+    }
+  },
+  "compCheckInSaved": "Check-in saved",
+  "compReflectProgress": "Guided reflection · {current} of {total}",
+  "@compReflectProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "compReflectProgressLabel": "Prompt {current} of {total}",
+  "@compReflectProgressLabel": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "compFinish": "Finish",
+  "compCompanion": "Companion",
+  "@compCompanion": {
+    "description": "Name of the AI companion."
+  },
+  "compReflectNote": "A sentence is plenty. There is no right answer.",
+  "compReflectHint": "Write as much or as little as you like",
+  "compSayItInstead": "Say it instead",
+  "compSkipThis": "Skip this one",
+  "compFinishReflection": "Finish reflection",
+  "compNextPrompt": "Next prompt",
+  "compSummaryPrivateBody": "This summary is shown once and is not saved.",
+  "compSummaryWriting": "Writing a short summary. The AI runs on Mettafy's own server, so this can take up to a minute.",
+  "compSummaryErrorTitle": "We could not write the summary",
+  "compNothingToSummarise": "Nothing to summarise yet",
+  "compNothingToSummariseBody": "Say a little to the companion first, then come back here.",
+  "compBackToConversation": "Back to the conversation",
+  "compThisConversation": "This conversation",
+  "@compThisConversation": {
+    "description": "Section label, shown in capitals."
+  },
+  "compRecommendedNext": "Recommended next",
+  "@compRecommendedNext": {
+    "description": "Label above a suggested activity, shown in capitals."
+  },
+  "compActivityLine": "{title} · {minutes} min",
+  "@compActivityLine": {
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Box breathing"
+      },
+      "minutes": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "compActivityLineReason": "{title} · {minutes} min · {reason}",
+  "@compActivityLineReason": {
+    "description": "{reason} is text from the server.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Box breathing"
+      },
+      "minutes": {
+        "type": "int",
+        "example": "3"
+      },
+      "reason": {
+        "type": "String",
+        "example": "Suggested because you mentioned sleep"
+      }
+    }
+  },
+  "compMinutes": "{minutes} min",
+  "@compMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "compMinutesReason": "{minutes} min · {reason}",
+  "@compMinutesReason": {
+    "description": "{reason} is text from the server.",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "example": "3"
+      },
+      "reason": {
+        "type": "String",
+        "example": "Suggested because you mentioned sleep"
+      }
+    }
+  },
+  "compActivitySuggested": "{minutes} min · suggested by your companion",
+  "@compActivitySuggested": {
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "compTalkPersonTitle": "Would talking to a person help?",
+  "compTalkPersonBody": "If this keeps coming back, a psychologist or counsellor can work on it with you. The companion cannot replace that.",
+  "compSeeProfessionals": "See professionals",
+  "compSummaryLabelAi": "{label}. Written by AI from this conversation.",
+  "@compSummaryLabelAi": {
+    "description": "{label} comes from the server.",
+    "placeholders": {
+      "label": {
+        "type": "String",
+        "example": "AI-generated summary"
+      }
+    }
+  },
+  "compSummaryLabelTemplate": "{label}. Written from a fixed template because the AI was unavailable.",
+  "@compSummaryLabelTemplate": {
+    "description": "{label} comes from the server.",
+    "placeholders": {
+      "label": {
+        "type": "String",
+        "example": "Automatic summary"
+      }
+    }
+  },
+  "compLabelSentence": "{label}.",
+  "@compLabelSentence": {
+    "description": "A server-provided label ended as a sentence.",
+    "placeholders": {
+      "label": {
+        "type": "String",
+        "example": "AI-generated summary"
+      }
+    }
+  },
+  "compSummariesDisclaimer": "Summaries are written by AI. They are not a clinical assessment.",
+  "compSessionSummary": "Session summary",
+  "compAutomaticSummary": "Automatic summary",
+  "@compAutomaticSummary": {
+    "description": "Badge: summary written from a template, not by AI."
+  },
+  "compAiSummary": "AI summary",
+  "@compAiSummary": {
+    "description": "Badge."
+  },
+  "compSaveToInsights": "Save to insights",
+  "compDone": "Done",
+  "compSavedToInsights": "Saved to insights",
+  "compIdentitySemantics": "{title}. AI, not a clinician.",
+  "@compIdentitySemantics": {
+    "description": "Screen-reader label for the companion header.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Companion"
+      }
+    }
+  },
+  "compOrbLabel": "Companion orb",
+  "@compOrbLabel": {
+    "description": "Screen-reader label for the animated orb."
+  },
+  "compPrivateAiNotClinician": "Private · AI · not a clinician",
+  "compAiNotClinician": "AI · not a clinician",
+  "compSources": "Sources",
+  "compSourceSemantics": "Source: {label}. Opens details",
+  "@compSourceSemantics": {
+    "placeholders": {
+      "label": {
+        "type": "String",
+        "example": "Sleep basics"
+      }
+    }
+  },
+  "compNeedHelpTitle": "Need help right now?",
+  "compNeedHelpBody": "If you feel unsafe or in crisis, contact local emergency services or {crisisLine}. They answer day and night.",
+  "@compNeedHelpBody": {
+    "placeholders": {
+      "crisisLine": {
+        "type": "String",
+        "example": "Tele-MANAS 14416"
+      }
+    }
+  },
+  "compSafetyQuestion": "Are you safe right now?",
+  "compSafetyBody": "You do not have to handle this alone. A trained person can talk with you now, free and confidential: {crisisLine}.",
+  "@compSafetyBody": {
+    "placeholders": {
+      "crisisLine": {
+        "type": "String",
+        "example": "Tele-MANAS 14416"
+      }
+    }
+  },
+  "compGetHelpNow": "Get help now",
+  "compFindProfessional": "Find a professional",
+  "compSafeForNow": "I am safe for now",
+  "compPrivateNotSaved": "Private conversation · not saved to history",
+  "compPrivateToYou": "Private to you · {when}",
+  "@compPrivateToYou": {
+    "placeholders": {
+      "when": {
+        "type": "String",
+        "example": "Today, 9:41 am"
+      }
+    }
+  },
+  "compStartedAt": "{day}, {time}",
+  "@compStartedAt": {
+    "description": "When the conversation started.",
+    "placeholders": {
+      "day": {
+        "type": "String",
+        "example": "Today"
+      },
+      "time": {
+        "type": "String",
+        "example": "9:41 am"
+      }
+    }
+  },
+  "compThinking": "Companion is thinking",
+  "compAiRestingTitle": "The AI is resting right now",
+  "compAiRestingBody": "That was a fixed reply, not the AI. Your message is saved. Try again in a minute or two.",
+  "compCouldNotReplyTitle": "The companion could not reply",
+  "compCouldNotReplyBody": "Your message is saved. Try again, or come back later.",
+  "compRetry": "Retry",
+  "compEmptyBody": "Type, or use voice. Pick a starting point below if it helps.",
+  "compSafetyFirst": "Safety first",
+  "compFixedReply": "Fixed reply · the AI was unavailable",
+  "compYouSaid": "You said",
+  "@compYouSaid": {
+    "description": "Screen-reader prefix for the person's message."
+  },
+  "compCompanionSaid": "Companion said",
+  "@compCompanionSaid": {
+    "description": "Screen-reader prefix for the companion's message."
+  },
+  "compConsentTitle": "Allow the AI to read your messages?",
+  "compConsentBody": "The companion needs your permission to process what you write with AI. It runs on Mettafy’s own server, is never used to diagnose, and you can turn it off in Privacy at any time.",
+  "compSaving": "Saving…",
+  "compAllowContinue": "Allow and continue",
+  "compHelpNow": "Help now",
+  "@compHelpNow": {
+    "description": "Opens the crisis screen called \"Help now\"."
+  },
+  "compMessageField": "Message your companion",
+  "compSwitchToVoice": "Switch to voice",
+  "compShowWholeReply": "Show the whole reply",
+  "compSend": "Send",
+  "compHistoryPrivacy": "Only you can see these. Professionals see a conversation only if you choose to share its summary.",
+  "compConvoActions": "Delete or share this conversation",
+  "compNoConversations": "No conversations",
+  "compNoConversationsBody": "Conversations you keep appear here. Private conversations are never saved.",
+  "compAllDeleted": "All conversations deleted",
+  "compDeleteAllConversations": "Delete all conversations",
+  "compNotSummarised": "Not summarised yet",
+  "@compNotSummarised": {
+    "description": "Section label, shown in capitals."
+  },
+  "compNotSummarisedBody": "Open the conversation and choose End and summarise to add a short summary.",
+  "compContinueConversation": "Continue conversation",
+  "compHistoryLoadError": "We could not load your conversations",
+  "compCheckConnection": "Check your connection and try again.",
+  "compConversations": "Conversations",
+  "compHistorySubtitle": "Summaries of what you talked about. Delete any of them whenever you like.",
+  "compBackToChat": "Back to chat",
+  "compVoicePreviewTitle": "Preview voice mode",
+  "@compVoicePreviewTitle": {
+    "description": "Design-review tool."
+  },
+  "compPreviewVoiceModes": "Preview voice modes",
+  "@compPreviewVoiceModes": {
+    "description": "Design-review tool."
+  },
+  "compMinimiseVoice": "Minimise voice",
+  "compVoiceSemantics": "Voice. AI, not a clinician.",
+  "compVoice": "Voice",
+  "@compVoice": {
+    "description": "Title of the voice conversation screen."
+  },
+  "compCaptionsOn": "Captions on",
+  "compCaptionsOff": "Captions off",
+  "compQuoteLive": "“{caption}…”",
+  "@compQuoteLive": {
+    "description": "Live caption while the person is still speaking.",
+    "placeholders": {
+      "caption": {
+        "type": "String",
+        "example": "I had a long day"
+      }
+    }
+  },
+  "compQuote": "“{caption}”",
+  "@compQuote": {
+    "description": "Caption of what was said.",
+    "placeholders": {
+      "caption": {
+        "type": "String",
+        "example": "I had a long day"
+      }
+    }
+  },
+  "compVoiceGetHelp": "Get help now · {crisisLine}",
+  "@compVoiceGetHelp": {
+    "placeholders": {
+      "crisisLine": {
+        "type": "String",
+        "example": "Tele-MANAS 14416"
+      }
+    }
+  },
+  "compVoiceTypeInstead": "Type instead",
+  "compEndVoice": "End voice conversation",
+  "compTranscript": "Transcript",
+  "compTranscriptNote": "Saved with this conversation. Audio is not kept.",
+  "compYou": "You",
+  "@compYou": {
+    "description": "Speaker name in the transcript."
+  },
+  "compTypeWhatYouWouldSay": "Type what you would say",
+  "compBackToHome": "Back to Home",
+  "@compBackToHome": {
+    "description": "Home is the name of the app home screen."
+  },
+  "compAiCompanion": "AI companion",
+  "compPreviewStates": "Preview companion states",
+  "@compPreviewStates": {
+    "description": "Design-review tool."
+  },
+  "compAnAiNotClinician": "An AI, not a clinician",
+  "compPanelBody": "It listens and suggests small next steps. It cannot diagnose, prescribe or change your care plan. Answers show their sources.",
+  "compGuides": "Guides",
+  "compSummaryOfConversation": "AI summary of this conversation",
+  "compSuggestedForYou": "Suggested for you",
+  "compPrivacy": "Privacy",
+  "compPrivateShort": "Not saved to history, no summary kept.",
+  "compWellbeingDisclaimer": "Mettafy supports wellbeing. It does not diagnose."
+}

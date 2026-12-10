@@ -1,0 +1,10 @@
+{
+  "appTitle": "Mettafy",
+  "languageIndianGroup": "Langues indiennes",
+  "languageGlobalGroup": "Autres langues",
+  "languageCrisisTitle": "Les infos d’urgence restent locales",
+  "languageCrisisBody": "Aide immédiate affiche toujours {crisisLine} et les services d’urgence en Inde, quelle que soit la langue choisie.",
+  "languageAiTitle": "Le compagnon parle votre langue",
+  "languageAiNote": "Le compagnon répond dans la langue que vous choisissez. Certaines réponses peuvent être plus simples qu’en anglais pendant que nous l’améliorons.",
+  "languageSaveFailed": "Modifié sur cet appareil. Nous n’avons pas pu l’enregistrer sur votre compte ; nous réessaierons la prochaine fois."
+}

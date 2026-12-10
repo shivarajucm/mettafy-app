@@ -1,0 +1,1791 @@
+{
+  "assessScaleFreqNotAtAll": "Not at all",
+  "@assessScaleFreqNotAtAll": {
+    "description": "VALIDATED TRANSLATION ONLY: wording of a licensed instrument's response scale"
+  },
+  "assessScaleFreqSeveralDays": "Several days",
+  "@assessScaleFreqSeveralDays": {
+    "description": "VALIDATED TRANSLATION ONLY: wording of a licensed instrument's response scale"
+  },
+  "assessScaleFreqMoreThanHalfTheDays": "More than half the days",
+  "@assessScaleFreqMoreThanHalfTheDays": {
+    "description": "VALIDATED TRANSLATION ONLY: wording of a licensed instrument's response scale"
+  },
+  "assessScaleFreqNearlyEveryDay": "Nearly every day",
+  "@assessScaleFreqNearlyEveryDay": {
+    "description": "VALIDATED TRANSLATION ONLY: wording of a licensed instrument's response scale"
+  },
+  "assessScaleOftenNotAtAll": "Not at all",
+  "@assessScaleOftenNotAtAll": {
+    "description": "Answer option on the Mettafy wellbeing check (our own wording)"
+  },
+  "assessScaleOftenRarely": "Rarely",
+  "@assessScaleOftenRarely": {
+    "description": "Answer option on the Mettafy wellbeing check (our own wording)"
+  },
+  "assessScaleOftenSometimes": "Sometimes",
+  "@assessScaleOftenSometimes": {
+    "description": "Answer option on the Mettafy wellbeing check (our own wording)"
+  },
+  "assessScaleOftenOften": "Often",
+  "@assessScaleOftenOften": {
+    "description": "Answer option on the Mettafy wellbeing check (our own wording)"
+  },
+  "assessScaleOftenMostOfTheTime": "Most of the time",
+  "@assessScaleOftenMostOfTheTime": {
+    "description": "Answer option on the Mettafy wellbeing check (our own wording)"
+  },
+  "assessScaleNeverNever": "Never",
+  "@assessScaleNeverNever": {
+    "description": "VALIDATED TRANSLATION ONLY: wording of a licensed instrument's response scale"
+  },
+  "assessScaleNeverAlmostNever": "Almost never",
+  "@assessScaleNeverAlmostNever": {
+    "description": "VALIDATED TRANSLATION ONLY: wording of a licensed instrument's response scale"
+  },
+  "assessScaleNeverSometimes": "Sometimes",
+  "@assessScaleNeverSometimes": {
+    "description": "VALIDATED TRANSLATION ONLY: wording of a licensed instrument's response scale"
+  },
+  "assessScaleNeverFairlyOften": "Fairly often",
+  "@assessScaleNeverFairlyOften": {
+    "description": "VALIDATED TRANSLATION ONLY: wording of a licensed instrument's response scale"
+  },
+  "assessScaleNeverVeryOften": "Very often",
+  "@assessScaleNeverVeryOften": {
+    "description": "VALIDATED TRANSLATION ONLY: wording of a licensed instrument's response scale"
+  },
+  "assessScaleSeverityNone": "None",
+  "@assessScaleSeverityNone": {
+    "description": "VALIDATED TRANSLATION ONLY: wording of a licensed instrument's response scale"
+  },
+  "assessScaleSeverityMild": "Mild",
+  "@assessScaleSeverityMild": {
+    "description": "VALIDATED TRANSLATION ONLY: wording of a licensed instrument's response scale"
+  },
+  "assessScaleSeverityModerate": "Moderate",
+  "@assessScaleSeverityModerate": {
+    "description": "VALIDATED TRANSLATION ONLY: wording of a licensed instrument's response scale"
+  },
+  "assessScaleSeveritySevere": "Severe",
+  "@assessScaleSeveritySevere": {
+    "description": "VALIDATED TRANSLATION ONLY: wording of a licensed instrument's response scale"
+  },
+  "assessScaleSeverityVerySevere": "Very severe",
+  "@assessScaleSeverityVerySevere": {
+    "description": "VALIDATED TRANSLATION ONLY: wording of a licensed instrument's response scale"
+  },
+  "assessScaleMuchNotAtAll": "Not at all",
+  "@assessScaleMuchNotAtAll": {
+    "description": "VALIDATED TRANSLATION ONLY: wording of a licensed instrument's response scale"
+  },
+  "assessScaleMuchALittle": "A little",
+  "@assessScaleMuchALittle": {
+    "description": "VALIDATED TRANSLATION ONLY: wording of a licensed instrument's response scale"
+  },
+  "assessScaleMuchSomewhat": "Somewhat",
+  "@assessScaleMuchSomewhat": {
+    "description": "VALIDATED TRANSLATION ONLY: wording of a licensed instrument's response scale"
+  },
+  "assessScaleMuchMuch": "Much",
+  "@assessScaleMuchMuch": {
+    "description": "VALIDATED TRANSLATION ONLY: wording of a licensed instrument's response scale"
+  },
+  "assessScaleMuchVeryMuch": "Very much",
+  "@assessScaleMuchVeryMuch": {
+    "description": "VALIDATED TRANSLATION ONLY: wording of a licensed instrument's response scale"
+  },
+  "assessScaleSatisfiedVerySatisfied": "Very satisfied",
+  "@assessScaleSatisfiedVerySatisfied": {
+    "description": "VALIDATED TRANSLATION ONLY: wording of a licensed instrument's response scale"
+  },
+  "assessScaleSatisfiedSatisfied": "Satisfied",
+  "@assessScaleSatisfiedSatisfied": {
+    "description": "VALIDATED TRANSLATION ONLY: wording of a licensed instrument's response scale"
+  },
+  "assessScaleSatisfiedNeither": "Neither",
+  "@assessScaleSatisfiedNeither": {
+    "description": "VALIDATED TRANSLATION ONLY: wording of a licensed instrument's response scale"
+  },
+  "assessScaleSatisfiedDissatisfied": "Dissatisfied",
+  "@assessScaleSatisfiedDissatisfied": {
+    "description": "VALIDATED TRANSLATION ONLY: wording of a licensed instrument's response scale"
+  },
+  "assessScaleSatisfiedVeryDissatisfied": "Very dissatisfied",
+  "@assessScaleSatisfiedVeryDissatisfied": {
+    "description": "VALIDATED TRANSLATION ONLY: wording of a licensed instrument's response scale"
+  },
+  "assessScaleAgreeStronglyDisagree": "Strongly disagree",
+  "@assessScaleAgreeStronglyDisagree": {
+    "description": "VALIDATED TRANSLATION ONLY: wording of a licensed instrument's response scale"
+  },
+  "assessScaleAgreeDisagree": "Disagree",
+  "@assessScaleAgreeDisagree": {
+    "description": "VALIDATED TRANSLATION ONLY: wording of a licensed instrument's response scale"
+  },
+  "assessScaleAgreeNeutral": "Neutral",
+  "@assessScaleAgreeNeutral": {
+    "description": "VALIDATED TRANSLATION ONLY: wording of a licensed instrument's response scale"
+  },
+  "assessScaleAgreeAgree": "Agree",
+  "@assessScaleAgreeAgree": {
+    "description": "VALIDATED TRANSLATION ONLY: wording of a licensed instrument's response scale"
+  },
+  "assessScaleAgreeStronglyAgree": "Strongly agree",
+  "@assessScaleAgreeStronglyAgree": {
+    "description": "VALIDATED TRANSLATION ONLY: wording of a licensed instrument's response scale"
+  },
+  "assessScaleHardlyHardlyEver": "Hardly ever",
+  "@assessScaleHardlyHardlyEver": {
+    "description": "VALIDATED TRANSLATION ONLY: wording of a licensed instrument's response scale"
+  },
+  "assessScaleHardlySomeOfTheTime": "Some of the time",
+  "@assessScaleHardlySomeOfTheTime": {
+    "description": "VALIDATED TRANSLATION ONLY: wording of a licensed instrument's response scale"
+  },
+  "assessScaleHardlyOften": "Often",
+  "@assessScaleHardlyOften": {
+    "description": "VALIDATED TRANSLATION ONLY: wording of a licensed instrument's response scale"
+  },
+  "assessScaleTimeAtNoTime": "At no time",
+  "@assessScaleTimeAtNoTime": {
+    "description": "VALIDATED TRANSLATION ONLY: wording of a licensed instrument's response scale"
+  },
+  "assessScaleTimeSomeOfTheTime": "Some of the time",
+  "@assessScaleTimeSomeOfTheTime": {
+    "description": "VALIDATED TRANSLATION ONLY: wording of a licensed instrument's response scale"
+  },
+  "assessScaleTimeLessThanHalfOfTheTime": "Less than half of the time",
+  "@assessScaleTimeLessThanHalfOfTheTime": {
+    "description": "VALIDATED TRANSLATION ONLY: wording of a licensed instrument's response scale"
+  },
+  "assessScaleTimeMoreThanHalfOfTheTime": "More than half of the time",
+  "@assessScaleTimeMoreThanHalfOfTheTime": {
+    "description": "VALIDATED TRANSLATION ONLY: wording of a licensed instrument's response scale"
+  },
+  "assessScaleTimeMostOfTheTime": "Most of the time",
+  "@assessScaleTimeMostOfTheTime": {
+    "description": "VALIDATED TRANSLATION ONLY: wording of a licensed instrument's response scale"
+  },
+  "assessScaleTimeAllOfTheTime": "All of the time",
+  "@assessScaleTimeAllOfTheTime": {
+    "description": "VALIDATED TRANSLATION ONLY: wording of a licensed instrument's response scale"
+  },
+  "assessWbWhyMood": "Mood sets the tone for most days. Asking about good and harder moments together gives a fairer picture than either alone.",
+  "@assessWbWhyMood": {
+    "description": "Why we ask questions about this area (Mettafy wellbeing check)"
+  },
+  "assessWbWhySleep": "Sleep affects energy, mood and concentration. Your answers help us suggest the right wind-down activities.",
+  "@assessWbWhySleep": {
+    "description": "Why we ask questions about this area (Mettafy wellbeing check)"
+  },
+  "assessWbWhyStress": "Stress that does not switch off tends to show up in sleep and mood. This helps us see whether it is building up.",
+  "@assessWbWhyStress": {
+    "description": "Why we ask questions about this area (Mettafy wellbeing check)"
+  },
+  "assessWbWhyConnection": "Feeling connected to others is one of the strongest protectors of wellbeing.",
+  "@assessWbWhyConnection": {
+    "description": "Why we ask questions about this area (Mettafy wellbeing check)"
+  },
+  "assessInsWellbeingTitle": "Wellbeing check",
+  "@assessInsWellbeingTitle": {
+    "description": "Name of a check, never a disorder name"
+  },
+  "assessStemTwoWeeks": "Over the last two weeks",
+  "@assessStemTwoWeeks": {
+    "description": "Eyebrow above every question of a check"
+  },
+  "assessInsWellbeingSummary": "A broad look at four everyday areas: mood, sleep, stress and connection. It shows which areas are going well and which might be worth some attention, with suggestions for each.",
+  "assessInsWellbeingConcern": "one or more areas",
+  "@assessInsWellbeingConcern": {
+    "description": "Plain words used inside result sentences, e.g. 'Some answers suggest {concern} has been getting in the way'"
+  },
+  "assessInsWellbeingWhy": "This check looks across everyday areas so your plan can focus on what matters most to you right now.",
+  "@assessInsWellbeingWhy": {
+    "description": "\"Why am I being asked this?\" explanation for the check"
+  },
+  "assessWbQ1": "How often have you felt cheerful and in good spirits?",
+  "@assessWbQ1": {
+    "description": "Question on the Mettafy wellbeing check (our own wording)"
+  },
+  "assessWbQ2": "How often have you felt low, flat or down?",
+  "@assessWbQ2": {
+    "description": "Question on the Mettafy wellbeing check (our own wording)"
+  },
+  "assessWbQ3": "How often have you enjoyed the things you usually like doing?",
+  "@assessWbQ3": {
+    "description": "Question on the Mettafy wellbeing check (our own wording)"
+  },
+  "assessWbQ4": "How often have you felt hopeful about the days ahead?",
+  "@assessWbQ4": {
+    "description": "Question on the Mettafy wellbeing check (our own wording)"
+  },
+  "assessWbQ5": "How often have you woken up feeling rested?",
+  "@assessWbQ5": {
+    "description": "Question on the Mettafy wellbeing check (our own wording)"
+  },
+  "assessWbQ6": "How often has it been hard to fall asleep or stay asleep?",
+  "@assessWbQ6": {
+    "description": "Question on the Mettafy wellbeing check (our own wording)"
+  },
+  "assessWbQ7": "How often have you felt sleepy or drained during the day?",
+  "@assessWbQ7": {
+    "description": "Question on the Mettafy wellbeing check (our own wording)"
+  },
+  "assessWbQ8": "How often have you kept a fairly regular bedtime?",
+  "@assessWbQ8": {
+    "description": "Question on the Mettafy wellbeing check (our own wording)"
+  },
+  "assessWbQ9": "How often have you felt on edge or unable to switch off?",
+  "@assessWbQ9": {
+    "description": "Question on the Mettafy wellbeing check (our own wording)"
+  },
+  "assessWbQ10": "How often have you felt able to handle what the day asked of you?",
+  "@assessWbQ10": {
+    "description": "Question on the Mettafy wellbeing check (our own wording)"
+  },
+  "assessWbQ11": "How often have you felt irritable or short-tempered?",
+  "@assessWbQ11": {
+    "description": "Question on the Mettafy wellbeing check (our own wording)"
+  },
+  "assessWbQ12": "How often have you had time that felt like your own?",
+  "@assessWbQ12": {
+    "description": "Question on the Mettafy wellbeing check (our own wording)"
+  },
+  "assessWbQ13": "How often have you felt close to the people around you?",
+  "@assessWbQ13": {
+    "description": "Question on the Mettafy wellbeing check (our own wording)"
+  },
+  "assessWbQ14": "How often have you felt lonely or left out?",
+  "@assessWbQ14": {
+    "description": "Question on the Mettafy wellbeing check (our own wording)"
+  },
+  "assessWbQ15": "How often have you had someone to talk to when you needed it?",
+  "@assessWbQ15": {
+    "description": "Question on the Mettafy wellbeing check (our own wording)"
+  },
+  "assessWbQ16": "How often have you wanted to keep to yourself more than usual?",
+  "@assessWbQ16": {
+    "description": "Question on the Mettafy wellbeing check (our own wording)"
+  },
+  "assessInsPhq9Title": "Mood check",
+  "@assessInsPhq9Title": {
+    "description": "Name of a check, never a disorder name"
+  },
+  "assessInsPhq9Summary": "Looks at how often low mood, tiredness and loss of interest have been getting in your way. It gives you a range, with an explanation, and suggestions for what to do next.",
+  "assessInsPhq9Concern": "low mood",
+  "@assessInsPhq9Concern": {
+    "description": "Plain words used inside result sentences, e.g. 'Some answers suggest {concern} has been getting in the way'"
+  },
+  "assessInsPhq9Why": "These questions are part of a widely used mood screening. Together they show how much low mood has been affecting everyday life.",
+  "@assessInsPhq9Why": {
+    "description": "\"Why am I being asked this?\" explanation for the check"
+  },
+  "assessInsPhq9Topic1": "Interest or pleasure in doing things",
+  "@assessInsPhq9Topic1": {
+    "description": "Our own plain-language description of what a licensed question is about (not the licensed wording)"
+  },
+  "assessInsPhq9Topic2": "Feeling low or without hope",
+  "@assessInsPhq9Topic2": {
+    "description": "Our own plain-language description of what a licensed question is about (not the licensed wording)"
+  },
+  "assessInsPhq9Topic3": "Sleep: too little or too much",
+  "@assessInsPhq9Topic3": {
+    "description": "Our own plain-language description of what a licensed question is about (not the licensed wording)"
+  },
+  "assessInsPhq9Topic4": "Tiredness or having little energy",
+  "@assessInsPhq9Topic4": {
+    "description": "Our own plain-language description of what a licensed question is about (not the licensed wording)"
+  },
+  "assessInsPhq9Topic5": "Appetite: too little or too much",
+  "@assessInsPhq9Topic5": {
+    "description": "Our own plain-language description of what a licensed question is about (not the licensed wording)"
+  },
+  "assessInsPhq9Topic6": "How you have been feeling about yourself",
+  "@assessInsPhq9Topic6": {
+    "description": "Our own plain-language description of what a licensed question is about (not the licensed wording)"
+  },
+  "assessInsPhq9Topic7": "Concentrating on everyday things",
+  "@assessInsPhq9Topic7": {
+    "description": "Our own plain-language description of what a licensed question is about (not the licensed wording)"
+  },
+  "assessInsPhq9Topic8": "Moving or speaking more slowly, or feeling restless",
+  "@assessInsPhq9Topic8": {
+    "description": "Our own plain-language description of what a licensed question is about (not the licensed wording)"
+  },
+  "assessInsPhq9Topic9": "Thoughts of being better off not here, or of hurting yourself",
+  "@assessInsPhq9Topic9": {
+    "description": "Our own plain-language description of what a licensed question is about (not the licensed wording)"
+  },
+  "assessInsGad7Title": "Anxiety check",
+  "@assessInsGad7Title": {
+    "description": "Name of a check, never a disorder name"
+  },
+  "assessInsGad7Summary": "Looks at how often worry, nervousness and feeling on edge have been getting in your way. It gives you a range, with an explanation, and suggestions for what to do next.",
+  "assessInsGad7Concern": "worry and nervousness",
+  "@assessInsGad7Concern": {
+    "description": "Plain words used inside result sentences, e.g. 'Some answers suggest {concern} has been getting in the way'"
+  },
+  "assessInsGad7Why": "These questions are part of a widely used anxiety screening. They show how much worry has been affecting everyday life.",
+  "@assessInsGad7Why": {
+    "description": "\"Why am I being asked this?\" explanation for the check"
+  },
+  "assessInsGad7Topic1": "Feeling nervous or on edge",
+  "@assessInsGad7Topic1": {
+    "description": "Our own plain-language description of what a licensed question is about (not the licensed wording)"
+  },
+  "assessInsGad7Topic2": "Being able to stop or control worrying",
+  "@assessInsGad7Topic2": {
+    "description": "Our own plain-language description of what a licensed question is about (not the licensed wording)"
+  },
+  "assessInsGad7Topic3": "Worrying about many different things",
+  "@assessInsGad7Topic3": {
+    "description": "Our own plain-language description of what a licensed question is about (not the licensed wording)"
+  },
+  "assessInsGad7Topic4": "Trouble relaxing",
+  "@assessInsGad7Topic4": {
+    "description": "Our own plain-language description of what a licensed question is about (not the licensed wording)"
+  },
+  "assessInsGad7Topic5": "Feeling so restless it is hard to sit still",
+  "@assessInsGad7Topic5": {
+    "description": "Our own plain-language description of what a licensed question is about (not the licensed wording)"
+  },
+  "assessInsGad7Topic6": "Becoming easily annoyed or irritable",
+  "@assessInsGad7Topic6": {
+    "description": "Our own plain-language description of what a licensed question is about (not the licensed wording)"
+  },
+  "assessInsGad7Topic7": "Feeling as if something awful might happen",
+  "@assessInsGad7Topic7": {
+    "description": "Our own plain-language description of what a licensed question is about (not the licensed wording)"
+  },
+  "assessInsPss10Title": "Stress check",
+  "@assessInsPss10Title": {
+    "description": "Name of a check, never a disorder name"
+  },
+  "assessStemLastMonth": "In the last month",
+  "@assessStemLastMonth": {
+    "description": "Eyebrow above every question of a check"
+  },
+  "assessInsPss10Summary": "Looks at how unpredictable, uncontrollable and overloaded life has felt lately. It measures perceived stress, not an illness.",
+  "assessInsPss10Concern": "stress",
+  "@assessInsPss10Concern": {
+    "description": "Plain words used inside result sentences, e.g. 'Some answers suggest {concern} has been getting in the way'"
+  },
+  "assessInsPss10Why": "These questions measure how stressful life has felt to you, which is different from how much is going on.",
+  "@assessInsPss10Why": {
+    "description": "\"Why am I being asked this?\" explanation for the check"
+  },
+  "assessInsPss10Topic1": "Being upset by something unexpected",
+  "@assessInsPss10Topic1": {
+    "description": "Our own plain-language description of what a licensed question is about (not the licensed wording)"
+  },
+  "assessInsPss10Topic2": "Feeling unable to control important things",
+  "@assessInsPss10Topic2": {
+    "description": "Our own plain-language description of what a licensed question is about (not the licensed wording)"
+  },
+  "assessInsPss10Topic3": "Feeling nervous and stressed",
+  "@assessInsPss10Topic3": {
+    "description": "Our own plain-language description of what a licensed question is about (not the licensed wording)"
+  },
+  "assessInsPss10Topic4": "Feeling confident handling personal problems",
+  "@assessInsPss10Topic4": {
+    "description": "Our own plain-language description of what a licensed question is about (not the licensed wording)"
+  },
+  "assessInsPss10Topic5": "Feeling things were going your way",
+  "@assessInsPss10Topic5": {
+    "description": "Our own plain-language description of what a licensed question is about (not the licensed wording)"
+  },
+  "assessInsPss10Topic6": "Feeling unable to cope with everything",
+  "@assessInsPss10Topic6": {
+    "description": "Our own plain-language description of what a licensed question is about (not the licensed wording)"
+  },
+  "assessInsPss10Topic7": "Being able to control irritations",
+  "@assessInsPss10Topic7": {
+    "description": "Our own plain-language description of what a licensed question is about (not the licensed wording)"
+  },
+  "assessInsPss10Topic8": "Feeling on top of things",
+  "@assessInsPss10Topic8": {
+    "description": "Our own plain-language description of what a licensed question is about (not the licensed wording)"
+  },
+  "assessInsPss10Topic9": "Being angered by things outside your control",
+  "@assessInsPss10Topic9": {
+    "description": "Our own plain-language description of what a licensed question is about (not the licensed wording)"
+  },
+  "assessInsPss10Topic10": "Difficulties piling up too high",
+  "@assessInsPss10Topic10": {
+    "description": "Our own plain-language description of what a licensed question is about (not the licensed wording)"
+  },
+  "assessInsIsiTitle": "Sleep check",
+  "@assessInsIsiTitle": {
+    "description": "Name of a check, never a disorder name"
+  },
+  "assessInsIsiSummary": "Looks at falling asleep, staying asleep, waking early and how sleep affects your days. It gives you a range and suggestions for better nights.",
+  "assessInsIsiConcern": "sleep difficulties",
+  "@assessInsIsiConcern": {
+    "description": "Plain words used inside result sentences, e.g. 'Some answers suggest {concern} has been getting in the way'"
+  },
+  "assessInsIsiWhy": "These questions are part of a widely used sleep screening. They show how much sleep has been affecting your days.",
+  "@assessInsIsiWhy": {
+    "description": "\"Why am I being asked this?\" explanation for the check"
+  },
+  "assessInsIsiTopic1": "Difficulty falling asleep",
+  "@assessInsIsiTopic1": {
+    "description": "Our own plain-language description of what a licensed question is about (not the licensed wording)"
+  },
+  "assessInsIsiTopic2": "Difficulty staying asleep",
+  "@assessInsIsiTopic2": {
+    "description": "Our own plain-language description of what a licensed question is about (not the licensed wording)"
+  },
+  "assessInsIsiTopic3": "Waking up too early",
+  "@assessInsIsiTopic3": {
+    "description": "Our own plain-language description of what a licensed question is about (not the licensed wording)"
+  },
+  "assessInsIsiTopic4": "Satisfaction with your current sleep",
+  "@assessInsIsiTopic4": {
+    "description": "Our own plain-language description of what a licensed question is about (not the licensed wording)"
+  },
+  "assessInsIsiTopic5": "How noticeable sleep problems are to others",
+  "@assessInsIsiTopic5": {
+    "description": "Our own plain-language description of what a licensed question is about (not the licensed wording)"
+  },
+  "assessInsIsiTopic6": "Worry or distress about your sleep",
+  "@assessInsIsiTopic6": {
+    "description": "Our own plain-language description of what a licensed question is about (not the licensed wording)"
+  },
+  "assessInsIsiTopic7": "How sleep affects your day-to-day functioning",
+  "@assessInsIsiTopic7": {
+    "description": "Our own plain-language description of what a licensed question is about (not the licensed wording)"
+  },
+  "assessInsBrsTitle": "Resilience check",
+  "@assessInsBrsTitle": {
+    "description": "Name of a check, never a disorder name"
+  },
+  "assessStemInGeneral": "Thinking about yourself in general",
+  "@assessStemInGeneral": {
+    "description": "Eyebrow above every question of a check"
+  },
+  "assessInsBrsSummary": "Looks at how you tend to bounce back after hard times. It describes a strength you can build, not a weakness.",
+  "assessInsBrsConcern": "bouncing back from hard times",
+  "@assessInsBrsConcern": {
+    "description": "Plain words used inside result sentences, e.g. 'Some answers suggest {concern} has been getting in the way'"
+  },
+  "assessInsBrsWhy": "Knowing how you usually recover from setbacks helps us suggest practices that build on what already works.",
+  "@assessInsBrsWhy": {
+    "description": "\"Why am I being asked this?\" explanation for the check"
+  },
+  "assessInsBrsTopic1": "Bouncing back quickly after hard times",
+  "@assessInsBrsTopic1": {
+    "description": "Our own plain-language description of what a licensed question is about (not the licensed wording)"
+  },
+  "assessInsBrsTopic2": "Having a hard time getting through stressful events",
+  "@assessInsBrsTopic2": {
+    "description": "Our own plain-language description of what a licensed question is about (not the licensed wording)"
+  },
+  "assessInsBrsTopic3": "Recovering from a stressful event",
+  "@assessInsBrsTopic3": {
+    "description": "Our own plain-language description of what a licensed question is about (not the licensed wording)"
+  },
+  "assessInsBrsTopic4": "Finding it hard to snap back when something bad happens",
+  "@assessInsBrsTopic4": {
+    "description": "Our own plain-language description of what a licensed question is about (not the licensed wording)"
+  },
+  "assessInsBrsTopic5": "Coming through difficult times",
+  "@assessInsBrsTopic5": {
+    "description": "Our own plain-language description of what a licensed question is about (not the licensed wording)"
+  },
+  "assessInsBrsTopic6": "Taking a long time to get over setbacks",
+  "@assessInsBrsTopic6": {
+    "description": "Our own plain-language description of what a licensed question is about (not the licensed wording)"
+  },
+  "assessInsUcla3Title": "Loneliness check",
+  "@assessInsUcla3Title": {
+    "description": "Name of a check, never a disorder name"
+  },
+  "assessStemHowOftenFeel": "How often do you feel",
+  "@assessStemHowOftenFeel": {
+    "description": "VALIDATED TRANSLATION ONLY: stem wording of a licensed instrument (UCLA-3)"
+  },
+  "assessInsUcla3Summary": "Three short questions about feeling connected to others. Loneliness is common and it can change.",
+  "assessInsUcla3Concern": "feeling disconnected",
+  "@assessInsUcla3Concern": {
+    "description": "Plain words used inside result sentences, e.g. 'Some answers suggest {concern} has been getting in the way'"
+  },
+  "assessInsUcla3Why": "Feeling disconnected affects sleep, mood and stress. Three questions are enough to see whether it is worth attention.",
+  "@assessInsUcla3Why": {
+    "description": "\"Why am I being asked this?\" explanation for the check"
+  },
+  "assessInsUcla3Topic1": "Lacking companionship",
+  "@assessInsUcla3Topic1": {
+    "description": "Our own plain-language description of what a licensed question is about (not the licensed wording)"
+  },
+  "assessInsUcla3Topic2": "Feeling left out",
+  "@assessInsUcla3Topic2": {
+    "description": "Our own plain-language description of what a licensed question is about (not the licensed wording)"
+  },
+  "assessInsUcla3Topic3": "Feeling isolated from others",
+  "@assessInsUcla3Topic3": {
+    "description": "Our own plain-language description of what a licensed question is about (not the licensed wording)"
+  },
+  "assessInsWho5Title": "Wellbeing index",
+  "@assessInsWho5Title": {
+    "description": "Name of a check, never a disorder name"
+  },
+  "assessInsWho5ShortTitle": "Wellbeing index",
+  "@assessInsWho5ShortTitle": {
+    "description": "Label of the check in the 'By area' list"
+  },
+  "assessInsWho5Summary": "Five short questions about positive wellbeing: mood, calm, energy, rest and interest. Higher answers mean better wellbeing.",
+  "assessInsWho5Concern": "low wellbeing",
+  "@assessInsWho5Concern": {
+    "description": "Plain words used inside result sentences, e.g. 'Some answers suggest {concern} has been getting in the way'"
+  },
+  "assessInsWho5Why": "This is a brief, widely used measure of positive wellbeing.",
+  "@assessInsWho5Why": {
+    "description": "\"Why am I being asked this?\" explanation for the check"
+  },
+  "assessInsWho5Topic1": "Feeling cheerful and in good spirits",
+  "@assessInsWho5Topic1": {
+    "description": "Our own plain-language description of what a licensed question is about (not the licensed wording)"
+  },
+  "assessInsWho5Topic2": "Feeling calm and relaxed",
+  "@assessInsWho5Topic2": {
+    "description": "Our own plain-language description of what a licensed question is about (not the licensed wording)"
+  },
+  "assessInsWho5Topic3": "Feeling active and vigorous",
+  "@assessInsWho5Topic3": {
+    "description": "Our own plain-language description of what a licensed question is about (not the licensed wording)"
+  },
+  "assessInsWho5Topic4": "Waking up fresh and rested",
+  "@assessInsWho5Topic4": {
+    "description": "Our own plain-language description of what a licensed question is about (not the licensed wording)"
+  },
+  "assessInsWho5Topic5": "Daily life filled with things that interest you",
+  "@assessInsWho5Topic5": {
+    "description": "Our own plain-language description of what a licensed question is about (not the licensed wording)"
+  },
+  "assessInsAsrsTitle": "Attention check",
+  "@assessInsAsrsTitle": {
+    "description": "Name of a check, never a disorder name"
+  },
+  "assessInsAsrsSummary": "Looks at attention and restlessness in everyday life.",
+  "assessInsAsrsConcern": "attention",
+  "@assessInsAsrsConcern": {
+    "description": "Plain words used inside result sentences, e.g. 'Some answers suggest {concern} has been getting in the way'"
+  },
+  "assessInsPcptsd5Title": "Trauma-related check",
+  "@assessInsPcptsd5Title": {
+    "description": "Name of a check, never a disorder name"
+  },
+  "assessInsPcptsd5Summary": "Looks at how a difficult past experience may still be affecting you.",
+  "assessInsPcptsd5Concern": "a difficult experience",
+  "@assessInsPcptsd5Concern": {
+    "description": "Plain words used inside result sentences, e.g. 'Some answers suggest {concern} has been getting in the way'"
+  },
+  "assessInsMdqTitle": "Mood swings check",
+  "@assessInsMdqTitle": {
+    "description": "Name of a check, never a disorder name"
+  },
+  "assessInsMdqSummary": "Looks at periods of unusually high energy or mood.",
+  "assessInsMdqConcern": "mood swings",
+  "@assessInsMdqConcern": {
+    "description": "Plain words used inside result sentences, e.g. 'Some answers suggest {concern} has been getting in the way'"
+  },
+  "assessAreaWellbeing": "Wellbeing",
+  "@assessAreaWellbeing": {
+    "description": "Assessment area (filter chip, catalogue row)"
+  },
+  "assessAreaMood": "Mood",
+  "@assessAreaMood": {
+    "description": "Assessment area (filter chip, catalogue row)"
+  },
+  "assessAreaAnxiety": "Anxiety",
+  "@assessAreaAnxiety": {
+    "description": "Assessment area (filter chip, catalogue row)"
+  },
+  "assessAreaStress": "Stress",
+  "@assessAreaStress": {
+    "description": "Assessment area (filter chip, catalogue row)"
+  },
+  "assessAreaSleep": "Sleep",
+  "@assessAreaSleep": {
+    "description": "Assessment area (filter chip, catalogue row)"
+  },
+  "assessAreaResilience": "Resilience",
+  "@assessAreaResilience": {
+    "description": "Assessment area (filter chip, catalogue row)"
+  },
+  "assessAreaLoneliness": "Loneliness",
+  "@assessAreaLoneliness": {
+    "description": "Assessment area (filter chip, catalogue row)"
+  },
+  "assessAreaFocused": "Focused",
+  "@assessAreaFocused": {
+    "description": "Assessment area: focused screenings that open after a first conversation with a professional"
+  },
+  "assessDomainMood": "Mood",
+  "@assessDomainMood": {
+    "description": "Area within the wellbeing check; also used inside sentences such as '{area} stands out'"
+  },
+  "assessDomainSleep": "Sleep",
+  "@assessDomainSleep": {
+    "description": "Area within the wellbeing check; also used inside sentences"
+  },
+  "assessDomainStress": "Stress",
+  "@assessDomainStress": {
+    "description": "Area within the wellbeing check; also used inside sentences"
+  },
+  "assessDomainConnection": "Connection",
+  "@assessDomainConnection": {
+    "description": "Area within the wellbeing check (feeling connected to others); also used inside sentences"
+  },
+  "assessTimeframeTwoWeeks": "Past two weeks",
+  "@assessTimeframeTwoWeeks": {
+    "description": "Period a check asks about (badge)"
+  },
+  "assessTimeframeMonth": "Past month",
+  "@assessTimeframeMonth": {
+    "description": "Period a check asks about (badge)"
+  },
+  "assessTimeframeSixMonths": "Past six months",
+  "@assessTimeframeSixMonths": {
+    "description": "Period a check asks about (badge)"
+  },
+  "assessTimeframeGeneral": "In general",
+  "@assessTimeframeGeneral": {
+    "description": "Period a check asks about (badge)"
+  },
+  "assessTimeframeEver": "Ever",
+  "@assessTimeframeEver": {
+    "description": "Period a check asks about (badge): at any time in your life"
+  },
+  "assessBandTypical": "Typical",
+  "@assessBandTypical": {
+    "description": "Result range label under the band"
+  },
+  "assessBandSomewhatElevated": "Somewhat elevated",
+  "@assessBandSomewhatElevated": {
+    "description": "Result range label under the band"
+  },
+  "assessBandElevated": "Elevated",
+  "@assessBandElevated": {
+    "description": "Result range label under the band"
+  },
+  "assessBandTypicalLower": "typical",
+  "@assessBandTypicalLower": {
+    "description": "Result range inside a sentence, e.g. 'Last time, 3 May: typical.'"
+  },
+  "assessBandSomewhatElevatedLower": "somewhat elevated",
+  "@assessBandSomewhatElevatedLower": {
+    "description": "Result range inside a sentence"
+  },
+  "assessBandElevatedLower": "elevated",
+  "@assessBandElevatedLower": {
+    "description": "Result range inside a sentence"
+  },
+  "assessBandSentence": "Your result sits in the {band} part of the range",
+  "@assessBandSentence": {
+    "description": "Screen-reader label of the result band",
+    "placeholders": {
+      "band": {
+        "type": "String"
+      }
+    }
+  },
+  "assessWhenTwoWeeks": "the past two weeks",
+  "@assessWhenTwoWeeks": {
+    "description": "Used inside sentences: 'your answers about {when}'"
+  },
+  "assessWhenMonth": "the past month",
+  "@assessWhenMonth": {
+    "description": "Used inside sentences: 'your answers about {when}'"
+  },
+  "assessWhenGeneral": "how things are in general",
+  "@assessWhenGeneral": {
+    "description": "Used inside sentences: 'your answers about {when}'"
+  },
+  "assessNotDiagnosisNote": "This is a screening result, not a diagnosis. It reflects your answers about {when} and can change.",
+  "@assessNotDiagnosisNote": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "assessStepTalkTitle": "Talk it through",
+  "assessStepTalkDetail": "With your AI companion, now",
+  "assessStepProTitle": "Consider talking to a professional",
+  "assessStepProDetail": "See who has time this week",
+  "assessStepRemindTitle": "Check again in two weeks",
+  "assessStepRemindDetail": "We will remind you once, quietly",
+  "assessStepGentlerTitle": "A gentler routine this week",
+  "assessStepGentlerDetail": "Shorter sessions, chosen for low-energy days",
+  "assessStepRoutineTitle": "Carry on with your routine",
+  "assessStepRoutineReady": "Your plan for today is ready",
+  "assessStepRoutineProgress": "Today: {done} of {total} done",
+  "@assessStepRoutineProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "assessIncompleteHeadline": "This check is not finished yet",
+  "assessIncompleteBody": "You have answered {answered} of {total} questions. We do not show a result from partial answers, because it could be misleading.",
+  "@assessIncompleteBody": {
+    "placeholders": {
+      "answered": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "assessIncompleteNextLabel": "Your options",
+  "@assessIncompleteNextLabel": {
+    "description": "Heading above the actions for an unfinished check"
+  },
+  "assessResumeFromQuestion": "Resume from question {number}",
+  "@assessResumeFromQuestion": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "assessMinutesLeft": "{count, plural, =1{About one minute left} other{About {count} minutes left}}",
+  "@assessMinutesLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "assessStartAgain": "Start again",
+  "@assessStartAgain": {
+    "description": "Clear saved answers and begin the check from the first question"
+  },
+  "assessStartAgainFresh": "Begin from the first question",
+  "assessStartAgainClears": "{count, plural, =1{Clears your one saved answer} other{Clears your {count} saved answers}}",
+  "@assessStartAgainClears": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "assessTypicalHeadline": "Your answers are in a typical range",
+  "assessTypicalBody": "Compared with most people who take this check, your answers do not point to a particular concern right now. If things change, you can retake it at any time.",
+  "assessNextKeepGoing": "Keep it going",
+  "@assessNextKeepGoing": {
+    "description": "Heading above next steps after a typical result"
+  },
+  "assessMildHeadline": "Your answers are in a somewhat elevated range",
+  "assessMildBody": "Some answers suggest {concern} has been getting in the way at times over {when}. It is worth keeping an eye on, and small changes often help. A screening cannot tell you why.",
+  "@assessMildBody": {
+    "description": "{concern} is e.g. 'low mood'; {when} is e.g. 'the past two weeks'",
+    "placeholders": {
+      "concern": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "assessNextWhatYouCanDo": "What you can do next",
+  "@assessNextWhatYouCanDo": {
+    "description": "Heading above next steps"
+  },
+  "assessElevatedHeadline": "Your answers are in an elevated range",
+  "assessElevatedBody": "Several answers suggest {concern} has been getting in the way over {when}. That is worth paying attention to, and it is common. A screening cannot tell you why.",
+  "@assessElevatedBody": {
+    "description": "{concern} is e.g. 'low mood'; {when} is e.g. 'the past two weeks'",
+    "placeholders": {
+      "concern": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "assessReviewHeadline": "A professional review is recommended",
+  "assessReviewBody": "Some of your answers suggest it would help to talk with a qualified professional soon. This is not a diagnosis. It is a prompt to have a proper conversation with someone trained to help.",
+  "assessNextMeantime": "In the meantime",
+  "@assessNextMeantime": {
+    "description": "Heading above next steps when a professional review is recommended"
+  },
+  "assessStepBreathingResetTitle": "A three-minute breathing reset",
+  "assessStepBreathingResetDetail": "For right now",
+  "assessStepSleepTitle": "Sleep support",
+  "assessStepSleepDetail": "Wind-down audio and gentle sleep routines",
+  "assessStepStressTitle": "Breathing for stress",
+  "assessStepStressDetail": "Short practices that help you switch off",
+  "assessStepTakeMoodCheck": "Take the mood check",
+  "assessStepTakeSleepCheck": "Take the sleep check",
+  "assessStepTakeStressCheck": "Take the stress check",
+  "assessStepTakeLonelinessCheck": "Take the loneliness check",
+  "assessStepTakeCheckWhy": "Suggested because {area} stood out",
+  "@assessStepTakeCheckWhy": {
+    "description": "{area} is a wellbeing area, e.g. 'sleep'",
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "assessAreasReviewBody": "Several areas stand out at once. A qualified professional can help you make sense of it. This is not a diagnosis. It is a prompt to have a proper conversation with someone trained to help.",
+  "assessAreasTypicalBody": "Across mood, sleep, stress and connection, your answers do not point to a particular concern right now. If things change, you can retake it at any time.",
+  "assessAreasOneHeadline": "Most areas sit in a typical range",
+  "assessAreasOneBody": "{area} stands out as the one worth some attention. A screening cannot tell you why, and things like this often change.",
+  "@assessAreasOneBody": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "assessAreasSomeHeadline": "A few areas could use some attention",
+  "assessAreasSomeBody": "{areas} stand out. That is common, and small changes in one often help the others. A screening cannot tell you why.",
+  "@assessAreasSomeBody": {
+    "description": "{areas} is a list such as 'Sleep and Stress'",
+    "placeholders": {
+      "areas": {
+        "type": "String"
+      }
+    }
+  },
+  "assessListTwo": "{first} and {last}",
+  "@assessListTwo": {
+    "description": "Joins the last two items of a list",
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "assessListSeparator": ", ",
+  "@assessListSeparator": {
+    "description": "Separator between earlier items of a list (keep the trailing space if your language uses one)"
+  },
+  "assessBadgeCompleted": "Completed",
+  "@assessBadgeCompleted": {
+    "description": "History badge"
+  },
+  "assessBadgeIncomplete": "Incomplete",
+  "@assessBadgeIncomplete": {
+    "description": "History badge"
+  },
+  "assessBadgeReview": "Review suggested",
+  "@assessBadgeReview": {
+    "description": "History badge: a professional review is suggested"
+  },
+  "assessErrorOffline": "You're offline or the server can't be reached.",
+  "assessErrorNoSession": "This check is no longer in progress.",
+  "assessToday": "Today",
+  "@assessToday": {
+    "description": "When a check was last done"
+  },
+  "assessYesterday": "Yesterday",
+  "@assessYesterday": {
+    "description": "When a check was last done"
+  },
+  "assessDaysAgo": "{count, plural, =1{1 day ago} other{{count} days ago}}",
+  "@assessDaysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "assessWeeksAgo": "{count, plural, =1{1 week ago} other{{count} weeks ago}}",
+  "@assessWeeksAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "assessMonthsAgo": "{count, plural, =1{1 month ago} other{{count} months ago}}",
+  "@assessMonthsAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "assessQuestionsMeta": "{count, plural, =1{1 question} other{{count} questions}} · {minutes} min",
+  "@assessQuestionsMeta": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "assessQuestionsAboutMeta": "{count, plural, =1{1 question} other{{count} questions}} · about {minutes} min",
+  "@assessQuestionsAboutMeta": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "assessQuestionCount": "{count, plural, =1{1 question} other{{count} questions}}",
+  "@assessQuestionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "assessStatusInProgress": "In progress",
+  "@assessStatusInProgress": {
+    "description": "Status badge of a check"
+  },
+  "assessStatusNotStarted": "Not started",
+  "@assessStatusNotStarted": {
+    "description": "Status badge of a check"
+  },
+  "assessNotDiagnosisShort": "A screening result, not a diagnosis.",
+  "assessOfflineTitle": "You are offline",
+  "assessOfflineBody": "Your answers are saved on this device and sync when you are back online.",
+  "assessRetry": "Retry",
+  "assessAnsweredOf": "{done} of {total} answered",
+  "@assessAnsweredOf": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "assessAnsweredOfSaved": "{done} of {total} answered · your answers are saved for 7 days",
+  "@assessAnsweredOfSaved": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "assessResume": "Resume",
+  "@assessResume": {
+    "description": "Button: continue an unfinished check"
+  },
+  "assessResumeCheck": "Resume {check}",
+  "@assessResumeCheck": {
+    "description": "Screen-reader label; {check} is the check name",
+    "placeholders": {
+      "check": {
+        "type": "String"
+      }
+    }
+  },
+  "assessSuggestedSemantic": "Suggested: {check}. {reason}",
+  "@assessSuggestedSemantic": {
+    "placeholders": {
+      "check": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "assessSuggestedNext": "SUGGESTED NEXT",
+  "@assessSuggestedNext": {
+    "description": "Eyebrow (shown in capitals)"
+  },
+  "assessTitleWithMeta": "{check} · {meta}",
+  "@assessTitleWithMeta": {
+    "description": "Check name and '6 questions · 3 min'",
+    "placeholders": {
+      "check": {
+        "type": "String"
+      },
+      "meta": {
+        "type": "String"
+      }
+    }
+  },
+  "assessCatalogueRowSemantic": "{check}, {meta}, {status}",
+  "@assessCatalogueRowSemantic": {
+    "description": "Screen-reader label of a catalogue row",
+    "placeholders": {
+      "check": {
+        "type": "String"
+      },
+      "meta": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "assessFocusedNote": "Attention, trauma-related and other focused screenings open after a first conversation with a professional.",
+  "assessDomainNotEnoughSemantic": "{area}: not enough answers to say",
+  "@assessDomainNotEnoughSemantic": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "assessDomainBandSemantic": "{area}: {band}",
+  "@assessDomainBandSemantic": {
+    "description": "Screen-reader label, e.g. 'Sleep: somewhat elevated'",
+    "placeholders": {
+      "area": {
+        "type": "String"
+      },
+      "band": {
+        "type": "String"
+      }
+    }
+  },
+  "assessDomainNotEnough": "Not enough answers",
+  "assessScreeningResultEyebrow": "SCREENING RESULT",
+  "@assessScreeningResultEyebrow": {
+    "description": "Eyebrow (shown in capitals)"
+  },
+  "assessReviewCardTitle": "Talk to a professional soon",
+  "assessReviewCardBody": "You can share this result when you book, so you do not have to explain it from the start.",
+  "assessFindProfessional": "Find a professional",
+  "assessReviewCardCrisis": "If you feel unsafe right now, contact local emergency services (112) or {crisisLine}.",
+  "@assessReviewCardCrisis": {
+    "description": "Crisis text: review by a native speaker",
+    "placeholders": {
+      "crisisLine": {
+        "type": "String",
+        "example": "Tele-MANAS 14416"
+      }
+    }
+  },
+  "assessGetHelpNow": "Get help now",
+  "assessRemindToast": "We will remind you once, in two weeks",
+  "assessStartAgainTitle": "Start again?",
+  "assessStartAgainBody": "{count, plural, =1{Your one saved answer will be cleared. This cannot be undone.} other{Your {count} saved answers will be cleared. This cannot be undone.}}",
+  "@assessStartAgainBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "assessKeepMyAnswers": "Keep my answers",
+  "assessSharedWith": "Shared with {name}",
+  "@assessSharedWith": {
+    "description": "{name} is a professional's name",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "assessSharedBody": "They see this result, its date and version. Not your raw answers.",
+  "assessStop": "Stop",
+  "@assessStop": {
+    "description": "Button: stop sharing a result"
+  },
+  "assessStopSharing": "Stop sharing",
+  "assessSharingStopped": "Sharing stopped",
+  "assessHowWorkedOut": "How this is worked out",
+  "assessHowWorkedOutBody": "Each answer has a fixed value. We add them up using tested scoring rules, never AI, and place the total in one of three ranges. The same answers always give the same result.",
+  "assessHowCheck": "Check",
+  "@assessHowCheck": {
+    "description": "Label: which check this is"
+  },
+  "assessHowCheckValue": "{check} ({code})",
+  "@assessHowCheckValue": {
+    "description": "{code} is the instrument code such as PHQ-9 (not translated)",
+    "placeholders": {
+      "check": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "assessHowInstrumentVersion": "Instrument version",
+  "assessHowScoringVersion": "Scoring version",
+  "assessHowWordingVersion": "Wording version",
+  "assessHowYourTotal": "Your total",
+  "assessHowTotalValue": "{score} (possible {min} to {max})",
+  "@assessHowTotalValue": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "assessHowYourScore": "Your score",
+  "@assessHowYourScore": {
+    "description": "Label: the score in the form the questionnaire reports it (average, percentage…)"
+  },
+  "assessHowAverageValue": "{score} average (possible {min} to {max})",
+  "@assessHowAverageValue": {
+    "description": "An average score with 2 decimals, e.g. '2.83 average (possible 1 to 5)'",
+    "placeholders": {
+      "score": {
+        "type": "String"
+      },
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "assessHowPercentValue": "{percent}% (total {score} of {max})",
+  "@assessHowPercentValue": {
+    "description": "A percentage score and the raw total it comes from",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "score": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "assessHowCountValue": "{score} of {max} screening questions met",
+  "@assessHowCountValue": {
+    "description": "How many screening questions reached the level that counts",
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "assessHowSource": "Source",
+  "@assessHowSource": {
+    "description": "Label: credit line of the questionnaire's rights holder"
+  },
+  "assessHowSkipped": "Skipped",
+  "@assessHowSkipped": {
+    "description": "Label: number of skipped questions"
+  },
+  "assessHowCompleted": "Completed",
+  "@assessHowCompleted": {
+    "description": "Label: date the check was completed"
+  },
+  "assessHowWorkedOutNote": "A total on its own is never used to diagnose or to decide treatment. Only a qualified professional can do that, with a proper conversation.",
+  "assessShareTitle": "Share or download",
+  "assessShareWith": "Share with {name}",
+  "@assessShareWith": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "assessYourProfessional": "your professional",
+  "@assessYourProfessional": {
+    "description": "Stands in for a professional's name (\"Share with your professional\") when the person has not booked anyone yet; a share addressed this way reaches whoever they book."
+  },
+  "assessShareBeforeConsultation": "Before your next consultation",
+  "assessShareAgreeSemantic": "I agree to share this result, its date and version with {name}",
+  "@assessShareAgreeSemantic": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "assessShareAgree": "I agree to share this result, its date and version with {name}. I can stop sharing at any time.",
+  "@assessShareAgree": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "assessShareResult": "Share result",
+  "assessShareAlready": "This result is shared with {name}.",
+  "@assessShareAlready": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "assessDownloadSummary": "Download a summary (PDF)",
+  "assessSummarySaved": "Summary saved to your downloads",
+  "assessShareNote": "Your raw answers are never shared. A summary includes the check, date, version and range, with the screening note.",
+  "assessWhyTitle": "Why we ask this",
+  "assessWhyTopic": "This question is about {topic}.",
+  "@assessWhyTopic": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      }
+    }
+  },
+  "assessWhyPrivacy": "Your answers are private to you unless you choose to share them. You can pause at any time.",
+  "assessGotIt": "Got it",
+  "assessLockedTitle": "This is not available to you yet",
+  "assessLockedBody": "Focused screenings open after a first conversation with a professional, so someone can go through the result with you.",
+  "assessBackToAssessments": "Back to assessments",
+  "assessNotFoundTitle": "We could not find this check",
+  "assessNotFoundBody": "It may have been renamed or retired. Your saved answers and results are safe.",
+  "assessFirstResult": "Your first result for this check.",
+  "assessLastTime": "Last time, {date}: {band}.",
+  "@assessLastTime": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "band": {
+        "type": "String"
+      }
+    }
+  },
+  "assessHistoryLink": "History",
+  "@assessHistoryLink": {
+    "description": "Link to past results"
+  },
+  "assessConsentScreening": "I understand this is a screening, not a diagnosis",
+  "assessConsentRequired": "Needed to continue",
+  "@assessConsentRequired": {
+    "description": "Under a consent tick box that is required"
+  },
+  "assessConsentProcess": "Process my answers to show my result",
+  "assessConsentShare": "Share this result with {name}",
+  "@assessConsentShare": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "assessConsentShareDetail": "Optional · before your next consultation",
+  "assessScreeningEyebrow": "SCREENING",
+  "@assessScreeningEyebrow": {
+    "description": "Eyebrow (shown in capitals)"
+  },
+  "assessAboutMinutes": "About {minutes} min",
+  "@assessAboutMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "assessSkipAnyQuestion": "Skip any question",
+  "assessBoundaryNote": "A screening result is not a diagnosis. Only a qualified professional can diagnose or recommend treatment.",
+  "assessExpectPrivate": "Private to you. Nobody sees your answers unless you choose to share a result.",
+  "assessExpectPause": "Pause at any time. Answers are saved for 7 days, on any device.",
+  "assessExpectOnScreen": "Your result appears on screen, never in a notification.",
+  "assessBeforeYouStart": "Before you start",
+  "assessConsentSemantic": "{title}. {detail}",
+  "@assessConsentSemantic": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "assessSourceLicensed": "Questions come from {code}, used under licence and reviewed by our clinical team.",
+  "@assessSourceLicensed": {
+    "description": "{code} is an instrument code such as PHQ-9",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "assessSourceOwn": "Questions were written in plain language by the Mettafy clinical team.",
+  "assessStartCheck": "Start the check",
+  "assessTickToContinue": "Tick the first two boxes to continue.",
+  "assessHistoryNote": "Results are compared only with your own earlier results from the same check. You can delete any of them.",
+  "assessRecordMeta": "{date} · {code} · version {version}",
+  "@assessRecordMeta": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "assessDeleteTitle": "Delete this result?",
+  "assessDeleteBody": "Your {check} from {date} will be removed from your history and from anything you have shared. This cannot be undone.",
+  "@assessDeleteBody": {
+    "description": "{check} is the check name in lower case, e.g. 'mood check'",
+    "placeholders": {
+      "check": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "assessKeepIt": "Keep it",
+  "assessDelete": "Delete",
+  "assessResultDeleted": "Result deleted",
+  "assessFilterAll": "All",
+  "@assessFilterAll": {
+    "description": "Filter chip: show results from every area"
+  },
+  "assessHistoryRowSemantic": "{check}, {date}, {badge}. Long press to delete.",
+  "@assessHistoryRowSemantic": {
+    "placeholders": {
+      "check": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "badge": {
+        "type": "String"
+      }
+    }
+  },
+  "assessDeleteRecordLabel": "Delete {check} from {date}",
+  "@assessDeleteRecordLabel": {
+    "placeholders": {
+      "check": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "assessNoResultsTitle": "No results yet",
+  "assessNoResultsBody": "After your first check, results appear here so you can see how things change over time.",
+  "assessTakeWellbeingCheck": "Take the wellbeing check",
+  "assessNoResultYetBody": "After your first {check}, your result appears here so you can see how things change over time.",
+  "@assessNoResultYetBody": {
+    "description": "{check} is the check name in lower case",
+    "placeholders": {
+      "check": {
+        "type": "String"
+      }
+    }
+  },
+  "assessTakeCheck": "Take the {check}",
+  "@assessTakeCheck": {
+    "description": "{check} is the check name in lower case, e.g. 'mood check'",
+    "placeholders": {
+      "check": {
+        "type": "String"
+      }
+    }
+  },
+  "assessNewerInProgress": "A newer check is in progress",
+  "assessQuestionOf": "Question {number} of {total}",
+  "@assessQuestionOf": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "assessPause": "Pause",
+  "@assessPause": {
+    "description": "Button: pause the check and maybe leave"
+  },
+  "assessQuestionAbout": "About: {topic}",
+  "@assessQuestionAbout": {
+    "description": "Under a question: our plain-language description of what it is about",
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      }
+    }
+  },
+  "assessAnswerGroup": "Answer",
+  "@assessAnswerGroup": {
+    "description": "Screen-reader label of the group of answer options"
+  },
+  "assessSkipQuestion": "Skip this question",
+  "assessWhyAsked": "Why am I being asked this?",
+  "assessPreviousQuestion": "Previous question",
+  "assessPauseTitle": "Pause here?",
+  "assessPauseNothingSaved": "Nothing is saved yet. You can start whenever you like.",
+  "assessPauseSaved": "{count, plural, =1{Your one answer is saved for 7 days. You can pick up from question {question} on any device.} other{Your {count} answers are saved for 7 days. You can pick up from question {question} on any device.}}",
+  "@assessPauseSaved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "question": {
+        "type": "int"
+      }
+    }
+  },
+  "assessKeepGoing": "Keep going",
+  "assessLeave": "Leave",
+  "@assessLeave": {
+    "description": "Button: leave the check (nothing saved yet)"
+  },
+  "assessSaveAndExit": "Save and exit",
+  "assessDiscardAnswers": "Discard my answers",
+  "assessExpiredTitle": "Signed out to keep things private",
+  "assessExpiredBody": "{count, plural, =1{You were away for a while. Your one answer is saved, and you will come straight back to question {question}.} other{You were away for a while. Your {count} answers are saved, and you will come straight back to question {question}.}}",
+  "@assessExpiredBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "question": {
+        "type": "int"
+      }
+    }
+  },
+  "assessLogInAgain": "Log in again",
+  "assessNotNow": "Not now",
+  "assessSafetyTitle": "Thank you for telling us",
+  "@assessSafetyTitle": {
+    "description": "Crisis/safety text: must be reviewed by a native speaker with mental-health experience"
+  },
+  "assessSafetyBody": "One of your answers says you have had thoughts of not being here, or of hurting yourself. That is a lot to carry, and you do not have to carry it alone. Talking to someone can help, right now.",
+  "@assessSafetyBody": {
+    "description": "Crisis/safety text: must be reviewed by a native speaker with mental-health experience"
+  },
+  "assessSafetyTalkNow": "Talk to someone now",
+  "@assessSafetyTalkNow": {
+    "description": "Crisis/safety text: must be reviewed by a native speaker with mental-health experience"
+  },
+  "assessSafetyTalkNowDetail": "Free and confidential · {crisisLine}",
+  "@assessSafetyTalkNowDetail": {
+    "description": "Crisis/safety text: must be reviewed by a native speaker with mental-health experience",
+    "placeholders": {
+      "crisisLine": {
+        "type": "String",
+        "example": "Tele-MANAS 14416"
+      }
+    }
+  },
+  "assessSafetyBookPro": "Book a professional",
+  "@assessSafetyBookPro": {
+    "description": "Crisis/safety text: must be reviewed by a native speaker with mental-health experience"
+  },
+  "assessSafetyDanger": "If you are in immediate danger, contact local emergency services (112).",
+  "@assessSafetyDanger": {
+    "description": "Crisis/safety text: must be reviewed by a native speaker with mental-health experience"
+  },
+  "assessSafetyPrivacy": "Your answer stays with this check so your result can suggest the right next step. It is not shared unless you choose.",
+  "@assessSafetyPrivacy": {
+    "description": "Crisis/safety text: must be reviewed by a native speaker with mental-health experience"
+  },
+  "assessSafetyGetSupport": "Get support now",
+  "@assessSafetyGetSupport": {
+    "description": "Crisis/safety text: must be reviewed by a native speaker with mental-health experience"
+  },
+  "assessSafetyContinue": "Continue the check",
+  "@assessSafetyContinue": {
+    "description": "Crisis/safety text: must be reviewed by a native speaker with mental-health experience"
+  },
+  "assessProcessingLabel": "Working out your result",
+  "assessProcessingOfflineTitle": "Your answers are saved",
+  "assessProcessingTitle": "Looking at your answers",
+  "assessProcessingOfflineBody": "You are offline. We will work out your result as soon as you are back online. It appears here and never in a notification.",
+  "assessProcessingBody": "A few seconds. Your result appears here and never in a notification.",
+  "assessTryAgain": "Try again",
+  "assessShowResult": "Show result",
+  "assessPreviewTitle": "Preview assessment states",
+  "@assessPreviewTitle": {
+    "description": "Design-review state picker (internal preview tool)"
+  },
+  "assessPreviewTypical": "Result · typical range",
+  "@assessPreviewTypical": {
+    "description": "Design-review state picker (internal preview tool)"
+  },
+  "assessPreviewMild": "Result · somewhat elevated",
+  "@assessPreviewMild": {
+    "description": "Design-review state picker (internal preview tool)"
+  },
+  "assessPreviewElevated": "Result · elevated",
+  "@assessPreviewElevated": {
+    "description": "Design-review state picker (internal preview tool)"
+  },
+  "assessPreviewIncomplete": "Result · incomplete",
+  "@assessPreviewIncomplete": {
+    "description": "Design-review state picker (internal preview tool)"
+  },
+  "assessPreviewReview": "Result · professional review",
+  "@assessPreviewReview": {
+    "description": "Design-review state picker (internal preview tool)"
+  },
+  "assessPreviewSafety": "Question · safety response",
+  "@assessPreviewSafety": {
+    "description": "Design-review state picker (internal preview tool)"
+  },
+  "assessPreviewSafetyDetail": "Supportive interstitial",
+  "@assessPreviewSafetyDetail": {
+    "description": "Design-review state picker (internal preview tool)"
+  },
+  "assessPreviewExpired": "Question · session expired",
+  "@assessPreviewExpired": {
+    "description": "Design-review state picker (internal preview tool)"
+  },
+  "assessPreviewProcessing": "Processing",
+  "@assessPreviewProcessing": {
+    "description": "Design-review state picker (internal preview tool)"
+  },
+  "assessPreviewLocked": "Focused screening · locked",
+  "@assessPreviewLocked": {
+    "description": "Design-review state picker (internal preview tool)"
+  },
+  "assessPreviewLockedDetail": "Permission denied",
+  "@assessPreviewLockedDetail": {
+    "description": "Design-review state picker (internal preview tool)"
+  },
+  "assessCentreIntro": "Short screenings that show where you are today. They are never a diagnosis.",
+  "assessByArea": "BY AREA",
+  "@assessByArea": {
+    "description": "Section eyebrow (shown in capitals): checks listed by area"
+  },
+  "assessTitle": "Assess",
+  "@assessTitle": {
+    "description": "Title of the assessment centre tab"
+  },
+  "assessHistoryTitle": "Assessment history",
+  "assessSavedToast": "Saved. Pick up from question {question} any time.",
+  "@assessSavedToast": {
+    "placeholders": {
+      "question": {
+        "type": "int"
+      }
+    }
+  },
+  "assessLeaveTitle": "Leave without saving?",
+  "assessLeaveBody": "Your answers to this check will be cleared. This cannot be undone.",
+  "assessDiscardAndLeave": "Discard and leave",
+  "assessSignedInToast": "Signed in. You are back at question {question}.",
+  "@assessSignedInToast": {
+    "placeholders": {
+      "question": {
+        "type": "int"
+      }
+    }
+  },
+  "assessSeeMyResult": "See my result",
+  "assessNext": "Next",
+  "@assessNext": {
+    "description": "Button: go to the next question"
+  },
+  "assessByAreaHeader": "By area",
+  "@assessByAreaHeader": {
+    "description": "Section header: checks listed by area"
+  },
+  "assessAssessments": "Assessments",
+  "@assessAssessments": {
+    "description": "Page title / breadcrumb for the assessment centre"
+  },
+  "assessLatestResults": "Latest results",
+  "assessSeeAll": "See all",
+  "assessLatestRowSemantic": "{check}, {date}, {badge}",
+  "@assessLatestRowSemantic": {
+    "placeholders": {
+      "check": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "badge": {
+        "type": "String"
+      }
+    }
+  },
+  "assessBoundaryTitle": "Screening, not diagnosis",
+  "assessBoundaryScoring": "Results are worked out by fixed, tested scoring rules, never by AI, and compared only with your own earlier results.",
+  "assessFocusedScreenings": "Focused screenings",
+  "assessAfterFirstConversation": "After a first conversation",
+  "@assessAfterFirstConversation": {
+    "description": "Why a focused screening is locked: it opens after a first conversation with a professional"
+  },
+  "assessTakeItAgain": "Take it again",
+  "assessHistoryVersionsNote": "A screening result, not a diagnosis. Versions show which approved wording and scoring were used.",
+  "assessResultCrumb": "Result",
+  "@assessResultCrumb": {
+    "description": "Breadcrumb"
+  },
+  "assessResultEyebrow": "Screening result · {date}",
+  "@assessResultEyebrow": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "assessResultFooter": "Mettafy supports wellbeing. It does not diagnose.",
+  "assessMeansTitle": "What it means",
+  "assessMeans1": "Where your answers sit compared with most people who take this check.",
+  "assessMeans2": "How things have been over {when}.",
+  "@assessMeans2": {
+    "description": "{when} is e.g. 'the past two weeks'",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "assessMeans3": "A starting point for choosing what might help.",
+  "assessNotMeansTitle": "What it does not mean",
+  "assessNotMeans1": "It is not a diagnosis. Only a qualified professional can diagnose.",
+  "assessNotMeans2": "It cannot tell you why you feel this way.",
+  "assessNotMeans3": "It is not fixed. Results often change, and you can retake it.",
+  "assessShareCardBody": "So you do not have to explain it from the start. Only with your consent, and you can stop at any time.",
+  "assessChangeBetter": "Better than on {date}: a change big enough to matter.",
+  "@assessChangeBetter": {
+    "description": "Change since the person's previous result of the same check. {date} is a short date",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "assessChangeWorse": "Harder than on {date}: a change big enough to matter.",
+  "@assessChangeWorse": {
+    "description": "Change since the previous result: things are harder. Calm, non-alarming tone",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "assessChangeSame": "About the same as on {date}. Small ups and downs are normal.",
+  "@assessChangeSame": {
+    "description": "No meaningful change since the previous result",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "assessRecheckOn": "A good time to check again: {date}.",
+  "@assessRecheckOn": {
+    "description": "Suggested date to take the same check again",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "assessSuggestStart": "Suggested because it is the quickest way to see where to start.",
+  "@assessSuggestStart": {
+    "description": "Why the wellbeing check is suggested to someone with no results yet"
+  },
+  "assessSuggestAreaStoodOut": "Suggested because {area} stood out in your wellbeing check on {date}.",
+  "@assessSuggestAreaStoodOut": {
+    "description": "{area} is an area name in lower case, e.g. 'sleep'",
+    "placeholders": {
+      "area": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "assessSuggestRecheck": "Suggested because it is time to see how things have moved since your check on {date}.",
+  "@assessSuggestRecheck": {
+    "description": "Why taking a check again is suggested",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "assessInsDailyLifeTopic": "How difficult these problems have made work, home life or getting along with others",
+  "@assessInsDailyLifeTopic": {
+    "description": "Our own plain-language topic of the PHQ-9/GAD-7 closing question (not the licensed wording)"
+  },
+  "assessHowDailyLife": "Effect on daily life",
+  "@assessHowDailyLife": {
+    "description": "Label: the answer to the daily-life question"
+  },
+  "assessTrendTitle": "Your results over time",
+  "@assessTrendTitle": {
+    "description": "Title of a small line chart of the person's results for one check"
+  },
+  "assessTrendHigherBetter": "Higher is better.",
+  "@assessTrendHigherBetter": {
+    "description": "Chart note for checks where a higher score means better wellbeing"
+  },
+  "assessTrendHigherHarder": "Higher means things have been harder.",
+  "@assessTrendHigherHarder": {
+    "description": "Chart note for checks where a higher score means more difficulty"
+  },
+  "assessTrendSemantic": "{count} results from {from} to {to}. Latest: {value}.",
+  "@assessTrendSemantic": {
+    "description": "Screen-reader summary of the chart",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "assessScaleDifficultyNotAtAll": "Not difficult at all",
+  "@assessScaleDifficultyNotAtAll": {
+    "description": "VALIDATED TRANSLATION ONLY: wording of a licensed instrument's response scale"
+  },
+  "assessScaleDifficultySomewhat": "Somewhat difficult",
+  "@assessScaleDifficultySomewhat": {
+    "description": "VALIDATED TRANSLATION ONLY: wording of a licensed instrument's response scale"
+  },
+  "assessScaleDifficultyVery": "Very difficult",
+  "@assessScaleDifficultyVery": {
+    "description": "VALIDATED TRANSLATION ONLY: wording of a licensed instrument's response scale"
+  },
+  "assessScaleDifficultyExtremely": "Extremely difficult",
+  "@assessScaleDifficultyExtremely": {
+    "description": "VALIDATED TRANSLATION ONLY: wording of a licensed instrument's response scale"
+  }
+}

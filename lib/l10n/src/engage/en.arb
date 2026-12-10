@@ -1,0 +1,205 @@
+{
+  "engageWelcomeDay": "Day {day} of {total}",
+  "@engageWelcomeDay": {
+    "description": "Day of the first week.",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "engageWelcomeProgress": "{done} of {total} done",
+  "@engageWelcomeProgress": {
+    "description": "Welcome path progress.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "engageMilestoneThanks": "Thank you",
+  "@engageMilestoneThanks": {
+    "description": "Closes a milestone card."
+  },
+  "engageRecapSee": "See your insights",
+  "@engageRecapSee": {
+    "description": "Weekly recap link."
+  },
+  "engageProgrammes": "Programmes",
+  "@engageProgrammes": {
+    "description": "Multi-day guided courses."
+  },
+  "engageProgrammesIntro": "A few minutes a day for a set number of days. Go at your own pace: each day waits for you until you are ready.",
+  "@engageProgrammesIntro": {
+    "description": "Programmes screen intro."
+  },
+  "engageProgrammesExploreBody": "Guided days for sleep, calm and stress.",
+  "@engageProgrammesExploreBody": {
+    "description": "Explore entry to programmes."
+  },
+  "engageProgrammeMeta": "{days} days · {minutes} min a day",
+  "@engageProgrammeMeta": {
+    "description": "Programme length; minutes is a range like 5–15.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "engageWhyCheck": "Suggested from your recent check",
+  "@engageWhyCheck": {
+    "description": "Why a programme is suggested."
+  },
+  "engageWhyGoal": "Fits a goal you chose",
+  "@engageWhyGoal": {
+    "description": "Why a programme is suggested."
+  },
+  "engageDraft": "Draft · under clinical review",
+  "@engageDraft": {
+    "description": "Shown on programme content not yet clinically approved (development only)."
+  },
+  "engageStart": "Start programme",
+  "@engageStart": {
+    "description": "Button."
+  },
+  "engageContinue": "Continue",
+  "@engageContinue": {
+    "description": "Button."
+  },
+  "engageProgress": "{done} of {total} days",
+  "@engageProgress": {
+    "description": "Programme progress.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "engageDay": "Day {n}",
+  "@engageDay": {
+    "description": "A programme day.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "engageDayOpens": "Opens after the day before",
+  "@engageDayOpens": {
+    "description": "A programme day not yet open."
+  },
+  "engageOpenPractice": "Open the practice",
+  "@engageOpenPractice": {
+    "description": "Button."
+  },
+  "engageReflectOn": "To reflect on",
+  "@engageReflectOn": {
+    "description": "Heading above a reflection question."
+  },
+  "engageMarkDone": "Mark day {n} done",
+  "@engageMarkDone": {
+    "description": "Button.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "engageDayDone": "Day {n} done.",
+  "@engageDayDone": {
+    "description": "Toast.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "engageFinished": "Finished. Keep whatever helped.",
+  "@engageFinished": {
+    "description": "A finished programme."
+  },
+  "engageStartAgain": "Start again",
+  "@engageStartAgain": {
+    "description": "Restart a finished programme."
+  },
+  "engageLeave": "Stop this programme",
+  "@engageLeave": {
+    "description": "Button."
+  },
+  "engageLeaveTitle": "Stop {title}?",
+  "@engageLeaveTitle": {
+    "description": "Confirm title.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "engageLeaveBody": "If you start it again later, it begins from day 1.",
+  "@engageLeaveBody": {
+    "description": "Confirm body."
+  },
+  "engageLeaveYes": "Stop",
+  "@engageLeaveYes": {
+    "description": "Confirm button."
+  },
+  "engageSwitchTitle": "Start {title}?",
+  "@engageSwitchTitle": {
+    "description": "Confirm when another programme is active.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "engageSwitchBody": "This stops {current}. One programme at a time keeps it light.",
+  "@engageSwitchBody": {
+    "description": "Confirm body.",
+    "placeholders": {
+      "current": {
+        "type": "String"
+      }
+    }
+  },
+  "engageSwitchYes": "Start this one",
+  "@engageSwitchYes": {
+    "description": "Confirm button."
+  },
+  "engageTodayInProgramme": "Today in your programme",
+  "@engageTodayInProgramme": {
+    "description": "Home card heading."
+  },
+  "engageTry": "Try {title}",
+  "@engageTry": {
+    "description": "Button for a suggested practice.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "engageNotNow": "Not now",
+  "@engageNotNow": {
+    "description": "Button."
+  },
+  "engageNoProgrammes": "No programmes yet",
+  "@engageNoProgrammes": {
+    "description": "Empty state title."
+  },
+  "engageNoProgrammesBody": "New programmes appear here once they have been reviewed.",
+  "@engageNoProgrammesBody": {
+    "description": "Empty state body."
+  }
+}

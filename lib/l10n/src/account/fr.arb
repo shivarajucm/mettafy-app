@@ -1,0 +1,7 @@
+{
+  "accountRestoreTitle": "Restaurer votre compte ?",
+  "accountRestoreBody": "Ce compte a été supprimé. Tout son contenu est conservé en sécurité et peut revenir maintenant, tel que vous l’avez laissé.",
+  "accountRestoreAction": "Restaurer mon compte",
+  "accountRestoreNotNow": "Pas maintenant",
+  "accountRestoreDeclined": "Votre compte reste supprimé. Pour l’effacer définitivement, contactez-nous."
+}

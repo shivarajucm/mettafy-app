@@ -1,0 +1,634 @@
+{
+  "capQuestionToday": "How has today been for you?",
+  "@capQuestionToday": {
+    "description": "Guided voice check-in question, spoken aloud by the person."
+  },
+  "capQuestionLookingForward": "What is one thing you are looking forward to?",
+  "@capQuestionLookingForward": {
+    "description": "Guided voice check-in question."
+  },
+  "capVoiceCheckInTitle": "Voice check-in",
+  "@capVoiceCheckInTitle": {
+    "description": "Default title of a saved check-in."
+  },
+  "capVideoConfirmTitle": "Record video as well?",
+  "@capVideoConfirmTitle": {
+    "description": "Dialog title."
+  },
+  "capVideoConfirmBody": "Video is used for this session only and never analysed for emotion. It is deleted once processed unless you chose to keep recordings. You can turn the camera off at any point.",
+  "@capVideoConfirmBody": {
+    "description": "Consent dialog body; privacy wording, keep meaning exact."
+  },
+  "capVideoConfirmTurnOn": "Turn on video",
+  "@capVideoConfirmTurnOn": {
+    "description": "Button."
+  },
+  "capNotNow": "Not now",
+  "@capNotNow": {
+    "description": "Button."
+  },
+  "capMicrophone": "Microphone",
+  "@capMicrophone": {
+    "description": "Card title."
+  },
+  "capMicrophoneHint": "Say a few words",
+  "@capMicrophoneHint": {
+    "description": "Instruction for the microphone test."
+  },
+  "capMicGood": "We can hear you",
+  "@capMicGood": {
+    "description": "Status badge: microphone works."
+  },
+  "capMicCheck": "Too quiet",
+  "@capMicCheck": {
+    "description": "Status badge: microphone level too low."
+  },
+  "capCamera": "Camera",
+  "@capCamera": {
+    "description": "Card title."
+  },
+  "capCameraHint": "Optional for this check-in",
+  "@capCameraHint": {
+    "description": "Card subtitle."
+  },
+  "capCameraGood": "Working",
+  "@capCameraGood": {
+    "description": "Status badge: camera works."
+  },
+  "capCameraCheck": "Not found",
+  "@capCameraCheck": {
+    "description": "Status badge: no camera found."
+  },
+  "capQualityChecks": "Quality checks",
+  "@capQualityChecks": {
+    "description": "Section heading."
+  },
+  "capCheckAgain": "Check again",
+  "@capCheckAgain": {
+    "description": "Button: re-run the device check."
+  },
+  "capQualityNote": "A quiet room and steady light help. Nothing is recorded during this check, and none of these will stop you carrying on.",
+  "@capQualityNote": {
+    "description": "Note under the quality checks."
+  },
+  "capStartWithVoice": "Start with voice",
+  "@capStartWithVoice": {
+    "description": "Button."
+  },
+  "capUseVideo": "Use video as well",
+  "@capUseVideo": {
+    "description": "Button."
+  },
+  "capStepDeviceCheck": "Device check",
+  "@capStepDeviceCheck": {
+    "description": "Step name in the step title."
+  },
+  "capDeviceCheckTitle": "Let’s check your microphone and camera",
+  "@capDeviceCheckTitle": {
+    "description": "Page heading."
+  },
+  "capDiscardTitle": "Stop and discard?",
+  "@capDiscardTitle": {
+    "description": "Dialog title."
+  },
+  "capDiscardBody": "Nothing from this check-in is kept. You can try again whenever you like, or use a questionnaire.",
+  "@capDiscardBody": {
+    "description": "Dialog body."
+  },
+  "capDiscardConfirm": "Stop and discard",
+  "@capDiscardConfirm": {
+    "description": "Button / control label."
+  },
+  "capKeepRecording": "Keep recording",
+  "@capKeepRecording": {
+    "description": "Button: continue recording."
+  },
+  "capRecordingDiscarded": "Recording discarded",
+  "@capRecordingDiscarded": {
+    "description": "Toast."
+  },
+  "capNoiseHint": "It is a little noisy. Carry on, or move somewhere quieter.",
+  "@capNoiseHint": {
+    "description": "Hint during recording."
+  },
+  "capFramingHint": "Move a little to the centre so your face is inside the outline.",
+  "@capFramingHint": {
+    "description": "Hint during video recording."
+  },
+  "capCameraOff": "Turn camera off and continue with voice",
+  "@capCameraOff": {
+    "description": "Control label."
+  },
+  "capStartAgain": "Start again",
+  "@capStartAgain": {
+    "description": "Control label: restart the current answer."
+  },
+  "capFinishRecording": "Finish recording",
+  "@capFinishRecording": {
+    "description": "Control label."
+  },
+  "capFinishQuestion": "Finish this question",
+  "@capFinishQuestion": {
+    "description": "Control label."
+  },
+  "capResumeRecording": "Resume recording",
+  "@capResumeRecording": {
+    "description": "Control label."
+  },
+  "capPauseRecording": "Pause recording",
+  "@capPauseRecording": {
+    "description": "Control label."
+  },
+  "capQuestionOf": "Question {index} of {total}",
+  "@capQuestionOf": {
+    "description": "Shown in uppercase above the question.",
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "capRecordingTime": "Recording time",
+  "@capRecordingTime": {
+    "description": "Screen-reader label of the progress bar."
+  },
+  "capCameraPreviewCaption": "Camera preview. Keep your face inside the outline",
+  "@capCameraPreviewCaption": {
+    "description": "Caption on the camera preview."
+  },
+  "capTalkHint": "Talk for about a minute. There is no right answer.",
+  "@capTalkHint": {
+    "description": "Instruction under the question."
+  },
+  "capProcessing": "Processing",
+  "@capProcessing": {
+    "description": "Screen-reader label while the recording is processed."
+  },
+  "capListeningBack": "Listening back",
+  "@capListeningBack": {
+    "description": "Heading while the recording is processed."
+  },
+  "capProcessingKeep": "About 20 seconds. You chose to keep the recording, so it stays for 7 days.",
+  "@capProcessingKeep": {
+    "description": "Processing note."
+  },
+  "capProcessingDelete": "About 20 seconds. Your recording is deleted the moment this finishes.",
+  "@capProcessingDelete": {
+    "description": "Processing note."
+  },
+  "capSaveFailed": "We could not save this check-in",
+  "@capSaveFailed": {
+    "description": "Error title."
+  },
+  "capSimulatedNote": "Recording is simulated in this version: no sound or video leaves your device yet.",
+  "@capSimulatedNote": {
+    "description": "Note."
+  },
+  "capBackToAssessments": "Back to assessments",
+  "@capBackToAssessments": {
+    "description": "Button."
+  },
+  "capBadgeOptional": "Optional",
+  "@capBadgeOptional": {
+    "description": "Badge: this feature is optional."
+  },
+  "capBadgeExperimental": "Experimental",
+  "@capBadgeExperimental": {
+    "description": "Badge: this feature is experimental."
+  },
+  "capExplainLooksAtLead": "What it looks at.",
+  "@capExplainLooksAtLead": {
+    "description": "Bold lead-in of an explanation card."
+  },
+  "capExplainLooksAtBody": "The pace, pauses and energy of your voice, compared only with your own earlier recordings.",
+  "@capExplainLooksAtBody": {
+    "description": "Follows \"What it looks at.\""
+  },
+  "capExplainNeverLead": "What it never does.",
+  "@capExplainNeverLead": {
+    "description": "Bold lead-in of an explanation card."
+  },
+  "capExplainNeverBody": "It does not read emotions from your face, and it never gives a probability or a diagnosis of anything.",
+  "@capExplainNeverBody": {
+    "description": "Follows \"What it never does.\"; keep meaning exact."
+  },
+  "capExplainRecordingLead": "What happens to the recording.",
+  "@capExplainRecordingLead": {
+    "description": "Bold lead-in of an explanation card."
+  },
+  "capExplainRecordingBody": "It is deleted as soon as it has been processed, unless you choose to keep it.",
+  "@capExplainRecordingBody": {
+    "description": "Follows \"What happens to the recording.\""
+  },
+  "capConsentVoice": "Record my voice for this check-in",
+  "@capConsentVoice": {
+    "description": "Consent toggle."
+  },
+  "capConsentVoiceHint": "Needed to continue",
+  "@capConsentVoiceHint": {
+    "description": "Consent toggle note."
+  },
+  "capConsentVideo": "Record video as well",
+  "@capConsentVideo": {
+    "description": "Consent toggle."
+  },
+  "capConsentVideoHint": "Optional. Used for the session only, never analysed for emotion.",
+  "@capConsentVideoHint": {
+    "description": "Consent toggle note."
+  },
+  "capConsentKeep": "Keep the recording afterwards",
+  "@capConsentKeep": {
+    "description": "Consent toggle."
+  },
+  "capConsentKeepOn": "On: kept for 7 days, then deleted. Delete it sooner any time.",
+  "@capConsentKeepOn": {
+    "description": "Toggle state note."
+  },
+  "capConsentKeepOff": "Off: deleted as soon as it is processed",
+  "@capConsentKeepOff": {
+    "description": "Toggle state note."
+  },
+  "capConsentShare": "Share the summary with {name}",
+  "@capConsentShare": {
+    "description": "Consent toggle; name is the person's professional.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "capConsentShareGeneric": "Share the summary with your professional",
+  "@capConsentShareGeneric": {
+    "description": "Consent toggle when the professional's name is unknown."
+  },
+  "capConsentShareOn": "On: they see the summary, never the recording",
+  "@capConsentShareOn": {
+    "description": "Toggle state note."
+  },
+  "capConsentShareOff": "Off: only you can see it",
+  "@capConsentShareOff": {
+    "description": "Toggle state note."
+  },
+  "capNotSaved": "Not saved: {error}",
+  "@capNotSaved": {
+    "description": "Error under the consent toggles; error is a server message.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "capPrivacyNote": "Recordings are encrypted, never used for advertising, and never shared with a professional unless you turn that on.",
+  "@capPrivacyNote": {
+    "description": "Privacy note."
+  },
+  "capStepTitle": "Step {step} of {total} · {label}",
+  "@capStepTitle": {
+    "description": "Top bar step title, e.g. \"Step 2 of 3 · Device check\".",
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "capStepOf": "Step {step} of {total}",
+  "@capStepOf": {
+    "description": "Screen-reader label of the step progress bar.",
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "capChecking": "Checking…",
+  "@capChecking": {
+    "description": "Status while a device check runs."
+  },
+  "capCameraPreview": "Camera preview",
+  "@capCameraPreview": {
+    "description": "Caption of the camera preview placeholder."
+  },
+  "capQualitySemantics": "{title}: {status}",
+  "@capQualitySemantics": {
+    "description": "Screen-reader label of a quality check row, e.g. \"Light: Quiet enough\".",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "capLight": "Light",
+  "@capLight": {
+    "description": "Quality check name."
+  },
+  "capLightGood": "Steady light on your face",
+  "@capLightGood": {
+    "description": "Quality check result."
+  },
+  "capLightFix": "A little dim. Face a window or a lamp if you can.",
+  "@capLightFix": {
+    "description": "Quality check fix."
+  },
+  "capNoise": "Background noise",
+  "@capNoise": {
+    "description": "Quality check name."
+  },
+  "capNoiseGood": "Quiet enough",
+  "@capNoiseGood": {
+    "description": "Quality check result."
+  },
+  "capNoiseFix": "Some noise. A quieter spot helps, but you can carry on.",
+  "@capNoiseFix": {
+    "description": "Quality check fix."
+  },
+  "capFraming": "Framing",
+  "@capFraming": {
+    "description": "Quality check name: is the face in the camera outline."
+  },
+  "capFramingGood": "Face inside the outline",
+  "@capFramingGood": {
+    "description": "Quality check result."
+  },
+  "capFramingFix": "Move a little to the centre.",
+  "@capFramingFix": {
+    "description": "Quality check fix."
+  },
+  "capRecordingClock": "Recording · {time}",
+  "@capRecordingClock": {
+    "description": "Badge while recording; time like 0:38.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "capPausedClock": "Paused · {time}",
+  "@capPausedClock": {
+    "description": "Badge while paused; time like 0:38.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "capDismiss": "Dismiss",
+  "@capDismiss": {
+    "description": "Button label: close the hint."
+  },
+  "capLoadFailed": "We could not load this check-in",
+  "@capLoadFailed": {
+    "description": "Error title."
+  },
+  "capCheckConnection": "Check your connection and try again.",
+  "@capCheckConnection": {
+    "description": "Error body."
+  },
+  "capEmptyTitle": "No check-ins yet",
+  "@capEmptyTitle": {
+    "description": "Empty state title."
+  },
+  "capEmptyBody": "Voice check-ins are optional. When you do one, its summary appears here.",
+  "@capEmptyBody": {
+    "description": "Empty state body."
+  },
+  "capEmptyAction": "Start a check-in",
+  "@capEmptyAction": {
+    "description": "Button."
+  },
+  "capNoticedEyebrow": "What we noticed",
+  "@capNoticedEyebrow": {
+    "description": "Section label (shown uppercase)."
+  },
+  "capFeatureSemantics": "{label}: {value}. {explain}",
+  "@capFeatureSemantics": {
+    "description": "Screen-reader label of one observed voice feature (all three parts come from the server).",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "explain": {
+        "type": "String"
+      }
+    }
+  },
+  "capMeaningEyebrow": "What that can mean",
+  "@capMeaningEyebrow": {
+    "description": "Section label (shown uppercase)."
+  },
+  "capCertaintyEyebrow": "How sure this is",
+  "@capCertaintyEyebrow": {
+    "description": "Section label (shown uppercase)."
+  },
+  "capLimitsTitle": "Limits of this check-in",
+  "@capLimitsTitle": {
+    "description": "Card heading."
+  },
+  "capLimitExperimental": "Experimental, and not validated as a clinical tool.",
+  "@capLimitExperimental": {
+    "description": "Limit of the voice check-in."
+  },
+  "capLimitAffectedBy": "Affected by background noise, a cold, and the language you speak.",
+  "@capLimitAffectedBy": {
+    "description": "Limit of the voice check-in."
+  },
+  "capLimitNoScore": "Never shown as a score or a probability, and never used alone to suggest a result.",
+  "@capLimitNoScore": {
+    "description": "Limit of the voice check-in."
+  },
+  "capNotADiagnosis": "This is not a diagnosis. Only a qualified professional can diagnose or recommend treatment.",
+  "@capNotADiagnosis": {
+    "description": "Disclaimer; keep meaning exact."
+  },
+  "capTalkSemantics": "Talk it through with your AI companion",
+  "@capTalkSemantics": {
+    "description": "Screen-reader label of the card."
+  },
+  "capAiCompanion": "AI companion",
+  "@capAiCompanion": {
+    "description": "Screen-reader label of the companion orb."
+  },
+  "capTalkTitle": "Talk it through",
+  "@capTalkTitle": {
+    "description": "Card title."
+  },
+  "capTalkSubtitle": "With your AI companion",
+  "@capTalkSubtitle": {
+    "description": "Card subtitle."
+  },
+  "capRetentionNote": "{note} This summary stays until you delete it.",
+  "@capRetentionNote": {
+    "description": "note is a server sentence about what happened to the recording.",
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "capKeptTitle": "Recording kept for 7 days",
+  "@capKeptTitle": {
+    "description": "Banner title."
+  },
+  "capKeptBodyAfter7Days": "You chose to keep it. It is deleted automatically after 7 days.",
+  "@capKeptBodyAfter7Days": {
+    "description": "Banner body."
+  },
+  "capKeptBodyOn": "You chose to keep it. It is deleted automatically on {date}.",
+  "@capKeptBodyOn": {
+    "description": "Banner body; date like \"14 December\".",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "capDeleteNow": "Delete now",
+  "@capDeleteNow": {
+    "description": "Button."
+  },
+  "capDeleteRecordingTitle": "Delete the recording?",
+  "@capDeleteRecordingTitle": {
+    "description": "Dialog title."
+  },
+  "capDeleteRecordingBody": "The summary stays. The audio and any video are removed straight away.",
+  "@capDeleteRecordingBody": {
+    "description": "Dialog body."
+  },
+  "capDeleteRecordingConfirm": "Delete recording",
+  "@capDeleteRecordingConfirm": {
+    "description": "Button."
+  },
+  "capRecordingDeleted": "Recording deleted",
+  "@capRecordingDeleted": {
+    "description": "Toast."
+  },
+  "capStopSharing": "Stop sharing",
+  "@capStopSharing": {
+    "description": "Button."
+  },
+  "capShareWithPro": "Share with a professional",
+  "@capShareWithPro": {
+    "description": "Button."
+  },
+  "capSharingStopped": "Sharing stopped",
+  "@capSharingStopped": {
+    "description": "Toast."
+  },
+  "capSummaryShared": "Summary shared with your professional. The recording is never shared.",
+  "@capSummaryShared": {
+    "description": "Toast."
+  },
+  "capDeleteCheckIn": "Delete this check-in",
+  "@capDeleteCheckIn": {
+    "description": "Screen-reader label."
+  },
+  "capDelete": "Delete",
+  "@capDelete": {
+    "description": "Button."
+  },
+  "capDeleteCheckInTitle": "Delete this check-in?",
+  "@capDeleteCheckInTitle": {
+    "description": "Sheet title."
+  },
+  "capDeleteCheckInBody": "The summary is removed from your account straight away and from our backups within 30 days. This cannot be undone.",
+  "@capDeleteCheckInBody": {
+    "description": "Sheet body."
+  },
+  "capDeletePermanently": "Delete permanently",
+  "@capDeletePermanently": {
+    "description": "Button."
+  },
+  "capKeepIt": "Keep it",
+  "@capKeepIt": {
+    "description": "Button: do not delete."
+  },
+  "capDeletedTitle": "Check-in deleted",
+  "@capDeletedTitle": {
+    "description": "Confirmation title."
+  },
+  "capDeletedBody": "The summary is gone from your account, and leaves our backups within 30 days. Nothing else changes: your routine and results are as they were.",
+  "@capDeletedBody": {
+    "description": "Confirmation body."
+  },
+  "capContinue": "Continue",
+  "@capContinue": {
+    "description": "Button."
+  },
+  "capUseQuestionnaire": "Use a questionnaire instead",
+  "@capUseQuestionnaire": {
+    "description": "Button."
+  },
+  "capIntroTitle": "Voice and video check-in",
+  "@capIntroTitle": {
+    "description": "Page heading."
+  },
+  "capIntroBody": "Talk for a minute instead of tapping answers. Some people find it easier to say how things are.",
+  "@capIntroBody": {
+    "description": "Page intro."
+  },
+  "capStepConsent": "Consent",
+  "@capStepConsent": {
+    "description": "Step name in the step title."
+  },
+  "capVoiceNeeded": "Voice recording is needed for this check-in. A questionnaire works just as well.",
+  "@capVoiceNeeded": {
+    "description": "Note above the continue button."
+  },
+  "capAgreeContinue": "Agree and continue",
+  "@capAgreeContinue": {
+    "description": "Button."
+  },
+  "capConsentTitle": "You decide what is recorded",
+  "@capConsentTitle": {
+    "description": "Page heading."
+  },
+  "capConsentBody": "Only the first choice is needed. Change any of them later in Settings.",
+  "@capConsentBody": {
+    "description": "Page intro."
+  },
+  "capHowItWorks": "How it works",
+  "@capHowItWorks": {
+    "description": "Card heading."
+  },
+  "capHowStep1": "Consent to what is recorded",
+  "@capHowStep1": {
+    "description": "Step 1 of how the check-in works."
+  },
+  "capHowStep2": "Quick microphone and camera check",
+  "@capHowStep2": {
+    "description": "Step 2 of how the check-in works."
+  },
+  "capHowStep3": "Answer two questions out loud, about a minute each",
+  "@capHowStep3": {
+    "description": "Step 3 of how the check-in works."
+  },
+  "capHowStep4": "Read a short summary, then keep or delete it",
+  "@capHowStep4": {
+    "description": "Step 4 of how the check-in works."
+  },
+  "capAssessmentsLink": "Assessments",
+  "@capAssessmentsLink": {
+    "description": "Back link to the Assessments screen."
+  },
+  "capWhatNext": "What next",
+  "@capWhatNext": {
+    "description": "Section heading."
+  }
+}

@@ -1,0 +1,11 @@
+# App strings. Do not edit lib/l10n/app_*.arb by hand: they are merged from
+# the per-feature fragments in lib/l10n/src/<area>/<locale>.arb by
+# `python tool/l10n.py` (which then runs `flutter gen-l10n`).
+arb-dir: lib/l10n
+template-arb-file: app_en.arb
+output-dir: lib/l10n/gen
+output-localization-file: l10n.dart
+output-class: L10n
+synthetic-package: false
+nullable-getter: false
+untranslated-messages-file: build/l10n_untranslated.json

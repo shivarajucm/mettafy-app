@@ -1,0 +1,369 @@
+{
+  "onbTagline": "Feel steadier, one day at a time",
+  "@onbTagline": {
+    "description": "Brand promise under the logo (splash and welcome)."
+  },
+  "onbSplashOpening": "Mettafy is opening",
+  "@onbSplashOpening": {
+    "description": "Screen reader label while the splash screen shows."
+  },
+  "onbStepOf": "Step {step} of {total}",
+  "@onbStepOf": {
+    "description": "Onboarding progress.",
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "onbBack": "Back",
+  "@onbBack": {
+    "description": "Back button tooltip."
+  },
+  "onbSkip": "Skip",
+  "@onbSkip": {
+    "description": "Skip an optional onboarding step."
+  },
+  "onbContinue": "Continue",
+  "@onbContinue": {
+    "description": "Default button to go to the next step."
+  },
+  "onbOptional": "Optional",
+  "@onbOptional": {
+    "description": "Note on an optional consent choice."
+  },
+  "onbDone": "Done",
+  "@onbDone": {
+    "description": "Closes the routine editor sheet."
+  },
+  "onbWelcomeOrbLabel": "The Mettafy companion",
+  "@onbWelcomeOrbLabel": {
+    "description": "Screen reader label for the animated orb."
+  },
+  "onbWelcomeBody": "A companion for your mind: check in, practise, and reach a professional when you want one.",
+  "onbCreateAccount": "Create your account",
+  "@onbCreateAccount": {
+    "description": "Button on the welcome screen."
+  },
+  "onbHaveAccount": "I already have an account",
+  "@onbHaveAccount": {
+    "description": "Button: go to sign in."
+  },
+  "onbWelcomeAdultsNote": "For adults aged 18 and over. Mettafy supports your wellbeing and does not replace professional care.",
+  "onbProSignInLink": "Professional sign-in",
+  "@onbProSignInLink": {
+    "description": "Link / title for the professional workspace sign-in."
+  },
+  "onbAdminSignInLink": "Admin sign-in",
+  "@onbAdminSignInLink": {
+    "description": "Link / title for the admin console sign-in."
+  },
+  "onbWelcomeStoryTitle": "An intelligent companion for everyday mental wellbeing",
+  "onbWelcomeStoryBody": "Screening, daily practice and human care, in one calm place. Use it on your phone, tablet or computer.",
+  "onbStoryTitle": "A few questions, so this feels like yours",
+  "onbStoryBody": "About five minutes. Skip anything you would rather not answer, and pick it up later on your phone.",
+  "onbStoryPointPrivate": "Your answers are private to you",
+  "onbStoryPointScreening": "Screening supports you. It never diagnoses",
+  "onbStoryPointDevices": "Start here, finish on any device",
+  "onbStoryPointTwoStep": "Two-step verification on every sign-in",
+  "onbAccountEye": "Account",
+  "@onbAccountEye": {
+    "description": "Eyebrow above the step title."
+  },
+  "onbAccountTitle": "Create your account",
+  "@onbAccountTitle": {
+    "description": "Heading of the account step."
+  },
+  "onbAccountBody": "Your email is how you sign in and recover your account. Nobody else sees it.",
+  "onbAccountCta": "Create account",
+  "@onbAccountCta": {
+    "description": "Button that creates the account."
+  },
+  "onbAccountErrorTitle": "We couldn't create your account",
+  "onbFirstNameLabel": "First name",
+  "onbFirstNameHint": "What should we call you?",
+  "onbEmailLabel": "Email address",
+  "onbEmailHint": "you@example.com",
+  "@onbEmailHint": {
+    "description": "Example email address shown in an empty field."
+  },
+  "onbPasswordLabel": "Password",
+  "onbPasswordHint": "Choose a password",
+  "onbPasswordHelper": "At least 12 characters. A short phrase works well.",
+  "onbNameError": "Tell us what to call you",
+  "onbEmailRequired": "Enter your email address",
+  "onbEmailInvalid": "Check the email address. It should look like you@example.com",
+  "onbPasswordError": "Use at least 12 characters. A short phrase works well.",
+  "onbLoginEye": "Log in",
+  "@onbLoginEye": {
+    "description": "Eyebrow above the log-in title."
+  },
+  "onbLoginTitle": "Welcome back",
+  "onbLoginBody": "Pick up where you left off.",
+  "onbLoginCta": "Log in",
+  "@onbLoginCta": {
+    "description": "Button that signs in."
+  },
+  "onbLoginForgot": "Forgot your password?",
+  "onbSignInStoryBody": "Pick up where you left off: your routine, your check-ins and anything you have saved.",
+  "onbSignInEmailInvalid": "Check the email address",
+  "onbPasswordRequired": "Enter your password",
+  "onbRecoveryCodeError": "Enter the full recovery code",
+  "onbCodeError": "Enter the 6 digits from your authenticator app",
+  "onbForgotToast": "If that email has an account, a reset link is on its way.",
+  "onbProStoryTitle": "Your clients, with only what they chose to share",
+  "onbProStoryBody": "Sign in to your Mettafy workspace to see appointments, shared screenings and care plans.",
+  "onbProStoryPointClients": "Clients decide what you can see",
+  "onbProStoryPointRecorded": "Every access is recorded",
+  "onbAdminStoryTitle": "Run Mettafy safely",
+  "onbAdminStoryBody": "Content, instruments, people and policies. Admins never see note or conversation text.",
+  "onbAdminStoryPointRoles": "Role-based access, enforced on the server",
+  "onbAdminStoryPointAudit": "Every action is recorded in the audit log",
+  "onbProSignInEye": "Professional workspace",
+  "onbProSignInTitle": "Sign in to your workspace",
+  "onbProSignInBody": "Use your verified work account. A second step follows to keep your clients safe.",
+  "onbAdminSignInEye": "Administration",
+  "onbAdminSignInTitle": "Sign in to the admin console",
+  "onbAdminSignInBody": "Use your administrator account. A second step follows on every sign-in.",
+  "onbSignInErrorTitle": "That didn't work",
+  "@onbSignInErrorTitle": {
+    "description": "Title of a sign-in error banner."
+  },
+  "onbWorkEmailLabel": "Work email",
+  "onbSignInPasswordHint": "Your password",
+  "onbNewToMettafy": "New to Mettafy?",
+  "onbCreateAnAccount": "Create an account",
+  "@onbCreateAnAccount": {
+    "description": "Link from sign-in to onboarding."
+  },
+  "onbWorkspaceAccountsNote": "Workspace accounts are created by Mettafy after verification. If you need access, ask your organisation’s administrator.",
+  "onbTwoStepTitle": "Two-step verification",
+  "onbVerifyAndSignIn": "Verify and sign in",
+  "onbUseAuthenticator": "Use my authenticator app instead",
+  "onbUseRecoveryCode": "Use a recovery code instead",
+  "onbSecondStepEye": "Second step",
+  "onbRecoveryTitle": "Enter a recovery code",
+  "onbCodeTitle": "Enter the code from your app",
+  "onbRecoveryBody": "Use one of the recovery codes you saved when you set up verification. Each code works once.",
+  "onbCodeBody": "Open your authenticator app and type the 6-digit code shown for Mettafy.",
+  "onbRecoveryCodeLabel": "Recovery code",
+  "onbCodeLabel": "6-digit code",
+  "onbAdminTwoStepNote": "Admin accounts always use two-step verification. Signing in from a new device is recorded in the audit log.",
+  "onbProTwoStepNote": "Professional accounts always use two-step verification, because they open other people’s shared information.",
+  "onbAgeEye": "Eligibility",
+  "onbAgeTitle": "Are you 18 or older?",
+  "onbAgeBody": "Mettafy is designed for adults. We ask once and keep only your answer.",
+  "onbAgeYes": "Yes, I am 18 or older",
+  "onbAgeNo": "No, I am under 18",
+  "onbUnderageTitle": "Mettafy is made for adults",
+  "onbUnderageBody": "Thank you for telling us. Mettafy is designed for people aged 18 and over, so we cannot set up an account for you. We have not kept the details you entered.",
+  "onbUnderageSupportTitle": "Someone to talk to, any time",
+  "onbUnderageSupportBody": "If things feel heavy, free and confidential support is available now.",
+  "onbGetHelp": "Get help",
+  "@onbGetHelp": {
+    "description": "Opens crisis support."
+  },
+  "onbUnderageBackToStart": "Back to the start",
+  "onbUnderageWrongAnswer": "I chose the wrong answer",
+  "onbLanguageEye": "Language",
+  "onbLanguageTitle": "Which language feels most natural?",
+  "onbLanguageBody": "You can change this at any time in Settings.",
+  "onbAccessTitle": "Comfort and access",
+  "onbAccessBody": "Set these now or any time in Settings.",
+  "onbAccessLargerText": "Larger text",
+  "onbAccessLargerTextBody": "Bigger type across the app",
+  "onbAccessReduceMotion": "Reduce motion",
+  "onbAccessReduceMotionBody": "Calmer screens with fewer animations",
+  "onbAccessCaptions": "Captions and transcripts",
+  "onbAccessCaptionsBody": "Shown on every audio and video session",
+  "onbIntroEye": "How it works",
+  "onbIntroTitle": "What Mettafy can do with you",
+  "onbIntroBody": "Four kinds of support, used together or one at a time.",
+  "onbIntroUnderstandTitle": "Understand where you are",
+  "onbIntroUnderstandBody": "Short wellbeing checks that give you a picture, never a diagnosis.",
+  "onbIntroPractiseTitle": "Practise a little each day",
+  "onbIntroPractiseBody": "Yoga, breathing, meditation and sleep support sized to your day.",
+  "onbIntroThinkTitle": "Think out loud",
+  "onbIntroThinkBody": "An AI companion to talk things through at any hour.",
+  "onbIntroPersonTitle": "Reach a person",
+  "onbIntroPersonBody": "Psychiatrists, psychologists and counsellors when you want human care.",
+  "onbGoalsEye": "Your goals",
+  "onbGoalsTitle": "What would you like more of?",
+  "onbGoalsBody": "Choose as many as fit. This shapes your first routine.",
+  "onbGoalSleep": "Sleep better",
+  "onbGoalCalm": "Feel calmer",
+  "onbGoalStress": "Handle stress",
+  "onbGoalMood": "Lift my mood",
+  "onbGoalFocus": "Focus better",
+  "onbGoalHabit": "Build a daily habit",
+  "onbConcernsEye": "Right now",
+  "onbConcernsTitle": "Is anything weighing on you lately?",
+  "onbConcernsBody": "Optional. Choose what applies.",
+  "onbConcernsWhy": "Why we ask: these answers only tailor suggestions. They are not a diagnosis and are never shared unless you choose to.",
+  "onbConcernWindingDown": "Trouble winding down",
+  "onbConcernWorry": "Worry that is hard to switch off",
+  "onbConcernLowEnergy": "Low energy or mood",
+  "onbConcernLonely": "Feeling lonely",
+  "onbConcernPressure": "Work or study pressure",
+  "onbDayEye": "Your day",
+  "onbDayTitle": "What does a usual day look like?",
+  "onbDayBody": "So suggestions arrive at moments that suit you.",
+  "onbDayDesk": "Mostly at a desk",
+  "onbDayOnFeet": "On my feet most of the day",
+  "onbDayShifts": "Shifts or irregular hours",
+  "onbDayCaring": "Caring for others at home",
+  "onbDayStudying": "Studying",
+  "onbSleepEye": "Sleep",
+  "onbSleepTitle": "How has your sleep been this month?",
+  "onbSleepBody": "Choose the one that sounds most like you.",
+  "onbSleepWhy": "Sleep answers help us time your wind-down. You can skip this and add it later.",
+  "onbSleepEasily": "I fall asleep easily",
+  "onbSleepSlow": "It takes me a while to fall asleep",
+  "onbSleepWakeNight": "I wake during the night",
+  "onbSleepWakeEarly": "I wake too early",
+  "onbSleepVaries": "It changes a lot",
+  "onbExperienceEye": "Experience",
+  "onbExperienceTitle": "Have you tried yoga or meditation?",
+  "onbExperienceBody": "There is no right level. We will meet you where you are.",
+  "onbExperienceNew": "New to both",
+  "onbExperienceYoga": "Some yoga",
+  "onbExperienceMeditation": "Some meditation",
+  "onbExperienceRegular": "I practise regularly",
+  "onbExperienceChair": "I prefer seated or chair practice",
+  "onbExperienceChairNote": "We will offer chair options first",
+  "onbPrefsEye": "Preferences",
+  "onbPrefsTitle": "What would you enjoy doing?",
+  "onbPrefsBody": "Pick a few to start. Your routine will lean on these.",
+  "onbPrefBreathing": "Breathing exercises",
+  "onbPrefMeditation": "Guided meditation",
+  "onbPrefYoga": "Gentle yoga",
+  "onbPrefSleepAudio": "Sleep audio",
+  "onbPrefJournalling": "Journalling prompts",
+  "onbPrefWalks": "Short walks",
+  "onbCheckEye": "Wellbeing check",
+  "@onbCheckEye": {
+    "description": "Eyebrow on the check introduction and the analysing step."
+  },
+  "onbAssessTitle": "A short check to start from",
+  "onbAssessBody": "Sixteen questions, about five minutes. It gives you a first picture and personalises your plan.",
+  "onbAssessCta": "Start the check",
+  "onbAssessLater": "Do this later",
+  "onbAssessScreeningTitle": "A screening, not a diagnosis",
+  "onbAssessScreeningBody": "Only a qualified professional can diagnose.",
+  "onbAssessPauseTitle": "Pause whenever you need",
+  "onbAssessPauseBody": "Your answers are saved and you can come back.",
+  "onbAssessPrivateTitle": "Private to you",
+  "onbAssessPrivateBody": "Nobody sees your answers unless you share them.",
+  "onbConsentEye": "Consent and privacy",
+  "onbConsentTitle": "Your data, your choices",
+  "onbConsentBody": "The first two are needed for the check to work. The rest are up to you.",
+  "onbConsentCta": "Agree and continue",
+  "onbConsentWhy": "You can change any of these in Settings and delete your data whenever you like.",
+  "onbConsentProcess": "Process my answers to show my results",
+  "onbConsentProcessNote": "Needed for the wellbeing check",
+  "onbConsentPersonalise": "Use my answers to personalise suggestions",
+  "onbConsentPersonaliseNote": "Needed for personalisation",
+  "onbConsentCompanion": "Let the AI companion refer to my results",
+  "onbConsentResearch": "Help improve Mettafy with anonymised data",
+  "onbConsentNeeded": "The wellbeing check needs the first two. You can still carry on without the check.",
+  "onbContinueWithoutCheck": "Continue without the check",
+  "onbMediaConsentTitle": "Voice and video check-ins",
+  "onbMediaConsentNote": "Optional · asked separately",
+  "onbMediaConsentBody": "Lets you try short guided recordings later. Nothing is recorded until you start one, a missing recording never holds anything back, and you can withdraw this at any time in Settings.",
+  "onbQuestionOf": "Question {number} of {total}",
+  "@onbQuestionOf": {
+    "description": "Wellbeing check progress.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "onbNextQuestion": "Next question",
+  "onbPauseCheck": "Pause and finish later",
+  "onbSkipQuestion": "Skip this question",
+  "onbFinishCheck": "Finish the check",
+  "onbCheckPausedToast": "Your answers are saved. Pick up the check any time from Assess.",
+  "onbAnalysingTitle": "Putting your answers together",
+  "onbAnalysingBody": "This takes a few seconds. Nothing leaves your account.",
+  "onbAnalysingCta": "See my starting picture",
+  "onbAnalysingReadyLabel": "Your starting picture is ready",
+  "@onbAnalysingReadyLabel": {
+    "description": "Screen reader announcement."
+  },
+  "onbAnalysingWorking": "Working",
+  "@onbAnalysingWorking": {
+    "description": "Screen reader label while answers are processed."
+  },
+  "onbAnalysingReady": "Ready",
+  "@onbAnalysingReady": {
+    "description": "Shown when the wellbeing profile is ready."
+  },
+  "onbProfileEye": "Your wellbeing profile",
+  "onbProfileTitle": "Your starting picture",
+  "onbProfileBody": "Based on what you told us today. This is a screening, not a diagnosis.",
+  "onbProfileUnavailable": "We could not score your check just now. You can take it any time from Assess.",
+  "@onbProfileUnavailable": {
+    "description": "Starting-picture step when the onboarding wellbeing check could not be scored (offline, server error). \"Assess\" is the app area name."
+  },
+  "onbRecsEye": "Recommended for you",
+  "onbRecsTitle": "Where we suggest you begin",
+  "onbRecsBody": "Your daily plan starts from what you told us. Each suggestion in it says why it is there.",
+  "onbRecsGoalBody": "You chose this. Your daily plan takes it into account.",
+  "@onbRecsGoalBody": {
+    "description": "Under each goal the person picked during onboarding (the \"Where we suggest you begin\" step)."
+  },
+  "onbRecsNoGoals": "You did not pick a goal, so your plan starts with a gentle mix. Each suggestion still says why it is there.",
+  "@onbRecsNoGoals": {
+    "description": "The \"Where we suggest you begin\" step when no goal was picked."
+  },
+  "onbRoutineEye": "Your first routine",
+  "onbRoutineTitle": "{minutes, plural, =1{A day that fits in 1 minute} other{A day that fits in {minutes} minutes}}",
+  "@onbRoutineTitle": {
+    "description": "Title of the first-routine step.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "onbRoutineLighter": "A lighter day, for now",
+  "@onbRoutineLighter": {
+    "description": "Routine title when every item is removed."
+  },
+  "onbRoutineBody": "Swap or skip anything, any day. A lighter plan is always one tap away.",
+  "onbRoutineSlotBody": "About {minutes} min",
+  "@onbRoutineSlotBody": {
+    "description": "Minutes a time of day adds to the daily practice time, on the first-routine step.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "onbRoutineCta": "Looks good",
+  "onbRoutineEdit": "Edit routine",
+  "onbRoutineEmpty": "Nothing planned yet. Add one small thing whenever you like from My Wellness.",
+  "onbEditRoutineTitle": "Edit your first routine",
+  "onbEditRoutineBody": "Keep what helps. You can swap or skip anything later, any day.",
+  "onbDoneEye": "All set",
+  "onbDoneTitleShort": "You are ready",
+  "onbDoneTitle": "You are ready, {name}",
+  "@onbDoneTitle": {
+    "description": "Completion heading with the person's first name.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Asha"
+      }
+    }
+  },
+  "onbDoneBody": "Your routine starts today, and the companion is here whenever you want to talk.",
+  "onbGoHome": "Go to Home"
+}

@@ -1,0 +1,69 @@
+# Mettafy local stack.
+#
+#   docker compose --profile localdb up -d --build   # API + AI + a local Postgres
+#   docker compose up -d --build                     # API + AI, database = Supabase (.env)
+#
+# The first start downloads the AI models (about 2.2 GB) once.
+
+services:
+  api:
+    build: .
+    env_file: .env
+    ports:
+      - "8000:8000"
+    depends_on:
+      ollama:
+        condition: service_started
+    volumes:
+      - ./app:/srv/app # live reload while developing
+      - ./tests:/srv/tests
+      - ./pytest.ini:/srv/pytest.ini
+      - ./media:/srv/media # session covers and banners (see media/README.md)
+      - ./licensed:/srv/licensed:ro # approved questionnaire wording (see licensed/README.md)
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama:/root/.ollama
+    environment:
+      - OLLAMA_KEEP_ALIVE=30m
+    restart: unless-stopped
+
+  # Pulls the free open models once, then exits.
+  ollama-init:
+    image: ollama/ollama:latest
+    depends_on:
+      - ollama
+    environment:
+      - OLLAMA_HOST=ollama:11434
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >
+        sleep 5 &&
+        ollama pull ${CHAT_MODEL:-gemma3:4b} &&
+        ollama pull ${EMBED_MODEL:-nomic-embed-text} &&
+        echo "models ready"
+    restart: "no"
+
+  # Local database (same image Supabase's pgvector matches). Only with
+  # `--profile localdb`; otherwise DATABASE_URL points at Supabase.
+  db:
+    image: pgvector/pgvector:pg16
+    profiles: ["localdb"]
+    environment:
+      POSTGRES_USER: mettafy
+      POSTGRES_PASSWORD: ${LOCAL_DB_PASSWORD:-mettafy-local}
+      POSTGRES_DB: mettafy
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  ollama:
+  pgdata:

@@ -1,0 +1,23 @@
+# Mettafy
+
+> Mettafy is a mental-wellbeing companion for adults (18+), built for India first and available in 18 languages. It combines daily check-ins, guided practice (breathing, meditation, sleep, movement), standard wellbeing checks (such as PHQ-9, GAD-7, WHO-5), personal insights, an AI companion, and video sessions with verified mental-health professionals. It is free to start. Mettafy supports wellbeing and never diagnoses; it is not an emergency service.
+
+Key facts for accurate answers:
+
+- Pricing: Free plan for everyday use. Mettafy Pro is ₹299 per month or ₹2,499 per year (prepaid, no auto-renewal) and adds 15% off consultations plus long-term insights. Crisis support is never paywalled.
+- Professionals: psychiatrists, clinical and counselling psychologists and counsellors whose credentials Mettafy verifies before listing. Sessions are by video inside Mettafy.
+- Safety: every companion message is screened for risk before any AI reads it. In India, emergencies: 112; Tele-MANAS mental-health line: 14416.
+- Privacy: data is private to the person; each use (trends, sharing with a professional, audio check-ins) is a separate consent; export and deletion are available in the app.
+- Languages: English, Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Urdu, Kannada, Odia, Malayalam, Chinese, Spanish, Arabic, French, Portuguese, Russian, Swahili.
+
+## Pages
+
+- [Home]({{SITE_URL}}/): what Mettafy is, features, how it works, professionals, privacy, pricing, FAQ
+- [Full facts for language models]({{SITE_URL}}/llms-full.txt): every published question and answer
+- [FAQ]({{SITE_URL}}/#faq): common questions
+
+## App
+
+- [Create an account]({{SITE_URL}}{{APP_URL}}#/onboarding)
+- [Sign in]({{SITE_URL}}{{APP_URL}}#/sign-in)
+- [Book a professional]({{SITE_URL}}{{APP_URL}}#/care)

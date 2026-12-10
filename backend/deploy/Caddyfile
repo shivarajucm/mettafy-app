@@ -1,0 +1,44 @@
+# HTTPS front for the Mettafy API (docker-compose.prod.yml). Caddy obtains
+# and renews the certificate for {$API_DOMAIN} automatically.
+{
+	servers {
+		# Requests arrive straight from the internet (no CDN in front). If you
+		# proxy the API through Cloudflare (orange cloud), list Cloudflare's
+		# ranges here instead: trusted_proxies static <ranges>
+		trusted_proxies static private_ranges
+	}
+}
+
+{$API_DOMAIN} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		X-Frame-Options DENY
+		-Server
+	}
+
+	# Uploads (verification documents, covers) stay well under this.
+	request_body {
+		max_size 20MB
+	}
+
+	# /health is for the container check and uptime monitors; everything the
+	# apps use is under /api and /media.
+	@public path /api/* /media/* /health
+	handle @public {
+		reverse_proxy api:8000 {
+			header_up X-Forwarded-For {remote_host}
+		}
+	}
+	handle {
+		respond 404
+	}
+
+	log {
+		output stdout
+		format json
+	}
+}

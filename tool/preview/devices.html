@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mettafy · device preview</title>
+<style>
+  body{margin:0;background:#ECEEF6;font:500 13px/18px Inter,system-ui,sans-serif;color:#171A2B}
+  .row{display:flex;gap:48px;padding:32px;align-items:flex-start;flex-wrap:wrap}
+  .col{display:flex;flex-direction:column;gap:12px}
+  iframe{border:0;border-radius:40px;background:#fff;box-shadow:0 2px 6px rgba(23,26,43,.06),0 24px 56px rgba(55,48,163,.16)}
+  .tab iframe{border-radius:24px}
+</style>
+</head>
+<body>
+<!-- Design-review harness: open /devices.html?r=/home on the local web build.
+     Shows the same route at phone and tablet sizes side by side. -->
+<div class="row" id="row"></div>
+<script>
+  const p = new URLSearchParams(location.search);
+  const routes = (p.get('r') || '/home').split(',');
+  const sizes = (p.get('s') || '390x844').split(',');
+  const row = document.getElementById('row');
+  for (const r of routes) for (const s of sizes) {
+    const [w, h] = s.split('x').map(Number);
+    const col = document.createElement('div');
+    col.className = 'col' + (w > 600 ? ' tab' : '');
+    col.innerHTML = `<span>${r} · ${w}×${h}</span>`;
+    const f = document.createElement('iframe');
+    f.width = w; f.height = h; f.src = 'index.html#' + r;
+    col.appendChild(f); row.appendChild(col);
+  }
+</script>
+</body>
+</html>
