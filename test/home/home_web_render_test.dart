@@ -228,6 +228,15 @@ Future<void> _shoot(
   });
 }
 
+const _tomorrow = ProgrammeToday(
+  programme: 'calm-mind-10',
+  programmeTitle: 'Calm mind',
+  day: 4,
+  ofDays: 10,
+  title: 'The 5-4-3-2-1 senses walk',
+  intro: '',
+  label: 'Day 4 of 10',
+);
 const _sky = CareSky(moments: 42, next: 50);
 const _pattern = PatternProgress(days: 9, needed: 14, ready: false);
 const _note = TomorrowNote();
@@ -316,6 +325,7 @@ void main() {
         sky: _sky,
         pattern: _pattern,
         note: _note,
+        tomorrow: _tomorrow,
       ),
     );
   });
@@ -333,6 +343,7 @@ void main() {
         sky: _sky,
         pattern: _pattern,
         note: _note,
+        tomorrow: _tomorrow,
       ),
     );
   });

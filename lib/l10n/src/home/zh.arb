@@ -253,5 +253,7 @@
   "homeCompany": "过去一小时里，有 {count} 人和 Mettafy 一起度过了平静的片刻",
   "homeWeekMoodDays": "你打卡那几天的心情",
   "homeWeekDayMood": "{day}：{mood}",
-  "homeWeekNoCheckIn": "当天无记录"
+  "homeWeekNoCheckIn": "当天无记录",
+  "homeTomorrowEyebrow": "明天 · {day}",
+  "homeTomorrowWaits": "它会一直在这里，等你准备好。"
 }

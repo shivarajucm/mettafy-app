@@ -253,5 +253,7 @@
   "homeCompany": "{count} personas se tomaron un momento de calma con Mettafy en la última hora",
   "homeWeekMoodDays": "Ánimo en los días que hiciste tu registro",
   "homeWeekDayMood": "{day}: {mood}",
-  "homeWeekNoCheckIn": "sin registro"
+  "homeWeekNoCheckIn": "sin registro",
+  "homeTomorrowEyebrow": "Mañana · {day}",
+  "homeTomorrowWaits": "Estará aquí cuando llegue tu momento."
 }

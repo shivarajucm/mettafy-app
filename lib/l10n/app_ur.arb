@@ -1722,6 +1722,8 @@
   "homeWeekMoodDays": "جن دنوں آپ نے چیک اِن کیا، ان کا موڈ",
   "homeWeekDayMood": "{day}: {mood}",
   "homeWeekNoCheckIn": "کوئی چیک اِن نہیں",
+  "homeTomorrowEyebrow": "کل · {day}",
+  "homeTomorrowWaits": "جب بھی آپ تیار ہوں، یہ یہیں ہوگا۔",
   "insRangeWeek": "ہفتہ",
   "insRangeMonth": "مہینہ",
   "insRangeQuarter": "3 مہینے",

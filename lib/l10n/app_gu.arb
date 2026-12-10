@@ -1722,6 +1722,8 @@
   "homeWeekMoodDays": "તમે ચેક-ઇન કર્યું એ દિવસોનો મૂડ",
   "homeWeekDayMood": "{day}: {mood}",
   "homeWeekNoCheckIn": "ચેક-ઇન નથી",
+  "homeTomorrowEyebrow": "આવતીકાલે · {day}",
+  "homeTomorrowWaits": "તમે તૈયાર હો ત્યારે આ અહીં જ હશે.",
   "insRangeWeek": "અઠવાડિયું",
   "insRangeMonth": "મહિનો",
   "insRangeQuarter": "3 મહિના",

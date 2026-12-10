@@ -253,5 +253,7 @@
   "homeCompany": "Watu {count} walichukua muda wa utulivu na Mettafy katika saa iliyopita",
   "homeWeekMoodDays": "Hali katika siku ulizojiangalia",
   "homeWeekDayMood": "{day}: {mood}",
-  "homeWeekNoCheckIn": "hakuna kujiangalia"
+  "homeWeekNoCheckIn": "hakuna kujiangalia",
+  "homeTomorrowEyebrow": "Kesho · {day}",
+  "homeTomorrowWaits": "Itakuwa hapa wakati wowote utakapokuwa tayari."
 }

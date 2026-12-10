@@ -6370,6 +6370,14 @@ class L10nMr extends L10n {
   String get homeWeekNoCheckIn => 'चेक-इन नाही';
 
   @override
+  String homeTomorrowEyebrow(String day) {
+    return 'उद्या · $day';
+  }
+
+  @override
+  String get homeTomorrowWaits => 'तुम्ही तयार असाल तेव्हा हे इथेच असेल.';
+
+  @override
   String get insRangeWeek => 'आठवडा';
 
   @override

@@ -1722,6 +1722,8 @@
   "homeWeekMoodDays": "Ánimo en los días que hiciste tu registro",
   "homeWeekDayMood": "{day}: {mood}",
   "homeWeekNoCheckIn": "sin registro",
+  "homeTomorrowEyebrow": "Mañana · {day}",
+  "homeTomorrowWaits": "Estará aquí cuando llegue tu momento.",
   "insRangeWeek": "Semana",
   "insRangeMonth": "Mes",
   "insRangeQuarter": "3 meses",

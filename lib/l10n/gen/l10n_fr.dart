@@ -6455,6 +6455,14 @@ class L10nFr extends L10n {
   String get homeWeekNoCheckIn => 'pas de bilan';
 
   @override
+  String homeTomorrowEyebrow(String day) {
+    return 'Demain · $day';
+  }
+
+  @override
+  String get homeTomorrowWaits => 'Ce sera là quand le moment te conviendra.';
+
+  @override
   String get insRangeWeek => 'Semaine';
 
   @override

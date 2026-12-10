@@ -6361,6 +6361,14 @@ class L10nGu extends L10n {
   String get homeWeekNoCheckIn => 'ચેક-ઇન નથી';
 
   @override
+  String homeTomorrowEyebrow(String day) {
+    return 'આવતીકાલે · $day';
+  }
+
+  @override
+  String get homeTomorrowWaits => 'તમે તૈયાર હો ત્યારે આ અહીં જ હશે.';
+
+  @override
   String get insRangeWeek => 'અઠવાડિયું';
 
   @override

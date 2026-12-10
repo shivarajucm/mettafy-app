@@ -341,6 +341,20 @@ def today_card(p: P.Programme, e: Enrolment, today: date, lang: str) -> dict | N
             "intro": d.intro, "activity": d.activity, "label": t("engage.programme.day", lang, n=n, total=p.length)}
 
 
+def tomorrow_card(p: P.Programme, e: Enrolment, today: date, lang: str) -> dict | None:
+    """After today's programme day is done: a quiet look at the next one.
+    It waits for the person; nothing is lost if they don't come."""
+    done = e.done or []
+    if not any(d.get("on") == today.isoformat() for d in done):
+        return None
+    n = next((n for n in range(1, p.length + 1) if n not in {d["day"] for d in done}), None)
+    if n is None:
+        return None
+    d = p.days[n - 1]
+    return {"programme": p.id, "programme_title": p.title, "day": n, "of_days": p.length, "title": d.title,
+            "intro": d.intro, "activity": d.activity, "label": t("engage.programme.day", lang, n=n, total=p.length)}
+
+
 async def complete_day(db: AsyncSession, user: User, e: Enrolment, n: int, today: date) -> Enrolment:
     p = P.get(e.programme)
     done = list(e.done or [])
@@ -452,6 +466,7 @@ async def home(db: AsyncSession, user: User, today: date | None = None) -> dict:
         "recap": await recap(db, user, today, lang, trends=trends),
         "companion": await companion_prompt(db, user, lang),
         "programme": today_card(p, e, today, lang) if p and P.offered(p) else None,
+        "tomorrow": tomorrow_card(p, e, today, lang) if p and P.offered(p) else None,
         "sky": sky(f),
         "pattern": await pattern(db, user, trends=trends),
         "note": note(user, today),

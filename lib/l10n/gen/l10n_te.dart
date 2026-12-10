@@ -6395,6 +6395,15 @@ class L10nTe extends L10n {
   String get homeWeekNoCheckIn => 'చెక్-ఇన్ లేదు';
 
   @override
+  String homeTomorrowEyebrow(String day) {
+    return 'రేపు · $day';
+  }
+
+  @override
+  String get homeTomorrowWaits =>
+      'మీరు సిద్ధంగా ఉన్నప్పుడు ఇది ఇక్కడే ఉంటుంది.';
+
+  @override
   String get insRangeWeek => 'వారం';
 
   @override

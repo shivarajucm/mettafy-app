@@ -253,5 +253,7 @@
   "homeCompany": "За последний час людей, нашедших спокойную минуту с Mettafy: {count}",
   "homeWeekMoodDays": "Настроение в дни отметок",
   "homeWeekDayMood": "{day}: {mood}",
-  "homeWeekNoCheckIn": "без отметки"
+  "homeWeekNoCheckIn": "без отметки",
+  "homeTomorrowEyebrow": "Завтра · {day}",
+  "homeTomorrowWaits": "Это будет здесь, когда вам будет удобно."
 }

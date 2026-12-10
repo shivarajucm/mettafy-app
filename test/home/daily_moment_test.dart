@@ -41,7 +41,12 @@ ProviderContainer _container(MoodTier tier, List<RoutineItem> routine) {
     overrides: [
       moodTierProvider.overrideWithValue(tier),
       todayRoutineProvider.overrideWith(() => _Routine(routine)),
-      wellnessCatalogProvider.overrideWithValue([_walk, _yoga, _breath, _gratitude]),
+      wellnessCatalogProvider.overrideWithValue([
+        _walk,
+        _yoga,
+        _breath,
+        _gratitude,
+      ]),
       suppressedActivitiesProvider.overrideWithValue(const {}),
     ],
   );
@@ -92,6 +97,15 @@ void main() {
         'saved_for_tomorrow': true,
       },
       'company': {'count': 1240},
+      'tomorrow': {
+        'programme': 'calm-mind-10',
+        'programme_title': 'Calm mind',
+        'day': 4,
+        'of_days': 10,
+        'title': 'The senses walk',
+        'intro': '5-4-3-2-1.',
+        'label': 'Day 4 of 10',
+      },
     });
     expect(h.sky?.moments, 42);
     expect(h.sky?.next, 50);
@@ -99,6 +113,9 @@ void main() {
     expect(h.note?.hasRead, isTrue);
     expect(h.note?.savedForTomorrow, isTrue);
     expect(h.company, 1240);
+    expect(h.tomorrow?.day, 4);
+    expect(h.tomorrow?.label, 'Day 4 of 10');
+    expect(h.programme, isNull);
 
     final empty = EngageHome.fromJson({
       'pattern': null,
@@ -108,6 +125,7 @@ void main() {
     expect(empty.pattern, isNull);
     expect(empty.note?.hasRead, isFalse);
     expect(empty.company, isNull);
+    expect(empty.tomorrow, isNull);
   });
 
   test('the new Home wording never uses streaks, guilt or loss', () {
@@ -118,12 +136,12 @@ void main() {
     final prefixes = RegExp(
       r'^(homeSky|homeMoment|homeFollow|homePattern|homeThought|homeNote|'
       r'homeTomorrowNote|homeRhythm|homeCompany|homeWeek|homeMoodReply|'
-      r'homeSupportStrip|wellFeel|wellNewStar)',
+      r'homeSupportStrip|homeTomorrow|wellFeel|wellNewStar)',
     );
     for (final area in ['home', 'wellness']) {
-      final j = jsonDecode(
-        File('lib/l10n/src/$area/en.arb').readAsStringSync(),
-      ) as Map<String, dynamic>;
+      final j =
+          jsonDecode(File('lib/l10n/src/$area/en.arb').readAsStringSync())
+              as Map<String, dynamic>;
       for (final e in j.entries) {
         if (!prefixes.hasMatch(e.key)) continue;
         expect(banned.hasMatch(e.value as String), isFalse, reason: e.key);

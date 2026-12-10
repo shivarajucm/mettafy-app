@@ -95,11 +95,9 @@ class HomeMobile extends ConsumerWidget {
                 const PatternCard(gap: 16),
                 const TomorrowNoteCard(gap: 16),
                 const ThoughtCard(gap: 16),
+                const TomorrowProgrammeCard(gap: 16),
                 const RhythmCard(gap: 16),
-                if (lead == HomeLead.returning) ...[
-                  gap,
-                  const WeekHeroCard(),
-                ],
+                if (lead == HomeLead.returning) ...[gap, const WeekHeroCard()],
                 gap,
                 const QuickActionsGrid(),
               ],

@@ -1722,6 +1722,8 @@
   "homeWeekMoodDays": "ನೀವು ಚೆಕ್-ಇನ್ ಮಾಡಿದ ದಿನಗಳ ಮನಸ್ಥಿತಿ",
   "homeWeekDayMood": "{day}: {mood}",
   "homeWeekNoCheckIn": "ಚೆಕ್-ಇನ್ ಇಲ್ಲ",
+  "homeTomorrowEyebrow": "ನಾಳೆ · {day}",
+  "homeTomorrowWaits": "ನೀವು ಸಿದ್ಧರಾದಾಗ ಇದು ಇಲ್ಲೇ ಇರುತ್ತದೆ.",
   "insRangeWeek": "ವಾರ",
   "insRangeMonth": "ತಿಂಗಳು",
   "insRangeQuarter": "3 ತಿಂಗಳು",

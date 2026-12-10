@@ -1722,6 +1722,8 @@
   "homeWeekMoodDays": "നിങ്ങൾ ചെക്ക്-ഇൻ ചെയ്ത ദിവസങ്ങളിലെ മൂഡ്",
   "homeWeekDayMood": "{day}: {mood}",
   "homeWeekNoCheckIn": "ചെക്ക്-ഇൻ ഇല്ല",
+  "homeTomorrowEyebrow": "നാളെ · {day}",
+  "homeTomorrowWaits": "നിങ്ങൾ തയ്യാറാകുമ്പോൾ ഇത് ഇവിടെത്തന്നെ ഉണ്ടാകും.",
   "insRangeWeek": "ആഴ്ച",
   "insRangeMonth": "മാസം",
   "insRangeQuarter": "3 മാസം",

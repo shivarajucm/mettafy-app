@@ -1722,6 +1722,8 @@
   "homeWeekMoodDays": "Настроение в дни отметок",
   "homeWeekDayMood": "{day}: {mood}",
   "homeWeekNoCheckIn": "без отметки",
+  "homeTomorrowEyebrow": "Завтра · {day}",
+  "homeTomorrowWaits": "Это будет здесь, когда вам будет удобно.",
   "insRangeWeek": "Неделя",
   "insRangeMonth": "Месяц",
   "insRangeQuarter": "3 месяца",

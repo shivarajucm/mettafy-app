@@ -6055,6 +6055,14 @@ class L10nZh extends L10n {
   String get homeWeekNoCheckIn => '当天无记录';
 
   @override
+  String homeTomorrowEyebrow(String day) {
+    return '明天 · $day';
+  }
+
+  @override
+  String get homeTomorrowWaits => '它会一直在这里，等你准备好。';
+
+  @override
   String get insRangeWeek => '周';
 
   @override

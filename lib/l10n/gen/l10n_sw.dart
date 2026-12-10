@@ -6393,6 +6393,15 @@ class L10nSw extends L10n {
   String get homeWeekNoCheckIn => 'hakuna kujiangalia';
 
   @override
+  String homeTomorrowEyebrow(String day) {
+    return 'Kesho · $day';
+  }
+
+  @override
+  String get homeTomorrowWaits =>
+      'Itakuwa hapa wakati wowote utakapokuwa tayari.';
+
+  @override
   String get insRangeWeek => 'Wiki';
 
   @override

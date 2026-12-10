@@ -6205,6 +6205,19 @@
   "@homeWeekNoCheckIn": {
     "description": "Screen reader text for a day without a check-in. Neutral, never 'missed'."
   },
+  "homeTomorrowEyebrow": "Tomorrow · {day}",
+  "@homeTomorrowEyebrow": {
+    "description": "Above the next programme day once today's is done. {day} is e.g. 'Day 4 of 7'.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "homeTomorrowWaits": "It will be here whenever you are ready.",
+  "@homeTomorrowWaits": {
+    "description": "Under the next programme day. Gentle: the day waits, nothing is missed."
+  },
   "insRangeWeek": "Week",
   "@insRangeWeek": {
     "description": "Range selector option."

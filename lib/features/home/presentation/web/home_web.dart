@@ -136,6 +136,7 @@ class HomeWeb extends ConsumerWidget {
                 ? <Widget>[]
                 : tiles([...attention, ...fillers]);
             final showPattern = patternShows(ref);
+            final asksRhythm = rhythmAsks(ref);
 
             final sections = <Widget>[
               header,
@@ -143,14 +144,26 @@ class HomeWeb extends ConsumerWidget {
               ...bands,
               ...topTiles,
               row([
-                (7, const TodayRoutineCard(web: true, featured: true)),
+                (
+                  7,
+                  TodayRoutineCard(
+                    web: true,
+                    featured: true,
+                    // Beside the times question the column is full, so
+                    // tomorrow's day closes the plan instead.
+                    footer: asksRhythm
+                        ? const TomorrowProgrammeCard(gap: 16)
+                        : null,
+                  ),
+                ),
                 (
                   5,
-                  const Column(
+                  Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Expanded(child: CompanionPromptCard()),
-                      RhythmCard(gap: gap),
+                      const Expanded(child: CompanionPromptCard()),
+                      const RhythmCard(gap: gap),
+                      if (!asksRhythm) const TomorrowProgrammeCard(gap: gap),
                     ],
                   ),
                 ),
