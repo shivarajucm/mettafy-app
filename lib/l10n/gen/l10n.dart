@@ -12887,6 +12887,72 @@ abstract class L10n {
   /// **'Your plan'**
   String get onbChapterPlan;
 
+  /// Home setup card (setupCardTitle).
+  ///
+  /// In en, this message translates to:
+  /// **'Make Mettafy yours'**
+  String get setupCardTitle;
+
+  /// Home setup card (setupCardBody).
+  ///
+  /// In en, this message translates to:
+  /// **'Three short parts so your suggestions fit you. Do them in any order, whenever suits you.'**
+  String get setupCardBody;
+
+  /// Home setup card (setupAboutTime).
+  ///
+  /// In en, this message translates to:
+  /// **'About 2 minutes'**
+  String get setupAboutTime;
+
+  /// Home setup card (setupCheckTime).
+  ///
+  /// In en, this message translates to:
+  /// **'About 5 minutes'**
+  String get setupCheckTime;
+
+  /// Home setup card (setupRoutineTime).
+  ///
+  /// In en, this message translates to:
+  /// **'About 1 minute'**
+  String get setupRoutineTime;
+
+  /// Home setup card (setupProgress).
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} done'**
+  String setupProgress(int done, int total);
+
+  /// Home setup card (setupNotNow).
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get setupNotNow;
+
+  /// Home setup card (setupDoneTitle).
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re all set'**
+  String get setupDoneTitle;
+
+  /// Home setup card (setupDoneBody).
+  ///
+  /// In en, this message translates to:
+  /// **'Mettafy now fits what you told it. You can change any of it in Settings.'**
+  String get setupDoneBody;
+
+  /// Home setup card (setupGotIt).
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get setupGotIt;
+
+  /// Home setup card (setupSaved).
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. Your suggestions now use this.'**
+  String get setupSaved;
+
   /// Reminder time slot name
   ///
   /// In en, this message translates to:

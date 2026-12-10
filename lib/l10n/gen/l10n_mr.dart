@@ -7596,6 +7596,43 @@ class L10nMr extends L10n {
   String get onbChapterPlan => 'तुमची योजना';
 
   @override
+  String get setupCardTitle => 'Mettafy ला आपलेसे करा';
+
+  @override
+  String get setupCardBody =>
+      'तीन छोटे भाग, जेणेकरून सूचना तुमच्यासाठी योग्य असतील. कोणत्याही क्रमाने, सोयीनुसार करा.';
+
+  @override
+  String get setupAboutTime => 'सुमारे 2 मिनिटे';
+
+  @override
+  String get setupCheckTime => 'सुमारे 5 मिनिटे';
+
+  @override
+  String get setupRoutineTime => 'सुमारे 1 मिनिट';
+
+  @override
+  String setupProgress(int done, int total) {
+    return '$total पैकी $done पूर्ण';
+  }
+
+  @override
+  String get setupNotNow => 'आता नाही';
+
+  @override
+  String get setupDoneTitle => 'सर्व तयार आहे';
+
+  @override
+  String get setupDoneBody =>
+      'Mettafy आता तुम्ही सांगितल्याप्रमाणे आहे. सेटिंग्जमध्ये कधीही बदलू शकता.';
+
+  @override
+  String get setupGotIt => 'ठीक आहे';
+
+  @override
+  String get setupSaved => 'जतन केले. तुमच्या सूचना आता हे वापरतात.';
+
+  @override
   String get profSlotMorning => 'सकाळ';
 
   @override

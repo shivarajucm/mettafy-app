@@ -381,5 +381,57 @@
   "onbChapterPlan": "Your plan",
   "@onbChapterPlan": {
     "description": "Onboarding progress chapter name (one of four)."
+  },
+  "setupCardTitle": "Make Mettafy yours",
+  "@setupCardTitle": {
+    "description": "Home setup card (setupCardTitle)."
+  },
+  "setupCardBody": "Three short parts so your suggestions fit you. Do them in any order, whenever suits you.",
+  "@setupCardBody": {
+    "description": "Home setup card (setupCardBody)."
+  },
+  "setupAboutTime": "About 2 minutes",
+  "@setupAboutTime": {
+    "description": "Home setup card (setupAboutTime)."
+  },
+  "setupCheckTime": "About 5 minutes",
+  "@setupCheckTime": {
+    "description": "Home setup card (setupCheckTime)."
+  },
+  "setupRoutineTime": "About 1 minute",
+  "@setupRoutineTime": {
+    "description": "Home setup card (setupRoutineTime)."
+  },
+  "setupProgress": "{done} of {total} done",
+  "@setupProgress": {
+    "description": "Home setup card (setupProgress).",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "setupNotNow": "Not now",
+  "@setupNotNow": {
+    "description": "Home setup card (setupNotNow)."
+  },
+  "setupDoneTitle": "You're all set",
+  "@setupDoneTitle": {
+    "description": "Home setup card (setupDoneTitle)."
+  },
+  "setupDoneBody": "Mettafy now fits what you told it. You can change any of it in Settings.",
+  "@setupDoneBody": {
+    "description": "Home setup card (setupDoneBody)."
+  },
+  "setupGotIt": "Got it",
+  "@setupGotIt": {
+    "description": "Home setup card (setupGotIt)."
+  },
+  "setupSaved": "Saved. Your suggestions now use this.",
+  "@setupSaved": {
+    "description": "Home setup card (setupSaved)."
   }
 }

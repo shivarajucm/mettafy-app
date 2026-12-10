@@ -235,5 +235,16 @@
   "onbChapterAccount": "Akaunti",
   "onbChapterAboutYou": "Kukuhusu",
   "onbChapterCheck": "Tathmini",
-  "onbChapterPlan": "Mpango wako"
+  "onbChapterPlan": "Mpango wako",
+  "setupCardTitle": "Fanya Mettafy iwe yako",
+  "setupCardBody": "Sehemu tatu fupi ili mapendekezo yakufae. Kwa mpangilio wowote, wakati unaokufaa.",
+  "setupAboutTime": "Takriban dakika 2",
+  "setupCheckTime": "Takriban dakika 5",
+  "setupRoutineTime": "Takriban dakika 1",
+  "setupProgress": "{done} kati ya {total} zimekamilika",
+  "setupNotNow": "Si sasa",
+  "setupDoneTitle": "Kila kitu kiko tayari",
+  "setupDoneBody": "Mettafy sasa inaendana na ulichoieleza. Unaweza kubadilisha chochote kwenye Mipangilio.",
+  "setupGotIt": "Sawa",
+  "setupSaved": "Imehifadhiwa. Mapendekezo yako sasa yanatumia hili."
 }

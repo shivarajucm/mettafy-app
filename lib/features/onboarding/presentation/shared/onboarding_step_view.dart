@@ -34,7 +34,9 @@ class OnboardingStepView extends ConsumerWidget {
     final l = context.l10n;
 
     void back() {
-      if (!n.back()) context.go(Routes.welcome);
+      if (!n.back()) {
+        context.go(st.part == null ? Routes.welcome : Routes.home);
+      }
     }
 
     if (st.underage) return _Underage(onBack: back);
@@ -44,12 +46,13 @@ class OnboardingStepView extends ConsumerWidget {
     Object key = st.step;
     var within = 0.0;
 
+    final lastOfPart = st.part?.last == st.step;
     Widget cta({
       String? label,
       VoidCallback? onPressed,
       bool loading = false,
     }) => StepCta(
-      label: label ?? def.cta,
+      label: label ?? (lastOfPart ? l.onbDone : def.cta),
       loading: loading,
       onPressed: onPressed ?? n.next,
     );
@@ -89,6 +92,26 @@ class OnboardingStepView extends ConsumerWidget {
           ..add(cta(loading: st.busy, onPressed: n.createAccount))
           ..add(alt(l.onbHaveAccount, () => context.go(Routes.signIn)));
 
+      // ── Get started · 18 or over? (before any account exists) ──────────
+      case OnboardingSteps.age:
+        children
+          ..add(heading())
+          ..add(_options(st, n, def));
+        if (st.accountError != null) {
+          children.add(
+            Semantics(
+              liveRegion: true,
+              child: MfErrorBanner(
+                title: l.onbAccountErrorTitle,
+                body: st.accountError!,
+                icon: Symbols.error,
+              ),
+            ),
+          );
+        }
+        children.add(const Center(child: _LanguageSwitch()));
+        footer.add(cta(loading: st.busy));
+
       // ── 05 Language + comfort and access ───────────────────────────────
       case OnboardingSteps.language:
         children
@@ -120,7 +143,7 @@ class OnboardingStepView extends ConsumerWidget {
             Text(
               l.onbConsentNeeded,
               textAlign: TextAlign.center,
-              style: context.type.caption.copyWith(color: MfColors.dark.tx2),
+              style: context.type.caption.copyWith(color: MfColors.light.tx2),
             ),
           );
           footer.add(
@@ -324,8 +347,7 @@ class OnboardingStepView extends ConsumerWidget {
     }
 
     return OnboardingFrame(
-      step: st.step,
-      within: within,
+      progress: _progress(context, st, within),
       orb:
           st.step != OnboardingSteps.analysing &&
           st.step != OnboardingSteps.done,
@@ -334,6 +356,33 @@ class OnboardingStepView extends ConsumerWidget {
       contentKey: key,
       footer: footer,
       children: children,
+    );
+  }
+
+  /// Get started (age, account) or the open Home setup part.
+  static FlowProgress _progress(
+    BuildContext context,
+    OnboardingState st,
+    double within,
+  ) {
+    final l = context.l10n;
+    final part = st.part;
+    if (part == null) {
+      return FlowProgress(
+        label: l.onbChapterAccount,
+        steps: 2,
+        at: st.step == OnboardingSteps.account ? 1 : 0,
+      );
+    }
+    return FlowProgress(
+      label: switch (part) {
+        SetupPart.about => l.onbChapterAboutYou,
+        SetupPart.check => l.onbChapterCheck,
+        SetupPart.routine => l.onbChapterPlan,
+      },
+      steps: part.last - part.first + 1,
+      at: (st.step - part.first).clamp(0, part.last - part.first),
+      within: st.step == OnboardingSteps.question ? within : 0,
     );
   }
 
@@ -609,7 +658,7 @@ class _Underage extends ConsumerWidget {
     final n = ref.read(onboardingProvider.notifier);
     final l = context.l10n;
     return OnboardingFrame(
-      step: OnboardingSteps.age,
+      progress: FlowProgress(label: l.onbChapterAccount, steps: 2, at: 0),
       orb: false,
       onBack: onBack,
       contentKey: 'underage',
@@ -652,6 +701,51 @@ class _Underage extends ConsumerWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// Get started · the language, in its own name, as a small pill. Opens the
+/// full list in a sheet; the app switches straight away.
+class _LanguageSwitch extends ConsumerWidget {
+  const _LanguageSwitch();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final lang = ref.watch(languageProvider);
+    final c = context.mf;
+    return MfPressable(
+      semanticLabel: '${context.l10n.onbLanguageEye}: ${lang.native}',
+      borderRadius: BorderRadius.circular(999),
+      onTap: () => showMfSheet<void>(
+        context,
+        title: context.l10n.onbLanguageTitle,
+        scrollable: true,
+        builder: (_) => const MfLanguageList(),
+      ),
+      builder: (context, s, child) => AnimatedContainer(
+        duration: MfMotion.micro,
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(999),
+          color: Colors.white.withValues(alpha: s.hovered ? .95 : .7),
+          border: Border.all(
+            color: s.focused ? c.pri : c.bd,
+            width: s.focused ? 2 : 1,
+          ),
+        ),
+        child: child,
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          MfIcon(Symbols.translate, size: 18, color: c.pri),
+          const SizedBox(width: 8),
+          Text(lang.native, style: context.type.label.copyWith(color: c.tx)),
+          const SizedBox(width: 4),
+          MfIcon(Symbols.expand_more, size: 18, color: c.tx2),
+        ],
+      ),
     );
   }
 }

@@ -32,12 +32,12 @@ class NightStage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final page = Theme(
-      data: mfNightTheme,
+      data: mfStageTheme,
       child: Material(type: MaterialType.transparency, child: child),
     );
     if (AuroraStage.of(context) != null) return page;
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light,
+      value: SystemUiOverlayStyle.dark,
       child: AuroraBackdrop(child: AuroraStage(child: page)),
     );
   }
@@ -50,8 +50,7 @@ class NightStage extends StatelessWidget {
 class OnboardingFrame extends StatefulWidget {
   const OnboardingFrame({
     super.key,
-    this.step,
-    this.within = 0,
+    this.progress,
     this.title,
     this.onBack,
     this.onSkip,
@@ -65,11 +64,8 @@ class OnboardingFrame extends StatefulWidget {
   /// orb on the story side). Off for pages with their own orb.
   final bool orb;
 
-  /// Board step number. Null hides the progress (sign-in).
-  final int? step;
-
-  /// 0–1 progress inside the step (the questions of the check).
-  final double within;
+  /// Null hides the progress (sign-in) and shows [title] instead.
+  final FlowProgress? progress;
 
   /// Shown in the top bar when there is no step progress.
   final String? title;
@@ -101,10 +97,15 @@ class _OnboardingFrameState extends State<OnboardingFrame> {
   Widget _page(BuildContext context) {
     final l = context.l10n;
     final card = AuroraStage.of(context)?.card ?? false;
-    final step = widget.step;
 
     final header = Padding(
-      padding: EdgeInsetsDirectional.fromSTEB(12, card ? 14 : 8, 12, 8),
+      // In the card the back button sits clear of the rounded corner.
+      padding: EdgeInsetsDirectional.fromSTEB(
+        card ? 20 : 12,
+        card ? 20 : 8,
+        card ? 20 : 12,
+        8,
+      ),
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 44),
         child: Row(
@@ -120,17 +121,17 @@ class _OnboardingFrameState extends State<OnboardingFrame> {
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 12),
-                child: step == null
-                    ? Semantics(
-                        header: true,
-                        child: Text(
-                          widget.title ?? '',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: context.type.section,
-                        ),
-                      )
-                    : ChapterProgress(step: step, within: widget.within),
+                child:
+                    widget.progress ??
+                    Semantics(
+                      header: true,
+                      child: Text(
+                        widget.title ?? '',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: context.type.section,
+                      ),
+                    ),
               ),
             ),
             if (widget.onSkip != null)
@@ -239,8 +240,8 @@ class _OnboardingFrameState extends State<OnboardingFrame> {
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
-                    MfColors.midnight.withValues(alpha: 0),
-                    MfColors.midnight.withValues(alpha: .55),
+                    const Color(0xFFF6F7FC).withValues(alpha: 0),
+                    const Color(0xFFF6F7FC).withValues(alpha: .85),
                   ],
                 ),
               ),
@@ -274,16 +275,16 @@ class _GlassIconButton extends StatelessWidget {
       height: 44,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: Colors.white.withValues(alpha: s.hovered ? .14 : .07),
+        color: Colors.white.withValues(alpha: s.hovered ? 1 : .75),
         border: Border.all(
-          color: s.focused ? Colors.white : Colors.white.withValues(alpha: .12),
+          color: s.focused ? const Color(0xFF5146E5) : const Color(0xFFE5E7F0),
           width: s.focused ? 2 : 1,
         ),
       ),
       alignment: Alignment.center,
       child: child,
     ),
-    child: MfIcon(icon, size: 22, color: Colors.white),
+    child: MfIcon(icon, size: 22, color: context.mf.tx),
   );
 }
 
@@ -328,7 +329,7 @@ class _ShakeOnChangeState extends State<ShakeOnChange>
     if (widget.trigger != null &&
         widget.trigger != old.trigger &&
         !context.reduceMotion) {
-      HapticFeedback.heavyImpact();
+      HapticFeedback.lightImpact();
       _c.forward(from: 0);
     }
   }
@@ -346,7 +347,7 @@ class _ShakeOnChangeState extends State<ShakeOnChange>
       final v = _c.value;
       final dx = v == 0 || v == 1
           ? 0.0
-          : 10 *
+          : 5 *
                 (1 - v) *
                 (v * 5 * 2 % 2 < 1 ? 1 : -1) *
                 ((v * 10 % 1) - .5).abs() *
@@ -394,9 +395,7 @@ class PasswordMeter extends StatelessWidget {
                 height: 4,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(2),
-                  color: i < s
-                      ? colors[s - 1]
-                      : Colors.white.withValues(alpha: .1),
+                  color: i < s ? colors[s - 1] : const Color(0xFFE5E7F0),
                   boxShadow: i < s
                       ? [
                           BoxShadow(
@@ -542,18 +541,22 @@ class GlassOption extends StatelessWidget {
                 ? auroraGradient
                 : LinearGradient(
                     colors: [
-                      Colors.white.withValues(
-                        alpha: s.focused ? .9 : (s.hovered ? .22 : .12),
-                      ),
-                      Colors.white.withValues(
-                        alpha: s.focused ? .9 : (s.hovered ? .14 : .06),
-                      ),
+                      s.focused
+                          ? const Color(0xFF5146E5)
+                          : s.hovered
+                          ? const Color(0xFFC9BBFF)
+                          : const Color(0xFFE5E7F0),
+                      s.focused
+                          ? const Color(0xFF5146E5)
+                          : s.hovered
+                          ? const Color(0xFFB9F0FB)
+                          : const Color(0xFFE5E7F0),
                     ],
                   ),
             boxShadow: selected
                 ? [
                     BoxShadow(
-                      color: const Color(0xFF8065EF).withValues(alpha: .35),
+                      color: const Color(0xFF8065EF).withValues(alpha: .18),
                       blurRadius: 22,
                       offset: const Offset(0, 6),
                     ),
@@ -565,10 +568,8 @@ class GlassOption extends StatelessWidget {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(16.5),
               color: selected
-                  ? const Color(0xFF1B1A3F)
-                  : const Color(
-                      0xFF121935,
-                    ).withValues(alpha: s.hovered ? .82 : .7),
+                  ? const Color(0xFFF4F1FF)
+                  : Colors.white.withValues(alpha: s.hovered ? .96 : .82),
             ),
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
             child: child,
@@ -584,16 +585,10 @@ class GlassOption extends StatelessWidget {
               height: 40,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(12),
-                color: selected
-                    ? Colors.white.withValues(alpha: .14)
-                    : c.pri.withValues(alpha: .12),
+                color: selected ? Colors.white : c.pri.withValues(alpha: .12),
               ),
               alignment: Alignment.center,
-              child: MfIcon(
-                icon!,
-                size: 22,
-                color: selected ? Colors.white : c.pri,
-              ),
+              child: MfIcon(icon!, size: 22, color: c.pri),
             ),
             const SizedBox(width: 12),
           ],
@@ -640,10 +635,7 @@ class StepMark extends StatelessWidget {
           borderRadius: BorderRadius.circular(round ? 12 : 8),
           border: on
               ? null
-              : Border.all(
-                  color: Colors.white.withValues(alpha: .28),
-                  width: 1.5,
-                ),
+              : Border.all(color: const Color(0xFFD5D9E8), width: 1.5),
         ),
         child: AnimatedScale(
           scale: on ? 1 : 0,
@@ -718,7 +710,7 @@ class WhyCard extends StatelessWidget {
     return GlassPanel(
       radius: 18,
       blur: 0,
-      fill: .09,
+      fill: .5,
       padding: const EdgeInsets.all(16),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,

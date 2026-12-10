@@ -97,13 +97,27 @@ class QuestionBody extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          instrument.stem.toUpperCase(),
-          style: context.type.eyebrow.copyWith(color: c.tx2),
-        ),
-        const SizedBox(height: 8),
+        // The entry question and the closing daily-life question stand on
+        // their own: the stem ("In the past month, have you…") doesn't lead
+        // into them. Approved wording is shown exactly as written.
+        if (!q.gate && !q.askIfAny && instrument.stem.isNotEmpty) ...[
+          Text(
+            instrument.wordingLoaded
+                ? instrument.stem
+                : instrument.stem.toUpperCase(),
+            style: instrument.wordingLoaded
+                ? context.type.bodySmall.copyWith(
+                    color: c.tx2,
+                    fontWeight: FontWeight.w600,
+                  )
+                : context.type.eyebrow.copyWith(color: c.tx2),
+          ),
+          const SizedBox(height: 8),
+        ],
         Semantics(header: true, child: Text(q.text, style: context.type.h2)),
-        if (q.topic != null) ...[
+        // Our plain-language topic stands in for licensed wording that isn't
+        // loaded; next to the approved question it would only repeat it.
+        if (q.topic != null && !instrument.wordingLoaded) ...[
           const SizedBox(height: 6),
           Text(
             l.assessQuestionAbout(q.topic!),

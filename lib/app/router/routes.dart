@@ -6,6 +6,9 @@ abstract final class Routes {
   static const welcome = '/welcome';
   static const signIn = '/sign-in';
   static const onboarding = '/onboarding';
+
+  /// A part of the Home setup card: about, check or routine.
+  static String setup(String part) => '/setup/$part';
   static const proSignIn = '/pro/sign-in';
   static const adminSignIn = '/admin/sign-in';
 

@@ -10,16 +10,67 @@ import '../../assessment/data/assessment_repository.dart'
 import '../../assessment/data/instrument_registry.dart';
 import '../../assessment/domain/assessment_models.dart';
 import 'onboarding_api.dart';
+import '../../../core/accessibility/a11y_prefs.dart';
 import '../../../core/flags/build_flags.dart';
 import 'onboarding_steps.dart';
 
-/// Everything the person has told us during onboarding. The account is
-/// created on step 2 (`/auth/register`); the answers are saved as the
-/// profile (`/me/onboarding`) and consents (`/consents`) when they finish.
+/// The parts of setting up that live on Home after "Get started" (age and
+/// account). Each runs a slice of the board steps and saves on its own.
+enum SetupPart {
+  about(OnboardingSteps.language, OnboardingSteps.preferences),
+  check(OnboardingSteps.assessIntro, OnboardingSteps.profile),
+  routine(OnboardingSteps.recommendations, OnboardingSteps.routine);
+
+  const SetupPart(this.first, this.last);
+  final int first, last;
+
+  bool holds(int step) => step >= first && step <= last;
+
+  static SetupPart? byName(String? name) =>
+      values.where((p) => p.name == name).firstOrNull;
+}
+
+/// How far a person has got with the Home setup card, from `profile.setup`.
+@immutable
+class SetupStatus {
+  const SetupStatus(this.parts, {this.acknowledged = false});
+
+  /// Part → 'done', 'paused' or 'deferred' (absent: not started).
+  final Map<String, String> parts;
+
+  /// The "You're all set" card was dismissed.
+  final bool acknowledged;
+
+  bool done(SetupPart p) => parts[p.name] == 'done';
+
+  factory SetupStatus.of(Map<String, dynamic> profile) {
+    final raw = profile['setup'];
+    if (raw is Map) {
+      return SetupStatus({
+        for (final e in raw.entries)
+          if (e.value is String) e.key.toString(): e.value as String,
+      }, acknowledged: raw['acknowledged'] == true);
+    }
+    // Finished the old all-in-one onboarding: nothing left to set up.
+    if (profile.containsKey('goals')) {
+      return SetupStatus({
+        for (final p in SetupPart.values) p.name: 'done',
+      }, acknowledged: true);
+    }
+    return const SetupStatus({});
+  }
+}
+
+/// Everything the person has told us. "Get started" asks age, then creates
+/// the account (`/auth/register`) and marks it ready (`/me/onboarding`).
+/// The rest is the [SetupPart]s, each saved with `PATCH /me` (and
+/// `/consents`) as it is finished.
 @immutable
 class OnboardingState {
   const OnboardingState({
-    this.step = OnboardingSteps.account,
+    this.step = OnboardingSteps.age,
+    this.part,
+    this.partEnded = false,
     this.firstName = '',
     this.email = '',
     this.password = '',
@@ -44,6 +95,12 @@ class OnboardingState {
 
   /// Board step number, 2–20 (1 is Welcome, 3 is Log in).
   final int step;
+
+  /// The Home setup part being run; null during "Get started".
+  final SetupPart? part;
+
+  /// The part's last step moved on (or it was left early): time to save.
+  final bool partEnded;
   final String firstName;
   final String email;
   final String password;
@@ -144,6 +201,8 @@ class OnboardingState {
 
   OnboardingState copyWith({
     int? step,
+    SetupPart? Function()? part,
+    bool? partEnded,
     String? firstName,
     String? email,
     String? password,
@@ -166,6 +225,8 @@ class OnboardingState {
     String? emailAtError,
   }) => OnboardingState(
     step: step ?? this.step,
+    part: part == null ? this.part : part(),
+    partEnded: partEnded ?? this.partEnded,
     firstName: firstName ?? this.firstName,
     email: email ?? this.email,
     password: password ?? this.password,
@@ -304,6 +365,115 @@ class OnboardingState {
     };
   }
 
+  /// The profile keys each Home setup part saves.
+  static const partKeys = {
+    SetupPart.about: [
+      'goals',
+      'concerns',
+      'day',
+      'sleep_pattern',
+      'experience',
+      'preferences',
+      'language',
+      'prefer_chair',
+      'access',
+    ],
+    SetupPart.check: ['privacy', 'initial_check'],
+    SetupPart.routine: [
+      'daily_minutes',
+      'routine',
+      'routine_times',
+      'reminders',
+    ],
+  };
+
+  Map<String, dynamic> profileFor(SetupPart part) {
+    final all = toProfile();
+    return {for (final k in partKeys[part]!) k: all[k]};
+  }
+
+  /// Status of [part] once its last step is passed or it is left early.
+  String statusOf(SetupPart part) => switch (part) {
+    SetupPart.check =>
+      checkRecord != null
+          ? 'done'
+          : checkPaused
+          ? 'paused'
+          : 'deferred',
+    _ => 'done',
+  };
+
+  /// Picks and toggles as saved earlier, so a part opened later (e.g. the
+  /// routine, which lists the goals) shows what the person already chose.
+  OnboardingState hydrated(Map<String, dynamic> profile) {
+    List<bool> mark(int step, List<String> keys, Object? saved) {
+      final chosen = switch (saved) {
+        final List<dynamic> l => l.map((e) => '$e').toSet(),
+        final String one => {one},
+        _ => null,
+      };
+      if (chosen == null) return picksFor(step);
+      return [for (final k in keys) chosen.contains(k)];
+    }
+
+    final access = profile['access'];
+    final times = profile['routine_times'];
+    final privacy = profile['privacy'];
+    return copyWith(
+      picks: {
+        ...picks,
+        OnboardingSteps.goals: mark(
+          OnboardingSteps.goals,
+          _goalKeys,
+          profile['goals'],
+        ),
+        OnboardingSteps.concerns: mark(
+          OnboardingSteps.concerns,
+          _concernKeys,
+          profile['concerns'],
+        ),
+        OnboardingSteps.lifestyle: mark(
+          OnboardingSteps.lifestyle,
+          _dayKeys,
+          profile['day'],
+        ),
+        OnboardingSteps.sleep: mark(
+          OnboardingSteps.sleep,
+          _sleepKeys,
+          profile['sleep_pattern'],
+        ),
+        OnboardingSteps.experience: mark(
+          OnboardingSteps.experience,
+          _experienceKeys,
+          profile['experience'],
+        ),
+        OnboardingSteps.preferences: mark(
+          OnboardingSteps.preferences,
+          _preferenceKeys,
+          profile['preferences'],
+        ),
+        if (privacy is Map)
+          OnboardingSteps.consent: [
+            privacy['process_results'] == true,
+            privacy['personalise'] == true,
+            privacy['companion_uses_results'] == true,
+            privacy['research'] == true,
+          ],
+      },
+      access: access is Map
+          ? [
+              access['larger_text'] == true,
+              access['reduce_motion'] == true,
+              access['captions'] != false,
+            ]
+          : null,
+      routine: times is List
+          ? [for (final slot in _routineSlots) times.contains(slot)]
+          : null,
+      mediaConsent: privacy is Map ? privacy['voice_video'] == true : null,
+    );
+  }
+
   /// Consent step → `/consents/{purpose}`. "Process my answers" has no
   /// separate purpose (it is part of using the check) and stays in the
   /// profile's privacy choices.
@@ -338,32 +508,21 @@ class OnboardingNotifier extends Notifier<OnboardingState> {
       InstrumentRegistry.wellbeing;
   @override
   OnboardingState build() {
-    // Signing out (or the session expiring) forgets the answers. Signing in
-    // (someone who left onboarding part-way and came back) skips the
-    // account step: the account already exists.
+    // Signing out (or the session expiring) forgets the answers.
     ref.listen(sessionProvider.select((s) => s.signedIn), (was, now) {
       if (was == true && !now) state = const OnboardingState();
-      if (now && state.step == OnboardingSteps.account) {
-        _go(OnboardingSteps.age);
-      }
     });
-    return ref.read(sessionProvider).signedIn
-        ? const OnboardingState(step: OnboardingSteps.age)
-        : const OnboardingState();
+    return const OnboardingState();
   }
 
-  /// Step 2 · creates the account. Server errors show in the step: an
+  /// Get started · the account step. Server errors show in the step: an
   /// email already in use under the email field, anything else above the
-  /// form. Returns true when the flow moved on.
+  /// form. Returns true once the account exists and is ready.
   Future<bool> createAccount() async {
     state = state.copyWith(accountAttempted: true, accountError: () => null);
     if (!state.accountValid || state.busy) return false;
-    final session = ref.read(sessionProvider);
-    // Came back to this step after creating the account: just carry on.
-    if (session.signedIn) {
-      _go(OnboardingSteps.age);
-      return true;
-    }
+    // Came back here after the account was created: just finish.
+    if (ref.read(sessionProvider).signedIn) return _completeGetStarted();
     state = state.copyWith(busy: true);
     try {
       await ref
@@ -374,8 +533,6 @@ class OnboardingNotifier extends Notifier<OnboardingState> {
             firstName: state.firstName,
           );
       state = state.copyWith(busy: false, emailServerError: () => null);
-      _go(OnboardingSteps.age);
-      return true;
     } on ApiException catch (e) {
       state = e.status == 409
           ? state.copyWith(
@@ -386,10 +543,96 @@ class OnboardingNotifier extends Notifier<OnboardingState> {
           : state.copyWith(busy: false, accountError: () => e.message);
       return false;
     }
+    return _completeGetStarted();
   }
 
-  /// Step 20 · saves consents and the profile, and marks the account
-  /// ready. Throws [ApiException] (the caller shows a toast).
+  /// Marks the account ready (the person said they are 18 or over) with
+  /// the language they use. Everything else is the Home setup card.
+  Future<bool> _completeGetStarted() async {
+    state = state.copyWith(busy: true, accountError: () => null);
+    try {
+      final name = state.firstName.trim();
+      await ref
+          .read(sessionProvider.notifier)
+          .completeOnboarding(
+            firstName: name.isEmpty ? null : name,
+            profile: {
+              'language': currentLanguage.code,
+              'adult_confirmed': true,
+              'setup': <String, dynamic>{},
+            },
+          );
+      return true;
+    } on ApiException catch (e) {
+      if (ref.mounted) state = state.copyWith(accountError: () => e.message);
+      return false;
+    } finally {
+      if (ref.mounted) state = state.copyWith(busy: false);
+    }
+  }
+
+  /// Opens a Home setup part at its first step, with what was saved before.
+  void startPart(SetupPart part) {
+    final profile = ref.read(sessionProvider).profile;
+    state = OnboardingState(
+      step: part.first,
+      part: part,
+      firstName: ref.read(sessionProvider).firstName,
+    ).hydrated(profile);
+    // Never say "you chose this" about goals nobody chose: until "About
+    // you" is saved, the plan starts from no goals.
+    if (part != SetupPart.about && profile['goals'] is! List) {
+      final none = [
+        for (final _ in OnboardingSteps.of(OnboardingSteps.goals).options)
+          false,
+      ];
+      state = state.copyWith(
+        picks: {...state.picks, OnboardingSteps.goals: none},
+      );
+    }
+  }
+
+  /// Saves the part that just ended (profile, consents, comfort settings)
+  /// and records it on the setup card. Throws [ApiException].
+  Future<void> savePart() async {
+    final part = state.part;
+    if (part == null || state.busy) return;
+    state = state.copyWith(busy: true);
+    try {
+      final session = ref.read(sessionProvider);
+      final setup = {
+        ...?(session.profile['setup'] as Map?)?.cast<String, dynamic>(),
+        part.name: state.statusOf(part),
+      };
+      if (part == SetupPart.check &&
+          state.picks.containsKey(OnboardingSteps.consent)) {
+        await ref.read(onboardingApiProvider).saveConsents(state.toConsents());
+      }
+      await ref
+          .read(sessionProvider.notifier)
+          .updateProfile(profile: {...state.profileFor(part), 'setup': setup});
+      if (part == SetupPart.about) {
+        // Comfort choices become the app-wide accessibility settings.
+        final access = state.access;
+        ref
+            .read(a11yPrefsProvider.notifier)
+            .update(
+              (p) => p.copyWith(
+                textScale: access[0] ? 1.15 : 1.0,
+                reduceMotion: access[1],
+                captions: access[2],
+              ),
+            );
+      }
+    } finally {
+      if (ref.mounted) state = state.copyWith(busy: false);
+    }
+  }
+
+  /// A save failed: stay on the part's last screen.
+  void resumePart() => state = state.copyWith(partEnded: false);
+
+  /// Step 20 · the old all-in-one finish, kept for design previews.
   Future<void> finish({String? firstName}) async {
     if (state.busy) return;
     state = state.copyWith(busy: true);
@@ -502,10 +745,11 @@ class OnboardingNotifier extends Notifier<OnboardingState> {
 
   void clearUnderage() => state = state.copyWith(underage: false);
 
-  /// Step 2 already created an account, but we may not keep a minor's
-  /// details: delete it now, as the stop screen promises. Deleting signs
-  /// out, which resets the answers, so the stop screen is set again after.
-  /// "I chose the wrong answer" then starts again from the account step.
+  /// Age is asked before the account, so normally nothing exists yet. Only
+  /// someone already signed in (an account from before this flow) has
+  /// one, and we may not keep a minor's details: delete it now, as the
+  /// stop screen promises. Deleting signs out, which resets the answers,
+  /// so the stop screen is set again after.
   Future<void> _removeUnderAgeAccount() async {
     if (!ref.read(sessionProvider).signedIn) return;
     try {
@@ -522,10 +766,21 @@ class OnboardingNotifier extends Notifier<OnboardingState> {
 
   /// Design review only (`/onboarding?step=N` with [designPreviews]).
   void previewStep(int step) {
-    if (designPreviews) _go(step);
+    if (!designPreviews) return;
+    final part = SetupPart.values.where((p) => p.holds(step)).firstOrNull;
+    state = state.copyWith(part: () => part, step: step.clamp(2, 20));
   }
 
-  void _go(int step) => state = state.copyWith(step: step.clamp(2, 20));
+  /// Moves to [step]. Inside a setup part, a step outside the part ends it
+  /// (the screen then saves and returns Home).
+  void _go(int step) {
+    final part = state.part;
+    if (part != null && !part.holds(step)) {
+      state = state.copyWith(partEnded: true);
+      return;
+    }
+    state = state.copyWith(step: step.clamp(2, 20));
+  }
 
   /// Advances from the current step, following the flow's branches.
   /// Returns false when the step could not advance (validation).
@@ -542,7 +797,12 @@ class OnboardingNotifier extends Notifier<OnboardingState> {
           _removeUnderAgeAccount();
           return false;
         }
-        _go(OnboardingSteps.language);
+        // Signed in already (an older account): nothing more to create.
+        if (ref.read(sessionProvider).signedIn) {
+          _completeGetStarted();
+          return false;
+        }
+        _go(OnboardingSteps.account);
       case OnboardingSteps.preferences:
         if (checkOffered) {
           _go(OnboardingSteps.assessIntro);
@@ -591,14 +851,19 @@ class OnboardingNotifier extends Notifier<OnboardingState> {
   /// "Do this later" on the check introduction.
   void deferCheck() {
     state = state.copyWith(checkDeferred: true);
+    // From the Home card, "later" simply goes back Home.
+    if (state.part == SetupPart.check) {
+      state = state.copyWith(partEnded: true);
+      return;
+    }
     _go(OnboardingSteps.consent);
   }
 
-  /// False on the first step a signed-in person sees (age): the account
-  /// exists, and Welcome would only send them back here. The back arrow
-  /// is hidden then.
+  /// False on age for someone already signed in: Welcome would only send
+  /// them back here. The back arrow is hidden then.
   bool get canGoBack =>
       state.underage ||
+      state.part != null ||
       state.step != OnboardingSteps.age ||
       !ref.read(sessionProvider).signedIn;
 
@@ -609,15 +874,17 @@ class OnboardingNotifier extends Notifier<OnboardingState> {
       clearUnderage();
       return true;
     }
+    // The first step of a part goes back Home; of Get started, to Welcome.
+    if (state.part case final part? when state.step == part.first) {
+      return false;
+    }
     switch (state.step) {
-      case OnboardingSteps.account:
-        return false;
-      // Once signed in, the account step is behind the person: its form
-      // could not change the account. Age is then the first step.
       case OnboardingSteps.age when !canGoBack:
         return true;
       case OnboardingSteps.age:
-        _go(OnboardingSteps.account);
+        return false;
+      case OnboardingSteps.account:
+        _go(OnboardingSteps.age);
       case OnboardingSteps.question when state.question > 0:
         state = state.copyWith(question: state.question - 1);
       case OnboardingSteps.analysing || OnboardingSteps.profile:

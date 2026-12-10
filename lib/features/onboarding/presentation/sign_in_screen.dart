@@ -292,15 +292,36 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
           loading: _busy,
           onPressed: _submitCredentials,
         ),
-        MfButton.ghost(label: def.alt!, expand: true, onPressed: _forgot),
+        if (!_workspace)
+          Wrap(
+            alignment: WrapAlignment.center,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 2,
+            children: [
+              Text(
+                l.onbNewToMettafy,
+                style: context.type.bodySmall.copyWith(
+                  color: MfColors.light.tx2,
+                ),
+              ),
+              MfButton.ghost(
+                label: l.onbCreateAnAccount,
+                size: MfButtonSize.regular,
+                onPressed: () => context.go(Routes.onboarding),
+              ),
+            ],
+          ),
       ],
       children: [
         if (!context.isWide)
           Center(
-            child: ReactiveOrb(
-              size: 96,
-              state: _busy ? MfOrbState.thinking : MfOrbState.idle,
-              draggable: true,
+            child: OrbitRings(
+              size: 84,
+              child: ReactiveOrb(
+                size: 84,
+                state: _busy ? MfOrbState.thinking : MfOrbState.idle,
+                draggable: true,
+              ),
             ),
           ),
         StepHeading(eye: eye, title: title, body: body),
@@ -339,31 +360,20 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                   onSubmitted: (_) => _submitCredentials(),
                   autofillHints: const [AutofillHints.password],
                 ),
+                // Where people look for it: right under the password.
+                Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: MfButton.ghost(
+                    label: def.alt!,
+                    size: MfButtonSize.regular,
+                    onPressed: _forgot,
+                  ),
+                ),
               ],
             ),
           ),
         ),
-        if (!_workspace)
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Flexible(
-                child: Text(
-                  l.onbNewToMettafy,
-                  style: context.type.bodySmall.copyWith(
-                    color: MfColors.dark.tx2,
-                  ),
-                ),
-              ),
-              const SizedBox(width: 4),
-              MfButton.ghost(
-                label: l.onbCreateAnAccount,
-                size: MfButtonSize.regular,
-                onPressed: () => context.go(Routes.onboarding),
-              ),
-            ],
-          )
-        else
+        if (_workspace)
           WhyCard(l.onbWorkspaceAccountsNote, icon: Symbols.badge),
       ],
     );

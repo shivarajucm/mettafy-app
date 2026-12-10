@@ -7606,6 +7606,44 @@ class L10nOr extends L10n {
   String get onbChapterPlan => 'ଆପଣଙ୍କ ଯୋଜନା';
 
   @override
+  String get setupCardTitle => 'Mettafy କୁ ଆପଣଙ୍କର କରନ୍ତୁ';
+
+  @override
+  String get setupCardBody =>
+      'ପରାମର୍ଶ ଆପଣଙ୍କ ପାଇଁ ଉପଯୁକ୍ତ ହେବା ପାଇଁ ତିନୋଟି ଛୋଟ ଭାଗ। ଯେକୌଣସି କ୍ରମରେ, ସୁବିଧା ଅନୁସାରେ କରନ୍ତୁ।';
+
+  @override
+  String get setupAboutTime => 'ପ୍ରାୟ 2 ମିନିଟ';
+
+  @override
+  String get setupCheckTime => 'ପ୍ରାୟ 5 ମିନିଟ';
+
+  @override
+  String get setupRoutineTime => 'ପ୍ରାୟ 1 ମିନିଟ';
+
+  @override
+  String setupProgress(int done, int total) {
+    return '$total ମଧ୍ୟରୁ $done ସମ୍ପୂର୍ଣ୍ଣ';
+  }
+
+  @override
+  String get setupNotNow => 'ବର୍ତ୍ତମାନ ନୁହେଁ';
+
+  @override
+  String get setupDoneTitle => 'ସବୁ ପ୍ରସ୍ତୁତ';
+
+  @override
+  String get setupDoneBody =>
+      'ଆପଣ କହିଥିବା ଅନୁସାରେ Mettafy ବର୍ତ୍ତମାନ ପ୍ରସ୍ତୁତ। ସେଟିଂସରେ ଯେକୌଣସି ସମୟରେ ବଦଳାଇପାରିବେ।';
+
+  @override
+  String get setupGotIt => 'ଠିକ ଅଛି';
+
+  @override
+  String get setupSaved =>
+      'ସେଭ ହେଲା। ଆପଣଙ୍କ ପରାମର୍ଶ ବର୍ତ୍ତମାନ ଏହାକୁ ବ୍ୟବହାର କରେ।';
+
+  @override
   String get profSlotMorning => 'ସକାଳ';
 
   @override

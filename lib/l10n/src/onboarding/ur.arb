@@ -235,5 +235,16 @@
   "onbChapterAccount": "اکاؤنٹ",
   "onbChapterAboutYou": "آپ کے بارے میں",
   "onbChapterCheck": "جائزہ",
-  "onbChapterPlan": "آپ کا منصوبہ"
+  "onbChapterPlan": "آپ کا منصوبہ",
+  "setupCardTitle": "Mettafy کو اپنا بنائیں",
+  "setupCardBody": "تین مختصر حصے، تاکہ تجاویز آپ کے مطابق ہوں۔ کسی بھی ترتیب میں، جب سہولت ہو مکمل کریں۔",
+  "setupAboutTime": "تقریباً 2 منٹ",
+  "setupCheckTime": "تقریباً 5 منٹ",
+  "setupRoutineTime": "تقریباً 1 منٹ",
+  "setupProgress": "{total} میں سے {done} مکمل",
+  "setupNotNow": "ابھی نہیں",
+  "setupDoneTitle": "سب تیار ہے",
+  "setupDoneBody": "Mettafy اب آپ کی بتائی ہوئی باتوں کے مطابق ہے۔ آپ سیٹنگز میں کبھی بھی تبدیل کر سکتے ہیں۔",
+  "setupGotIt": "ٹھیک ہے",
+  "setupSaved": "محفوظ ہو گیا۔ آپ کی تجاویز اب اسے استعمال کرتی ہیں۔"
 }

@@ -7215,6 +7215,41 @@ class L10nZh extends L10n {
   String get onbChapterPlan => '你的计划';
 
   @override
+  String get setupCardTitle => '让 Mettafy 更懂你';
+
+  @override
+  String get setupCardBody => '三个简短部分，让建议更适合你。顺序随意，方便时再做。';
+
+  @override
+  String get setupAboutTime => '约 2 分钟';
+
+  @override
+  String get setupCheckTime => '约 5 分钟';
+
+  @override
+  String get setupRoutineTime => '约 1 分钟';
+
+  @override
+  String setupProgress(int done, int total) {
+    return '已完成 $done/$total';
+  }
+
+  @override
+  String get setupNotNow => '以后再说';
+
+  @override
+  String get setupDoneTitle => '一切就绪';
+
+  @override
+  String get setupDoneBody => 'Mettafy 已根据你的回答调整。你可以随时在设置中更改。';
+
+  @override
+  String get setupGotIt => '知道了';
+
+  @override
+  String get setupSaved => '已保存。你的建议现在会参考这些信息。';
+
+  @override
   String get profSlotMorning => '早上';
 
   @override

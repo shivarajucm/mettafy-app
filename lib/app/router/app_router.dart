@@ -45,6 +45,7 @@ import '../../features/insights/presentation/insight_detail_screen.dart';
 import '../../features/insights/presentation/insights_screen.dart';
 import '../../features/insights/presentation/report_screen.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
+import '../../features/onboarding/presentation/setup_screen.dart';
 import '../../features/onboarding/presentation/sign_in_screen.dart';
 import '../../features/onboarding/presentation/splash_screen.dart';
 import '../../features/onboarding/presentation/welcome_screen.dart';
@@ -192,6 +193,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       _r(Routes.proSignIn, (s) => const SignInScreen(role: 'professional')),
       _r(Routes.adminSignIn, (s) => const SignInScreen(role: 'admin')),
       _r(Routes.onboarding, (s) => const OnboardingScreen()),
+      _r('/setup/:part', (s) => SetupScreen(part: _p(s, 'part'))),
 
       // ── Immersive (full window on every size) ───────────────────────────
       _r('/session/:id', (s) => PlayerScreen(id: _p(s, 'id'))),

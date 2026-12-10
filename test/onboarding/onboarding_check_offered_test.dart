@@ -24,7 +24,7 @@ class _Catalogue extends AssessInstrumentsNotifier {
   );
 }
 
-OnboardingNotifier _atPreferences({required bool withCheck}) {
+ProviderContainer _container({required bool withCheck}) {
   final c = ProviderContainer(
     overrides: [
       sessionProvider.overrideWith(_Session.new),
@@ -35,33 +35,32 @@ OnboardingNotifier _atPreferences({required bool withCheck}) {
   );
   addTearDown(c.dispose);
   c.listen(onboardingProvider, (_, _) {});
-  final n = c.read(onboardingProvider.notifier);
-  for (var guard = 0; guard < 20; guard++) {
-    final step = c.read(onboardingProvider).step;
-    if (step == OnboardingSteps.preferences) break;
-    n.pick(step, 0);
-    if (!n.next()) n.skip();
-  }
-  expect(c.read(onboardingProvider).step, OnboardingSteps.preferences);
-  return n;
+  return c;
 }
 
 void main() {
-  test('the starting check is asked when the server offers it', () {
-    final n = _atPreferences(withCheck: true);
-    expect(n.checkOffered, isTrue);
-    n.next();
-    expect(n.state.step, OnboardingSteps.assessIntro);
+  test('the check part is offered when the server offers the check', () {
+    final c = _container(withCheck: true);
+    expect(c.read(onboardingProvider.notifier).checkOffered, isTrue);
   });
 
-  test('a check the server does not offer is skipped, not asked unscored', () {
-    final n = _atPreferences(withCheck: false);
-    expect(n.checkOffered, isFalse);
-    n.next();
-    expect(n.state.step, OnboardingSteps.consent);
-    expect(n.state.checkDeferred, isTrue);
-    // Back from consent returns past the hidden check steps.
-    n.back();
-    expect(n.state.step, OnboardingSteps.preferences);
+  test('a check the server does not offer is not offered', () {
+    final c = _container(withCheck: false);
+    expect(c.read(onboardingProvider.notifier).checkOffered, isFalse);
+  });
+
+  test('"About you" ends after preferences, never running into the check', () {
+    for (final withCheck in [true, false]) {
+      final c = _container(withCheck: withCheck);
+      final n = c.read(onboardingProvider.notifier);
+      n.startPart(SetupPart.about);
+      for (var guard = 0; guard < 20; guard++) {
+        if (c.read(onboardingProvider).partEnded) break;
+        n.next();
+      }
+      final st = c.read(onboardingProvider);
+      expect(st.partEnded, isTrue);
+      expect(st.step, OnboardingSteps.preferences);
+    }
   });
 }

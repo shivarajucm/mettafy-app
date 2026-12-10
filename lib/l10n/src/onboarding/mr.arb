@@ -235,5 +235,16 @@
   "onbChapterAccount": "खाते",
   "onbChapterAboutYou": "तुमच्याबद्दल",
   "onbChapterCheck": "तपासणी",
-  "onbChapterPlan": "तुमची योजना"
+  "onbChapterPlan": "तुमची योजना",
+  "setupCardTitle": "Mettafy ला आपलेसे करा",
+  "setupCardBody": "तीन छोटे भाग, जेणेकरून सूचना तुमच्यासाठी योग्य असतील. कोणत्याही क्रमाने, सोयीनुसार करा.",
+  "setupAboutTime": "सुमारे 2 मिनिटे",
+  "setupCheckTime": "सुमारे 5 मिनिटे",
+  "setupRoutineTime": "सुमारे 1 मिनिट",
+  "setupProgress": "{total} पैकी {done} पूर्ण",
+  "setupNotNow": "आता नाही",
+  "setupDoneTitle": "सर्व तयार आहे",
+  "setupDoneBody": "Mettafy आता तुम्ही सांगितल्याप्रमाणे आहे. सेटिंग्जमध्ये कधीही बदलू शकता.",
+  "setupGotIt": "ठीक आहे",
+  "setupSaved": "जतन केले. तुमच्या सूचना आता हे वापरतात."
 }
