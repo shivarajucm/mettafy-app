@@ -253,5 +253,7 @@
   "homeCompany": "{count} شخصًا أخذوا لحظة هدوء مع Mettafy خلال الساعة الماضية",
   "homeWeekMoodDays": "المزاج في الأيام التي سجّلت فيها حالتك",
   "homeWeekDayMood": "{day}: {mood}",
-  "homeWeekNoCheckIn": "بلا تسجيل"
+  "homeWeekNoCheckIn": "بلا تسجيل",
+  "homeTomorrowEyebrow": "غدًا · {day}",
+  "homeTomorrowWaits": "سيكون هنا متى كنت مستعدًا."
 }

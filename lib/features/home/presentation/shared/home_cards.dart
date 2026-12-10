@@ -172,7 +172,10 @@ class WeekHeroCard extends ConsumerWidget {
                   children: [
                     strip,
                     const SizedBox(height: 14),
-                    Align(alignment: AlignmentDirectional.centerEnd, child: insights),
+                    Align(
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: insights,
+                    ),
                   ],
                 );
                 if (stacked) {
@@ -201,7 +204,10 @@ class WeekHeroCard extends ConsumerWidget {
                 const SizedBox(height: 16),
                 stats,
                 const SizedBox(height: 12),
-                Align(alignment: AlignmentDirectional.centerEnd, child: insights),
+                Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: insights,
+                ),
               ],
             ),
     );
@@ -857,7 +863,15 @@ class MoodCheckCard extends ConsumerWidget {
 
 /// ── Today's routine ───────────────────────────────────────────────────────
 class TodayRoutineCard extends ConsumerWidget {
-  const TodayRoutineCard({super.key, this.web = false, this.featured = false});
+  const TodayRoutineCard({
+    super.key,
+    this.web = false,
+    this.featured = false,
+    this.footer,
+  });
+
+  /// Shown at the foot of the plan (web: tomorrow's programme day).
+  final Widget? footer;
 
   /// Web variant: "Daily activity plan" with a count badge and replace/skip.
   final bool web;
@@ -871,7 +885,9 @@ class TodayRoutineCard extends ConsumerWidget {
     final items = ref.watch(todayRoutineProvider);
     final status = ref.watch(routineStatusProvider);
     final done = items.where((r) => r.done).length;
-    final momentId = featured ? ref.watch(homeMomentProvider).activity?.id : null;
+    final momentId = featured
+        ? ref.watch(homeMomentProvider).activity?.id
+        : null;
 
     if (items.isEmpty && status.loading) {
       return const MfSkeletonCard();
@@ -939,6 +955,7 @@ class TodayRoutineCard extends ConsumerWidget {
                 style: context.type.caption.copyWith(color: c.tx2),
               ),
             ],
+            ?footer,
           ],
         ),
       ),

@@ -1722,6 +1722,8 @@
   "homeWeekMoodDays": "你打卡那几天的心情",
   "homeWeekDayMood": "{day}：{mood}",
   "homeWeekNoCheckIn": "当天无记录",
+  "homeTomorrowEyebrow": "明天 · {day}",
+  "homeTomorrowWaits": "它会一直在这里，等你准备好。",
   "insRangeWeek": "周",
   "insRangeMonth": "月",
   "insRangeQuarter": "3 个月",

@@ -1722,6 +1722,8 @@
   "homeWeekMoodDays": "المزاج في الأيام التي سجّلت فيها حالتك",
   "homeWeekDayMood": "{day}: {mood}",
   "homeWeekNoCheckIn": "بلا تسجيل",
+  "homeTomorrowEyebrow": "غدًا · {day}",
+  "homeTomorrowWaits": "سيكون هنا متى كنت مستعدًا.",
   "insRangeWeek": "أسبوع",
   "insRangeMonth": "شهر",
   "insRangeQuarter": "3 أشهر",

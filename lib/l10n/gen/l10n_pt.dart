@@ -6421,6 +6421,14 @@ class L10nPt extends L10n {
   String get homeWeekNoCheckIn => 'sem check-in';
 
   @override
+  String homeTomorrowEyebrow(String day) {
+    return 'Amanhã · $day';
+  }
+
+  @override
+  String get homeTomorrowWaits => 'Vai estar aqui quando for a sua hora.';
+
+  @override
   String get insRangeWeek => 'Semana';
 
   @override

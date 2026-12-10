@@ -6449,6 +6449,14 @@ class L10nRu extends L10n {
   String get homeWeekNoCheckIn => 'без отметки';
 
   @override
+  String homeTomorrowEyebrow(String day) {
+    return 'Завтра · $day';
+  }
+
+  @override
+  String get homeTomorrowWaits => 'Это будет здесь, когда вам будет удобно.';
+
+  @override
   String get insRangeWeek => 'Неделя';
 
   @override

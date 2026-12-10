@@ -6410,6 +6410,14 @@ class L10nEs extends L10n {
   String get homeWeekNoCheckIn => 'sin registro';
 
   @override
+  String homeTomorrowEyebrow(String day) {
+    return 'Mañana · $day';
+  }
+
+  @override
+  String get homeTomorrowWaits => 'Estará aquí cuando llegue tu momento.';
+
+  @override
   String get insRangeWeek => 'Semana';
 
   @override

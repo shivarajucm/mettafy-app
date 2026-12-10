@@ -10731,6 +10731,18 @@ abstract class L10n {
   /// **'no check-in'**
   String get homeWeekNoCheckIn;
 
+  /// Above the next programme day once today's is done. {day} is e.g. 'Day 4 of 7'.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow · {day}'**
+  String homeTomorrowEyebrow(String day);
+
+  /// Under the next programme day. Gentle: the day waits, nothing is missed.
+  ///
+  /// In en, this message translates to:
+  /// **'It will be here whenever you are ready.'**
+  String get homeTomorrowWaits;
+
   /// Range selector option.
   ///
   /// In en, this message translates to:

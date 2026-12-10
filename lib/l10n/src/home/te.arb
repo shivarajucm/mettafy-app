@@ -253,5 +253,7 @@
   "homeCompany": "గత గంటలో {count} మంది Mettafyతో ఒక ప్రశాంత క్షణం గడిపారు",
   "homeWeekMoodDays": "మీరు చెక్-ఇన్ చేసిన రోజుల్లో మూడ్",
   "homeWeekDayMood": "{day}: {mood}",
-  "homeWeekNoCheckIn": "చెక్-ఇన్ లేదు"
+  "homeWeekNoCheckIn": "చెక్-ఇన్ లేదు",
+  "homeTomorrowEyebrow": "రేపు · {day}",
+  "homeTomorrowWaits": "మీరు సిద్ధంగా ఉన్నప్పుడు ఇది ఇక్కడే ఉంటుంది."
 }

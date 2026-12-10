@@ -6388,6 +6388,14 @@ class L10nAr extends L10n {
   String get homeWeekNoCheckIn => 'بلا تسجيل';
 
   @override
+  String homeTomorrowEyebrow(String day) {
+    return 'غدًا · $day';
+  }
+
+  @override
+  String get homeTomorrowWaits => 'سيكون هنا متى كنت مستعدًا.';
+
+  @override
   String get insRangeWeek => 'أسبوع';
 
   @override

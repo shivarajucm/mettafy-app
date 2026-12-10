@@ -21,8 +21,12 @@ import 'check_in_parts.dart' show showCheckInSupport;
 import 'daily_moment.dart';
 
 /// Space above a card that is showing (hidden cards leave no gap).
-Widget _gapped(double gap, Widget child) =>
-    gap == 0 ? child : Padding(padding: EdgeInsets.only(top: gap), child: child);
+Widget _gapped(double gap, Widget child) => gap == 0
+    ? child
+    : Padding(
+        padding: EdgeInsets.only(top: gap),
+        child: child,
+      );
 
 /// Reasons to come back that ask nothing in return: a sky that only grows,
 /// a pattern taking shape, a thought for today, a note waiting in the
@@ -88,74 +92,77 @@ class _YourSkyCardState extends ConsumerState<YourSkyCard>
     }
     final seed = (ref.watch(sessionProvider).userId ?? 'mettafy').hashCode;
 
-    return _gapped(widget.gap, Container(
-      padding: const EdgeInsetsDirectional.fromSTEB(20, 18, 20, 20),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(MfRadius.card),
-        gradient: const LinearGradient(
-          begin: Alignment(-.36, -1),
-          end: Alignment(.36, 1),
-          colors: [Color(0xFF1E1B4B), Color(0xFF312C85), Color(0xFF3730A3)],
-          stops: [0, .6, 1],
+    return _gapped(
+      widget.gap,
+      Container(
+        padding: const EdgeInsetsDirectional.fromSTEB(20, 18, 20, 20),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(MfRadius.card),
+          gradient: const LinearGradient(
+            begin: Alignment(-.36, -1),
+            end: Alignment(.36, 1),
+            colors: [Color(0xFF1E1B4B), Color(0xFF312C85), Color(0xFF3730A3)],
+            stops: [0, .6, 1],
+          ),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.baseline,
+              textBaseline: TextBaseline.alphabetic,
+              children: [
+                Expanded(
+                  child: Semantics(
+                    header: true,
+                    child: Text(
+                      l.homeSkyTitle,
+                      style: t.section.copyWith(color: Colors.white),
+                    ),
+                  ),
+                ),
+                Text(
+                  l.homeSkyStay,
+                  style: t.caption.copyWith(
+                    color: Colors.white.withValues(alpha: .78),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Semantics(
+              image: true,
+              label: l.homeSkyLabel(sky.moments),
+              child: SizedBox(
+                height: widget.height,
+                width: double.infinity,
+                child: AnimatedBuilder(
+                  animation: _pulse,
+                  builder: (context, _) => CustomPaint(
+                    painter: _StarsPainter(
+                      count: sky.moments,
+                      seed: seed,
+                      glow: calm ? .5 : _pulse.value,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 10),
+            Text(
+              l.homeSkyMoments(sky.moments),
+              style: t.cardTitle.copyWith(color: Colors.white),
+            ),
+            Text(
+              l.homeSkyNext(sky.next),
+              style: t.caption.copyWith(
+                color: Colors.white.withValues(alpha: .8),
+              ),
+            ),
+          ],
         ),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.baseline,
-            textBaseline: TextBaseline.alphabetic,
-            children: [
-              Expanded(
-                child: Semantics(
-                  header: true,
-                  child: Text(
-                    l.homeSkyTitle,
-                    style: t.section.copyWith(color: Colors.white),
-                  ),
-                ),
-              ),
-              Text(
-                l.homeSkyStay,
-                style: t.caption.copyWith(
-                  color: Colors.white.withValues(alpha: .78),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          Semantics(
-            image: true,
-            label: l.homeSkyLabel(sky.moments),
-            child: SizedBox(
-              height: widget.height,
-              width: double.infinity,
-              child: AnimatedBuilder(
-                animation: _pulse,
-                builder: (context, _) => CustomPaint(
-                  painter: _StarsPainter(
-                    count: sky.moments,
-                    seed: seed,
-                    glow: calm ? .5 : _pulse.value,
-                  ),
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(height: 10),
-          Text(
-            l.homeSkyMoments(sky.moments),
-            style: t.cardTitle.copyWith(color: Colors.white),
-          ),
-          Text(
-            l.homeSkyNext(sky.next),
-            style: t.caption.copyWith(
-              color: Colors.white.withValues(alpha: .8),
-            ),
-          ),
-        ],
-      ),
-    ));
+    );
   }
 }
 
@@ -306,45 +313,48 @@ class CompanionFollowUpCard extends ConsumerWidget {
     if (f == null) return const SizedBox.shrink();
     final c = context.mf;
     final l = context.l10n;
-    return _gapped(gap, MfCard(
-      padding: const EdgeInsets.all(20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              const MfOrb(size: 36),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      l.homeFollowEyebrow.toUpperCase(),
-                      style: context.type.eyebrow.copyWith(color: c.pri),
-                    ),
-                    Text(
-                      l.homeAiNotClinician,
-                      style: context.type.caption.copyWith(color: c.tx2),
-                    ),
-                  ],
+    return _gapped(
+      gap,
+      MfCard(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                const MfOrb(size: 36),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l.homeFollowEyebrow.toUpperCase(),
+                        style: context.type.eyebrow.copyWith(color: c.pri),
+                      ),
+                      Text(
+                        l.homeAiNotClinician,
+                        style: context.type.caption.copyWith(color: c.tx2),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          Text(f.text, style: context.type.cardTitle),
-          const SizedBox(height: 12),
-          FollowUpReplies(followUp: f),
-          const SizedBox(height: 8),
-          MfButton.ghost(
-            label: l.homeContinueConversation,
-            trailingIcon: Symbols.arrow_forward,
-            onPressed: () => context.go(Routes.companion),
-          ),
-        ],
+              ],
+            ),
+            const SizedBox(height: 12),
+            Text(f.text, style: context.type.cardTitle),
+            const SizedBox(height: 12),
+            FollowUpReplies(followUp: f),
+            const SizedBox(height: 8),
+            MfButton.ghost(
+              label: l.homeContinueConversation,
+              trailingIcon: Symbols.arrow_forward,
+              onPressed: () => context.go(Routes.companion),
+            ),
+          ],
+        ),
       ),
-    ));
+    );
   }
 }
 
@@ -364,84 +374,95 @@ class PatternCard extends ConsumerWidget {
     final l = context.l10n;
     final t = context.type;
     if (p.ready) {
-      return _gapped(gap, MfCard(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(l.homePatternReadyTitle, style: t.section),
-            const SizedBox(height: 4),
-            Text(l.homePatternReadyBody, style: t.bodySmall.copyWith(color: c.tx2)),
-            const SizedBox(height: 12),
-            MfButton.soft(
-              label: l.homeSeeInsights,
-              onPressed: () => context.go(Routes.insights),
-            ),
-          ],
+      return _gapped(
+        gap,
+        MfCard(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l.homePatternReadyTitle, style: t.section),
+              const SizedBox(height: 4),
+              Text(
+                l.homePatternReadyBody,
+                style: t.bodySmall.copyWith(color: c.tx2),
+              ),
+              const SizedBox(height: 12),
+              MfButton.soft(
+                label: l.homeSeeInsights,
+                onPressed: () => context.go(Routes.insights),
+              ),
+            ],
+          ),
         ),
-      ));
+      );
     }
     const heights = [.4, .65, .5, .85, .6, .75];
-    return _gapped(gap, MfCard(
-      padding: const EdgeInsets.all(20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            l.homePatternEyebrow.toUpperCase(),
-            style: t.eyebrow.copyWith(color: c.cyt),
-          ),
-          const SizedBox(height: 12),
-          ExcludeSemantics(
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(14),
-              child: Container(
-                height: 96,
-                color: c.sf2,
-                child: Stack(
-                  children: [
-                    Positioned.fill(
-                      child: ImageFiltered(
-                        imageFilter: ImageFilter.blur(sigmaX: 3, sigmaY: 3),
-                        child: Padding(
-                          padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.end,
-                            children: [
-                              for (var i = 0; i < heights.length; i++) ...[
-                                if (i > 0) const SizedBox(width: 10),
-                                Expanded(
-                                  child: FractionallySizedBox(
-                                    heightFactor: heights[i],
-                                    alignment: Alignment.bottomCenter,
-                                    child: Container(
-                                      decoration: BoxDecoration(
-                                        color: i.isOdd ? c.vio : c.lav,
-                                        borderRadius: BorderRadius.circular(6),
+    return _gapped(
+      gap,
+      MfCard(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              l.homePatternEyebrow.toUpperCase(),
+              style: t.eyebrow.copyWith(color: c.cyt),
+            ),
+            const SizedBox(height: 12),
+            ExcludeSemantics(
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(14),
+                child: Container(
+                  height: 96,
+                  color: c.sf2,
+                  child: Stack(
+                    children: [
+                      Positioned.fill(
+                        child: ImageFiltered(
+                          imageFilter: ImageFilter.blur(sigmaX: 3, sigmaY: 3),
+                          child: Padding(
+                            padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              children: [
+                                for (var i = 0; i < heights.length; i++) ...[
+                                  if (i > 0) const SizedBox(width: 10),
+                                  Expanded(
+                                    child: FractionallySizedBox(
+                                      heightFactor: heights[i],
+                                      alignment: Alignment.bottomCenter,
+                                      child: Container(
+                                        decoration: BoxDecoration(
+                                          color: i.isOdd ? c.vio : c.lav,
+                                          borderRadius: BorderRadius.circular(
+                                            6,
+                                          ),
+                                        ),
                                       ),
                                     ),
                                   ),
-                                ),
+                                ],
                               ],
-                            ],
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                    Center(child: MfBadge(l.homePatternBadge)),
-                  ],
+                      Center(child: MfBadge(l.homePatternBadge)),
+                    ],
+                  ),
                 ),
               ),
             ),
-          ),
-          const SizedBox(height: 12),
-          Text(
-            l.homePatternBody(p.remaining),
-            style: t.bodySmall.copyWith(color: c.tx2),
-          ),
-        ],
+            const SizedBox(height: 12),
+            Text(
+              l.homePatternBody(p.remaining),
+              style: t.bodySmall.copyWith(color: c.tx2),
+            ),
+          ],
+        ),
       ),
-    ));
+    );
   }
 }
 
@@ -477,40 +498,43 @@ class _ThoughtCardState extends State<ThoughtCard> {
     final now = DateTime.now();
     final day = now.difference(DateTime(now.year)).inDays;
     final (head, body) = thoughts[(day + _extra) % thoughts.length];
-    return _gapped(widget.gap, MfCard(
-      padding: const EdgeInsets.all(20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            l.homeThoughtEyebrow.toUpperCase(),
-            style: t.eyebrow.copyWith(color: c.cyt),
-          ),
-          const SizedBox(height: 8),
-          Semantics(
-            liveRegion: true,
-            child: AnimatedSwitcher(
-              duration: context.motion(MfMotion.screen),
-              child: Column(
-                key: ValueKey(head),
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(head, style: t.h3),
-                  const SizedBox(height: 4),
-                  Text(body, style: t.bodySmall.copyWith(color: c.tx2)),
-                ],
+    return _gapped(
+      widget.gap,
+      MfCard(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              l.homeThoughtEyebrow.toUpperCase(),
+              style: t.eyebrow.copyWith(color: c.cyt),
+            ),
+            const SizedBox(height: 8),
+            Semantics(
+              liveRegion: true,
+              child: AnimatedSwitcher(
+                duration: context.motion(MfMotion.screen),
+                child: Column(
+                  key: ValueKey(head),
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(head, style: t.h3),
+                    const SizedBox(height: 4),
+                    Text(body, style: t.bodySmall.copyWith(color: c.tx2)),
+                  ],
+                ),
               ),
             ),
-          ),
-          const SizedBox(height: 12),
-          MfButton.secondary(
-            label: l.homeThoughtAnother,
-            size: MfButtonSize.dense,
-            onPressed: () => setState(() => _extra++),
-          ),
-        ],
+            const SizedBox(height: 12),
+            MfButton.secondary(
+              label: l.homeThoughtAnother,
+              size: MfButtonSize.dense,
+              onPressed: () => setState(() => _extra++),
+            ),
+          ],
+        ),
       ),
-    ));
+    );
   }
 }
 
@@ -557,7 +581,11 @@ class _TomorrowNoteCardState extends ConsumerState<TomorrowNoteCard> {
       }
     } on ApiException {
       if (mounted) {
-        showMfToast(context, context.l10n.homeNoteNotSaved, icon: Symbols.error);
+        showMfToast(
+          context,
+          context.l10n.homeNoteNotSaved,
+          icon: Symbols.error,
+        );
       }
     } finally {
       if (mounted) setState(() => _saving = false);
@@ -632,23 +660,26 @@ class _TomorrowNoteCardState extends ConsumerState<TomorrowNoteCard> {
       );
     }
 
-    return _gapped(widget.gap, MfCard(
-      color: c.warns,
-      borderColor: c.warn.withValues(alpha: .25),
-      padding: const EdgeInsets.all(20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            (reading ? l.homeNoteEyebrowRead : l.homeNoteEyebrowWrite)
-                .toUpperCase(),
-            style: t.eyebrow.copyWith(color: ink),
-          ),
-          const SizedBox(height: 8),
-          content,
-        ],
+    return _gapped(
+      widget.gap,
+      MfCard(
+        color: c.warns,
+        borderColor: c.warn.withValues(alpha: .25),
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              (reading ? l.homeNoteEyebrowRead : l.homeNoteEyebrowWrite)
+                  .toUpperCase(),
+              style: t.eyebrow.copyWith(color: ink),
+            ),
+            const SizedBox(height: 8),
+            content,
+          ],
+        ),
       ),
-    ));
+    );
   }
 }
 
@@ -659,6 +690,17 @@ enum _Rhythm { mornings, evenings, both, notNow }
 /// Asked once, only while reminders are off and the person hasn't chosen
 /// times in Settings. Picking times turns the `reminders` consent on (the
 /// card says what that means); "Not now" just stops asking.
+/// Whether [RhythmCard] asks for check-in times: reminders off, no times
+/// picked or declined yet, and not on a low day.
+bool rhythmAsks(WidgetRef ref) {
+  final profile = ref.watch(sessionProvider).profile;
+  final consents = ref.watch(consentsProvider).value;
+  return !(consents == null ||
+      consents.isOn(ConsentPurpose.reminders) ||
+      profile['notifications'] != null ||
+      ref.watch(moodTierProvider) == MoodTier.low);
+}
+
 class RhythmCard extends ConsumerStatefulWidget {
   const RhythmCard({super.key, this.gap = 0});
 
@@ -699,57 +741,124 @@ class _RhythmCardState extends ConsumerState<RhythmCard> {
     final l = context.l10n;
     final c = context.mf;
     if (_chosen == null) {
-      final profile = ref.watch(sessionProvider).profile;
-      final consents = ref.watch(consentsProvider).value;
-      if (consents == null ||
-          consents.isOn(ConsentPurpose.reminders) ||
-          profile['notifications'] != null ||
-          ref.watch(moodTierProvider) == MoodTier.low) {
-        return const SizedBox.shrink();
-      }
+      if (!rhythmAsks(ref)) return const SizedBox.shrink();
     }
-    return _gapped(widget.gap, MfCard(
-      padding: const EdgeInsets.all(20),
-      child: Semantics(
-        liveRegion: true,
-        child: AnimatedSwitcher(
-          duration: context.motion(MfMotion.component),
-          child: _chosen != null
-              ? Text(
-                  _chosen == _Rhythm.notNow
-                      ? l.homeRhythmOff
-                      : l.homeRhythmSaved,
-                  key: const ValueKey('done'),
-                  style: context.type.body.copyWith(color: c.deep),
-                )
-              : Column(
-                  key: const ValueKey('ask'),
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(l.homeRhythmTitle, style: context.type.section),
-                    const SizedBox(height: 4),
-                    Text(
-                      l.homeRhythmBody,
-                      style: context.type.caption.copyWith(color: c.tx2),
-                    ),
-                    const SizedBox(height: 12),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: [
-                        for (final (r, label) in [
-                          (_Rhythm.mornings, l.homeRhythmMornings),
-                          (_Rhythm.evenings, l.homeRhythmEvenings),
-                          (_Rhythm.both, l.homeRhythmBoth),
-                          (_Rhythm.notNow, l.homeRhythmNotNow),
-                        ])
-                          MfChip(label: label, onTap: () => _choose(r)),
-                      ],
-                    ),
-                  ],
-                ),
+    return _gapped(
+      widget.gap,
+      MfCard(
+        padding: const EdgeInsets.all(20),
+        child: Semantics(
+          liveRegion: true,
+          child: AnimatedSwitcher(
+            duration: context.motion(MfMotion.component),
+            child: _chosen != null
+                ? Text(
+                    _chosen == _Rhythm.notNow
+                        ? l.homeRhythmOff
+                        : l.homeRhythmSaved,
+                    key: const ValueKey('done'),
+                    style: context.type.body.copyWith(color: c.deep),
+                  )
+                : Column(
+                    key: const ValueKey('ask'),
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(l.homeRhythmTitle, style: context.type.section),
+                      const SizedBox(height: 4),
+                      Text(
+                        l.homeRhythmBody,
+                        style: context.type.caption.copyWith(color: c.tx2),
+                      ),
+                      const SizedBox(height: 12),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          for (final (r, label) in [
+                            (_Rhythm.mornings, l.homeRhythmMornings),
+                            (_Rhythm.evenings, l.homeRhythmEvenings),
+                            (_Rhythm.both, l.homeRhythmBoth),
+                            (_Rhythm.notNow, l.homeRhythmNotNow),
+                          ])
+                            MfChip(label: label, onTap: () => _choose(r)),
+                        ],
+                      ),
+                    ],
+                  ),
+          ),
         ),
       ),
-    ));
+    );
+  }
+}
+
+/// "Tomorrow · Day 4 of 7": once today's programme day is done, a quiet look
+/// at the next one. It waits; nothing is lost if the person doesn't come.
+class TomorrowProgrammeCard extends ConsumerWidget {
+  const TomorrowProgrammeCard({super.key, this.gap = 0});
+
+  /// Space above the card, only when it shows.
+  final double gap;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final next = ref.watch(engageHomeProvider).value?.tomorrow;
+    if (next == null) return const SizedBox.shrink();
+    final l = context.l10n;
+    final c = context.mf;
+    final t = context.type;
+    final eyebrow = l.homeTomorrowEyebrow(next.label);
+    return _gapped(
+      gap,
+      MfCard(
+        variant: MfCardVariant.soft,
+        padding: const EdgeInsets.all(16),
+        onTap: () => context.push(Routes.programme(next.programme)),
+        semanticLabel:
+            '$eyebrow. ${next.programmeTitle}: ${next.title}. '
+            '${l.homeTomorrowWaits}',
+        child: Row(
+          children: [
+            Container(
+              width: 44,
+              height: 44,
+              decoration: BoxDecoration(
+                color: c.sf,
+                borderRadius: BorderRadius.circular(14),
+              ),
+              alignment: Alignment.center,
+              child: MfIcon(Symbols.wb_twilight, color: c.pri),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    eyebrow,
+                    style: t.caption.copyWith(
+                      color: c.deep,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    '${next.programmeTitle}: ${next.title}',
+                    style: t.body.w5,
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    l.homeTomorrowWaits,
+                    style: t.bodySmall.copyWith(color: c.tx2),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            MfIcon(Symbols.chevron_right, size: 20, color: c.tx2),
+          ],
+        ),
+      ),
+    );
   }
 }

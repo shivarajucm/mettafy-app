@@ -192,8 +192,23 @@ async def test_only_one_programme_at_a_time(client, make_user):
 async def test_programme_day_done_today_quiets_the_home_card(client, make_user):
     _, h = await make_user()
     await client.post("/engage/programmes/better-sleep-7/start", headers=h)
+    before = (await client.get("/engage/home", headers=h)).json()
+    assert before["programme"]["day"] == 1 and before["tomorrow"] is None
     await client.post("/engage/programmes/better-sleep-7/days", json={"day": 1}, headers=h)
-    assert (await client.get("/engage/home", headers=h)).json()["programme"] is None
+    home = (await client.get("/engage/home", headers=h)).json()
+    assert home["programme"] is None
+    # …and a quiet look at the next day takes its place.
+    assert home["tomorrow"]["day"] == 2 and home["tomorrow"]["label"] == "Day 2 of 7"
+    assert home["tomorrow"]["title"] and home["tomorrow"]["programme"] == "better-sleep-7"
+
+
+async def test_no_tomorrow_after_the_last_day(client, make_user):
+    _, h = await make_user()
+    await client.post("/engage/programmes/stress-reset-5/start", headers=h)
+    for n in range(1, 6):
+        await client.post("/engage/programmes/stress-reset-5/days", json={"day": n}, headers=h)
+    home = (await client.get("/engage/home", headers=h)).json()
+    assert home["programme"] is None and home["tomorrow"] is None
 
 
 # ── reminders job ───────────────────────────────────────────────────────────

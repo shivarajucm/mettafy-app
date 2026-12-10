@@ -179,13 +179,19 @@ class PatternProgress {
 /// already saved for tomorrow.
 @immutable
 class TomorrowNote {
-  const TomorrowNote({this.text, this.writtenAt, this.savedForTomorrow = false});
+  const TomorrowNote({
+    this.text,
+    this.writtenAt,
+    this.savedForTomorrow = false,
+  });
 
   factory TomorrowNote.fromJson(Map<String, dynamic> j) {
     final r = j['read'] as Map<String, dynamic>?;
     return TomorrowNote(
       text: r?['text'] as String?,
-      writtenAt: DateTime.tryParse(r?['written_at'] as String? ?? '')?.toLocal(),
+      writtenAt: DateTime.tryParse(
+        r?['written_at'] as String? ?? '',
+      )?.toLocal(),
       savedForTomorrow: j['saved_for_tomorrow'] == true,
     );
   }
@@ -214,6 +220,7 @@ class EngageHome {
     this.recap,
     this.companion,
     this.programme,
+    this.tomorrow,
     this.sky,
     this.pattern,
     this.note,
@@ -229,6 +236,7 @@ class EngageHome {
       recap: opt('recap', WeeklyRecap.fromJson),
       companion: opt('companion', CompanionFollowUp.fromJson),
       programme: opt('programme', ProgrammeToday.fromJson),
+      tomorrow: opt('tomorrow', ProgrammeToday.fromJson),
       sky: opt('sky', CareSky.fromJson),
       pattern: opt('pattern', PatternProgress.fromJson),
       note: opt('note', TomorrowNote.fromJson),
@@ -243,6 +251,9 @@ class EngageHome {
   final WeeklyRecap? recap;
   final CompanionFollowUp? companion;
   final ProgrammeToday? programme;
+
+  /// After today's programme day is done: the next day, waiting.
+  final ProgrammeToday? tomorrow;
   final CareSky? sky;
   final PatternProgress? pattern;
   final TomorrowNote? note;

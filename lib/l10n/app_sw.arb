@@ -1722,6 +1722,8 @@
   "homeWeekMoodDays": "Hali katika siku ulizojiangalia",
   "homeWeekDayMood": "{day}: {mood}",
   "homeWeekNoCheckIn": "hakuna kujiangalia",
+  "homeTomorrowEyebrow": "Kesho · {day}",
+  "homeTomorrowWaits": "Itakuwa hapa wakati wowote utakapokuwa tayari.",
   "insRangeWeek": "Wiki",
   "insRangeMonth": "Mwezi",
   "insRangeQuarter": "Miezi 3",

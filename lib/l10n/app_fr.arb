@@ -1722,6 +1722,8 @@
   "homeWeekMoodDays": "Votre humeur les jours de bilan",
   "homeWeekDayMood": "{day} : {mood}",
   "homeWeekNoCheckIn": "pas de bilan",
+  "homeTomorrowEyebrow": "Demain · {day}",
+  "homeTomorrowWaits": "Ce sera là quand le moment te conviendra.",
   "insRangeWeek": "Semaine",
   "insRangeMonth": "Mois",
   "insRangeQuarter": "3 mois",
