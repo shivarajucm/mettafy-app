@@ -152,11 +152,10 @@ class WellnessApi {
 
   /// How the person felt before and after a practice (1–5, either may be
   /// null). Lets Mettafy learn which practices help this person.
-  Future<void> sessionMood(String id, {int? before, int? after}) =>
-      _api.put('/wellness/sessions/$id/mood', {
-        'before': before,
-        'after': after,
-      });
+  Future<void> sessionMood(String id, {int? before, int? after}) => _api.put(
+    '/wellness/sessions/$id/mood',
+    {'before': before, 'after': after},
+  );
 
   /// Minutes practised per day, oldest first, ending today.
   Future<List<({DateTime day, int minutes})>> practice({int days = 7}) async {
@@ -328,6 +327,8 @@ Activity parseActivity(Map<String, dynamic> j, {String? reason}) {
         'Stop if you feel pain, dizziness, breathlessness or more distressed.',
     instructor: j['instructor'] as String? ?? 'Mettafy practice team',
     reviewedBy: j['reviewed_by'] as String? ?? '',
+    pro: j['pro'] == true,
+    locked: j['locked'] == true,
     chairFriendly: j['chair_friendly'] as bool? ?? false,
     eyesOpen: j['eyes_open'] as bool? ?? false,
     cover: switch (j['cover']) {

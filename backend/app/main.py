@@ -17,6 +17,8 @@ from app.core import media
 from app.core.config import settings
 from app.core.i18n import LanguageMiddleware
 from app.core.db import SessionLocal, engine, init_db
+from app.modules.assessment import engine as assessment_engine
+from app.modules.assessment import processing as assessment_processing
 from app.modules.assessment import wording as assessment_wording
 from app.seed import run_seed
 
@@ -31,8 +33,12 @@ async def lifespan(_: FastAPI):
     await run_seed()
     async with SessionLocal() as db:  # approved questionnaire wording
         await assessment_wording.load(db)
+    async with SessionLocal() as db:  # built-in pathways (drafts) and original stimuli
+        await assessment_engine.ensure_builtin(db)
     job = jobs.start()
+    worker = assessment_processing.start()
     yield
+    await assessment_processing.stop(worker)
     await jobs.stop(job)
     await engine.dispose()
 

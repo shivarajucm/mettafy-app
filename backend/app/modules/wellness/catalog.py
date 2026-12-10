@@ -14,6 +14,12 @@ STOP_BREATH = (
     "Stop and breathe normally if you feel dizzy, light-headed, short of breath, panicky or more distressed."
 )
 
+# Mettafy Pro: longer yoga, meditation and sleep sessions. Breathing,
+# grounding, short sessions and everything the free wind-down routine uses
+# stay free on every plan.
+PREMIUM = frozenset({"loving-kindness", "mindful-walking", "sleep-story", "gentle-evening-flow",
+                     "restorative-yoga"})
+
 PRIYA = "Priya Menon · Meditation teacher"
 ARJUN = "Arjun Shah · Yoga teacher (RYT 500)"
 

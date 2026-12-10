@@ -81,11 +81,17 @@ class Activity {
     this.chairFriendly = false,
     this.eyesOpen = false,
     this.cover,
+    this.pro = false,
+    this.locked = false,
   });
 
   final String id;
   final String title;
   final ActivityCategory category;
+
+  /// Part of Mettafy Pro; [locked] when the member is on the free plan.
+  final bool pro;
+  final bool locked;
   final int minutes;
   final MfArt art;
   final IconData icon;

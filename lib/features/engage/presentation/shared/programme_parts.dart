@@ -8,6 +8,7 @@ import '../../../../core/api/api_client.dart';
 import '../../../../core/design_system/design_system.dart';
 import '../../../../core/i18n/i18n.dart';
 import '../../../../shared/widgets/widgets.dart';
+import '../../../billing/presentation/pro_benefits.dart';
 import '../../data/engage_api.dart';
 
 /// One programme in the list.
@@ -35,10 +36,11 @@ class ProgrammeTile extends StatelessWidget {
                 MfBadge(l.engageWhyCheck, tone: MfTone.primary),
               if (p.why == ProgrammeWhy.goal)
                 MfBadge(l.engageWhyGoal, tone: MfTone.cyan),
+              if (p.locked) const ProBadge(),
               if (p.draft) MfBadge(l.engageDraft, tone: MfTone.warn),
             ],
           ),
-          if (p.why != null || p.draft) const SizedBox(height: 12),
+          if (p.why != null || p.draft || p.locked) const SizedBox(height: 12),
           Text(p.title, style: context.type.section),
           const SizedBox(height: 4),
           Text(
@@ -47,6 +49,13 @@ class ProgrammeTile extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(p.summary, style: context.type.body.copyWith(color: c.tx2)),
+          if (p.locked && !p.active) ...[
+            const SizedBox(height: 8),
+            Text(
+              l.billProgrammeFreePreview,
+              style: context.type.caption.copyWith(color: c.pri),
+            ),
+          ],
           if (p.active) ...[
             const SizedBox(height: 12),
             MfProgressBar(
@@ -213,6 +222,17 @@ class _ProgrammeDetailBodyState extends ConsumerState<ProgrammeDetailBody> {
         const SizedBox(height: 8),
         Text(p.summary, style: context.type.body),
         const SizedBox(height: 16),
+        if (p.waitingForPro) ...[
+          _ProContinueCard(
+            onTap: () => showProSheet(context, ProFeature.programmes),
+          ),
+          const SizedBox(height: 16),
+        ] else if (p.locked) ...[
+          _ProPreviewNote(
+            onTap: () => showProSheet(context, ProFeature.programmes),
+          ),
+          const SizedBox(height: 16),
+        ],
         if (p.active)
           MfProgressBar(
             value: p.doneCount / p.days,
@@ -245,9 +265,10 @@ class _ProgrammeDetailBodyState extends ConsumerState<ProgrammeDetailBody> {
           _DayCard(
             d: d,
             active: p.active,
-            isNext: p.active && d.day == p.nextDay,
+            isNext: p.active && d.day == p.nextDay && !d.proLocked,
             busy: _busy,
             onDone: () => _done(p, d.day),
+            onPro: () => showProSheet(context, ProFeature.programmes),
           ),
           const SizedBox(height: 12),
         ],
@@ -273,20 +294,23 @@ class _DayCard extends StatelessWidget {
     required this.isNext,
     required this.busy,
     required this.onDone,
+    required this.onPro,
   });
 
   final ProgrammeDay d;
   final bool active, isNext, busy;
-  final VoidCallback onDone;
+  final VoidCallback onDone, onPro;
 
   @override
   Widget build(BuildContext context) {
     final c = context.mf;
     final l = context.l10n;
-    final locked = active && !d.open;
+    final pro = d.proLocked;
+    final locked = pro || (active && !d.open);
     return MfCard(
       variant: isNext ? MfCardVariant.normal : MfCardVariant.outline,
       padding: const EdgeInsets.all(16),
+      onTap: pro ? onPro : null,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -294,6 +318,8 @@ class _DayCard extends StatelessWidget {
             children: [
               if (d.done)
                 MfIcon(Symbols.check_circle, color: c.ok, size: 20)
+              else if (pro)
+                MfIcon(Symbols.workspace_premium, color: c.pri, size: 20)
               else if (locked)
                 MfIcon(Symbols.lock, color: c.tx3, size: 20)
               else
@@ -312,7 +338,12 @@ class _DayCard extends StatelessWidget {
                 ? context.type.body.copyWith(color: c.tx2)
                 : context.type.body.w5,
           ),
-          if (locked)
+          if (pro)
+            Text(
+              l.billLockedDay,
+              style: context.type.caption.copyWith(color: c.pri),
+            )
+          else if (locked)
             Text(
               l.engageDayOpens,
               style: context.type.caption.copyWith(color: c.tx3),
@@ -343,6 +374,72 @@ class _DayCard extends StatelessWidget {
               ],
             ),
           ],
+        ],
+      ),
+    );
+  }
+}
+
+/// Free plan, not finished the preview yet: what is free and what isn't,
+/// said once, calmly.
+class _ProPreviewNote extends StatelessWidget {
+  const _ProPreviewNote({required this.onTap});
+  final VoidCallback onTap;
+  @override
+  Widget build(BuildContext context) {
+    final c = context.mf;
+    final l = context.l10n;
+    return Row(
+      children: [
+        MfIcon(Symbols.workspace_premium, size: 18, color: c.pri),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Text(
+            l.billProgrammeFreePreview,
+            style: context.type.bodySmall.copyWith(color: c.tx2),
+          ),
+        ),
+        const SizedBox(width: 8),
+        MfLink(l.billSeePro, onTap: onTap),
+      ],
+    );
+  }
+}
+
+/// Day 1 done on the free plan: how to carry on. Nothing done is lost.
+class _ProContinueCard extends StatelessWidget {
+  const _ProContinueCard({required this.onTap});
+  final VoidCallback onTap;
+  @override
+  Widget build(BuildContext context) {
+    final c = context.mf;
+    final l = context.l10n;
+    return MfCard(
+      padding: const EdgeInsets.all(20),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          MfIconTile(Symbols.workspace_premium, tone: MfTone.primary),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l.billSheetProgrammeTitle, style: context.type.cardTitle),
+                const SizedBox(height: 4),
+                Text(
+                  l.billSheetProgrammeBody,
+                  style: context.type.bodySmall.copyWith(color: c.tx2),
+                ),
+                const SizedBox(height: 12),
+                MfButton(
+                  label: l.billContinueWithPro,
+                  icon: Symbols.workspace_premium,
+                  onPressed: onTap,
+                ),
+              ],
+            ),
+          ),
         ],
       ),
     );

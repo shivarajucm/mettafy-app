@@ -57,6 +57,11 @@ Neither side ships something unsafe by accident:
    Mumbai (ap-south-1) region for a project made for India. Turn on daily
    backups (Pro plan) or point-in-time recovery.
 
+6. Cloudinary: set `CLOUDINARY_URL=cloudinary://<key>:<secret>@<cloud>` in
+   `.env.production`. The API refuses to start in production without it.
+   Assessment recordings and media are stored as `authenticated` (private)
+   assets. See `docs/ASSESSMENT_ENGINE.md` §9.
+
 Updating: `git pull` (or copy the files), then
 `docker compose -f docker-compose.prod.yml up -d --build api`.
 
@@ -120,6 +125,11 @@ until the website ones are done.
   DPDP Act expects personal data to be erased once its purpose ends unless
   a law requires keeping it, so ask the lawyer to confirm a retention period
   (set `COLD_STORAGE_DAYS`) and update the privacy policy to match.
+- **Guided assessments**: each pathway needs clinical approval and
+  publishing in the admin before members see it. Confirm the DASS-21 and
+  K10 licences. Add what recordings measure, how long they are kept, and
+  Cloudinary as a processor to the privacy policy. See
+  `docs/ASSESSMENT_ENGINE.md` §10.
 - **App fonts** are fetched from Google Fonts at runtime
   (`GoogleFonts.config.allowRuntimeFetching` in `lib/main.dart`). Bundle them
   before launch so members' devices don't contact Google.

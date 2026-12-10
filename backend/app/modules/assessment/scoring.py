@@ -42,6 +42,9 @@ class DomainScore:
     band: str | None
     answered: int
     mean: float | None = None
+    # Published subscale score (DASS-21: item sum × 2) and its range.
+    score: int | None = None
+    max_score: int | None = None
 
 
 @dataclass
@@ -174,6 +177,8 @@ def score(ins: Instrument, answers: dict[int, int], skipped: set[int] | frozense
     safety = safety_flag or any(is_safety_response(ins, i, v) for i, v in answers.items())
     if ins.domains:
         return _score_domains(ins, answers, skipped, safety)
+    if ins.method == "subscales":
+        return _score_subscales(ins, answers, safety)
     if ins.method != "bands":
         return _score_rule(ins, answers, safety)
 
@@ -258,6 +263,30 @@ def _asrs(ins: Instrument, a: dict[int, int]) -> tuple[int, int, bool, list[str]
     count = sum(1 for i, q in enumerate(ins.items) if a[i] >= q.threshold)
     positive = count >= ins.positive_at
     return count, len(ins.items), positive, ["symptom_count_met"] if positive else []
+
+
+# ── Subscale instruments (DASS-21) ──────────────────────────────────────────
+def _score_subscales(ins: Instrument, answers: dict[int, int], safety: bool) -> ScoreResult:
+    """Each subscale is scored on its own (item sum × multiplier) and banded
+    with its own published ranges. Every item is needed: the scoring guide
+    does not cover missing answers here, so no subscale is shown from a
+    partial set. The overall band is the highest subscale band; there is no
+    combined score."""
+    n = len(ins.items)
+    if n == 0 or any(i not in answers for i in range(n)):
+        return ScoreResult(answered=len(answers), total=n, skipped=0, complete=False, safety_flag=safety)
+    domains: list[DomainScore] = []
+    review = False
+    for area, typical_to, mild_to, review_at in ins.subscales:
+        idx = [i for i, q in enumerate(ins.items) if q.domain == area]
+        value = sum(item_value(ins, i, answers[i]) for i in idx) * ins.multiplier
+        top = sum(_max(ins, i) for i in idx) * ins.multiplier
+        band = "typical" if value <= typical_to else "mild" if value <= mild_to else "elevated"
+        review = review or value >= review_at
+        domains.append(DomainScore(area, band, len(idx), score=value, max_score=top))
+    overall = max((d.band for d in domains), key=lambda b: _ORDER[b])
+    return ScoreResult(answered=n, total=n, skipped=0, complete=True, band=overall, review_recommended=review,
+                       safety_flag=safety, domains=domains)
 
 
 # ── Multi-area checks ───────────────────────────────────────────────────────

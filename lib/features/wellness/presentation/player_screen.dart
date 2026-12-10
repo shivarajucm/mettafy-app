@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
+import '../../billing/presentation/pro_benefits.dart';
 import '../../../core/i18n/i18n.dart';
 import '../../../app/router/routes.dart';
 import '../../../core/design_system/design_system.dart';
@@ -81,8 +82,17 @@ class _PlayerScreenState extends ConsumerState<_Player>
     _timer = Timer.periodic(_tick, (_) => _advance());
     // Opens a practice session (after this frame: providers can't change
     // while the tree builds). Never blocks the practice.
-    Future.microtask(() {
-      if (mounted) ref.read(sessionTrackerProvider.notifier).start(widget.id);
+    Future.microtask(() async {
+      if (!mounted) return;
+      if (_a.locked) {
+        // Opened by a link on the free plan: explain, then go back.
+        await showProSheet(context, ProFeature.library);
+        if (mounted && Navigator.of(context).canPop()) {
+          Navigator.of(context).pop();
+        }
+        return;
+      }
+      ref.read(sessionTrackerProvider.notifier).start(widget.id);
     });
   }
 

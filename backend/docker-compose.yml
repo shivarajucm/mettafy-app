@@ -20,6 +20,7 @@ services:
       - ./pytest.ini:/srv/pytest.ini
       - ./media:/srv/media # session covers and banners (see media/README.md)
       - ./licensed:/srv/licensed:ro # approved questionnaire wording (see licensed/README.md)
+      - ./storage:/srv/storage # private assessment media when CLOUDINARY_URL is empty (git-ignored)
     command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
     restart: unless-stopped
 

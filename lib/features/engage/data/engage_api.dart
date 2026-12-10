@@ -301,6 +301,7 @@ class ProgrammeDay {
     required this.reflect,
     required this.done,
     required this.open,
+    this.proLocked = false,
   });
 
   factory ProgrammeDay.fromJson(Map<String, dynamic> j) => ProgrammeDay(
@@ -311,11 +312,15 @@ class ProgrammeDay {
     reflect: j['reflect'] as String? ?? '',
     done: j['done'] == true,
     open: j['open'] == true,
+    proLocked: j['locked'] == true,
   );
 
   final int day;
   final String title, intro, activity, reflect;
   final bool done, open;
+
+  /// Past the free preview on the free plan: title only, opens with Pro.
+  final bool proLocked;
 }
 
 @immutable
@@ -332,6 +337,8 @@ class Programme {
     this.doneCount = 0,
     this.nextDay,
     this.dayList = const [],
+    this.locked = false,
+    this.waitingForPro = false,
   });
 
   factory Programme.fromJson(Map<String, dynamic> j) {
@@ -351,6 +358,8 @@ class Programme {
       status: e?['status'] as String?,
       doneCount: (e?['done'] as num?)?.toInt() ?? 0,
       nextDay: (e?['next_day'] as num?)?.toInt(),
+      locked: j['locked'] == true,
+      waitingForPro: e?['waiting_for_pro'] == true,
       dayList: [
         for (final d in (j['day_list'] as List? ?? const []))
           ProgrammeDay.fromJson(d as Map<String, dynamic>),
@@ -369,6 +378,12 @@ class Programme {
   /// active | finished | null (not started).
   final String? status;
   final List<ProgrammeDay> dayList;
+
+  /// Free plan: day 1 is open as a preview, the rest needs Pro.
+  final bool locked;
+
+  /// Started, the free day is done and the next day needs Pro.
+  final bool waitingForPro;
 
   bool get active => status == 'active';
   bool get finished => status == 'finished';

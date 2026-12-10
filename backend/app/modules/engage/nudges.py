@@ -146,7 +146,8 @@ async def run(db: AsyncSession, at: datetime, *, dry_run: bool = False) -> dict:
         lang = language_for(user)
         e = await S.active_enrolment(db, user.id)
         p = P.get(e.programme) if e else None
-        card = S.today_card(p, e, day, lang) if p and P.offered(p) else None
+        card = (S.today_card(p, e, day, lang, pro=await S.is_pro(db, user.id))
+                if p and P.offered(p) else None)
         recap_ready = False
         if slot == "evening" and day.weekday() == 6:
             recap_ready = await S.recap(db, user, day, lang, trends=False) is not None

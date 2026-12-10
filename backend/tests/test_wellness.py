@@ -372,14 +372,14 @@ async def test_uncomfortable_suppresses_for_this_person_only(client, make_user, 
 
 async def test_made_worse_offers_support_and_crisis_resources(client, make_user, catalog):
     h = await _member(client, make_user)
-    s = (await client.post("/wellness/sessions", json={"activity_slug": "loving-kindness"}, headers=h)).json()
-    r = await client.post("/wellness/activities/loving-kindness/feedback",
+    s = (await client.post("/wellness/sessions", json={"activity_slug": "loving-kindness-hard-days"}, headers=h)).json()
+    r = await client.post("/wellness/activities/loving-kindness-hard-days/feedback",
                           json={"rating": "made_worse", "session_id": s["id"]}, headers=h)
     body = r.json()
     assert r.status_code == 200 and body["suppressed"]
     assert any(x["number"] == "14416" for x in body["support"]["resources"])
     assert {o["kind"] for o in body["support"]["options"]} == {"companion", "professional", "crisis"}
-    d = (await client.get("/wellness/activities/loving-kindness", headers=h)).json()
+    d = (await client.get("/wellness/activities/loving-kindness-hard-days", headers=h)).json()
     assert d["suppressed"] and d["my_feedback"] == "made_worse"
 
 
@@ -523,3 +523,41 @@ async def test_banners_and_static_files(client, make_user, monkeypatch):
         f.unlink(missing_ok=True)
     assert media.image_url("covers", "../etc/passwd") is None
     assert media.image_url("covers", "Bad Name") is None
+
+
+# ── Mettafy Pro: the premium library ────────────────────────────────────────
+async def test_premium_sessions_are_marked_and_locked_on_free(client, make_user, catalog):
+    h = await _member(client, make_user)
+    items = {i["slug"]: i for i in (await client.get("/wellness/activities", headers=h)).json()["items"]}
+    assert items["restorative-yoga"]["pro"] and items["restorative-yoga"]["locked"]
+    # Breathing, grounding, short sessions and the wind-down body scan stay free.
+    for slug in ("breathing-reset", "five-senses", "chair-yoga", "body-scan-sleep", "wind-down"):
+        assert not items[slug]["pro"] and not items[slug]["locked"]
+    d = (await client.get("/wellness/activities/gentle-evening-flow", headers=h)).json()
+    assert d["locked"] and d["description"] and d["steps"] == [] and d["stages"] == []
+    assert d["transcript"] is None
+    r = await client.post("/wellness/sessions", json={"activity_slug": "restorative-yoga"}, headers=h)
+    assert r.status_code == 402 and "stay free" in r.json()["detail"]
+
+
+async def test_pro_opens_premium_sessions(client, make_user, catalog, db):
+    from app.modules.billing.service import activate
+
+    uid, h = await make_user()
+    await activate(db, uid, "monthly")
+    await db.commit()
+    d = (await client.get("/wellness/activities/gentle-evening-flow", headers=h)).json()
+    assert d["pro"] and not d["locked"] and d["steps"] and d["stages"]
+    r = await client.post("/wellness/sessions", json={"activity_slug": "restorative-yoga"}, headers=h)
+    assert r.status_code == 201
+
+
+async def test_free_routines_skip_premium_sessions(client, make_user, catalog):
+    from app.modules.wellness.catalog import PREMIUM
+
+    assert "body-scan-sleep" not in PREMIUM and "wind-down" not in PREMIUM  # used by the free wind-down
+    for goals in (["sleep"], ["stress"], ["calm"], ["energy"]):
+        h = await _member(client, make_user, profile={"goals": goals})
+        r = (await client.get("/wellness/routine/today", headers=h)).json()
+        slugs = {i["activity"]["slug"] for i in r["items"]}
+        assert slugs and not slugs & PREMIUM, (goals, slugs)

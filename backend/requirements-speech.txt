@@ -1,0 +1,5 @@
+# Optional: speech-to-text for the assessment speech tasks
+# (TRANSCRIBE_BACKEND=faster_whisper). CPU int8; the "small" model is ~500 MB
+# and is downloaded on first use. MIT licensed (faster-whisper, CTranslate2,
+# Whisper weights).
+faster-whisper==1.1.0

@@ -9,6 +9,7 @@ import '../../../../core/design_system/design_system.dart';
 import '../../../../core/i18n/i18n.dart';
 import '../../../../core/responsive/responsive_layout.dart';
 import '../../../../shared/widgets/widgets.dart';
+import '../../../billing/presentation/pro_benefits.dart';
 import '../../../billing/presentation/pro_offer.dart'
     show preferredPlanProvider;
 import '../../../billing/data/billing_api.dart';
@@ -183,6 +184,7 @@ class _SubscriptionPanelState extends ConsumerState<SubscriptionPanel> {
                 );
               },
             ),
+          if (!pro) const ProBenefitsGrid(),
           if (plans.length > 1)
             MfSegmented<String>(
               items: [for (final p in plans) p.code],

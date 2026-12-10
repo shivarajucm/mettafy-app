@@ -126,3 +126,21 @@ class AssessmentWording(IdMixin, Base):
     notes: Mapped[str] = mapped_column(Text, default="")
     verified_by: Mapped[str | None] = mapped_column(String(200))
     verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+# The multimodal engine's tables (pathways, runs, media library) live in
+# engine_models.py; importing them here registers them with the module.
+from .engine_models import (  # noqa: E402,F401
+    AssessmentDecision,
+    AssessmentJob,
+    AssessmentMediaAsset,
+    AssessmentMediaCollection,
+    AssessmentMediaUsage,
+    AssessmentMediaVersion,
+    AssessmentPathway,
+    AssessmentRecording,
+    AssessmentReport,
+    AssessmentReviewer,
+    AssessmentRun,
+    AssessmentRunTask,
+)

@@ -1,0 +1,900 @@
+{
+  "engTitle": "Guided assessment",
+  "@engTitle": {
+    "description": "Guided multimodal assessment"
+  },
+  "engGuidedTitle": "Guided assessments",
+  "@engGuidedTitle": {
+    "description": "Guided multimodal assessment"
+  },
+  "engGuidedIntro": "Several short steps in one sitting: questions, simple games and, only if you choose, voice or video. You can leave out any step.",
+  "@engGuidedIntro": {
+    "description": "Guided multimodal assessment"
+  },
+  "engContinueProgress": "Continue · {done} of {total} steps done",
+  "@engContinueProgress": {
+    "description": "Guided multimodal assessment",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "engAssignedContinue": "From your professional · {done} of {total} steps done",
+  "@engAssignedContinue": {
+    "description": "Guided multimodal assessment",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "engAboutMinutes": "About {minutes} min",
+  "@engAboutMinutes": {
+    "description": "Guided multimodal assessment",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "engMinShort": "{minutes} min",
+  "@engMinShort": {
+    "description": "Guided multimodal assessment",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "engProBadge": "Pro",
+  "@engProBadge": {
+    "description": "Guided multimodal assessment"
+  },
+  "engDraftBadge": "Preview: not yet reviewed",
+  "@engDraftBadge": {
+    "description": "Guided multimodal assessment"
+  },
+  "engOptional": "{what} (optional)",
+  "@engOptional": {
+    "description": "Guided multimodal assessment",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "engOnlyIfNeeded": "Only if your answers call for it",
+  "@engOnlyIfNeeded": {
+    "description": "Guided multimodal assessment"
+  },
+  "engYouCanLeaveOut": "You can leave this out",
+  "@engYouCanLeaveOut": {
+    "description": "Guided multimodal assessment"
+  },
+  "engModeQuick": "Quick",
+  "@engModeQuick": {
+    "description": "Guided multimodal assessment"
+  },
+  "engModeStandard": "Standard",
+  "@engModeStandard": {
+    "description": "Guided multimodal assessment"
+  },
+  "engModeComprehensive": "In depth",
+  "@engModeComprehensive": {
+    "description": "Guided multimodal assessment"
+  },
+  "engModalityQuestions": "Questions",
+  "@engModalityQuestions": {
+    "description": "Guided multimodal assessment"
+  },
+  "engModalityVisual": "Games",
+  "@engModalityVisual": {
+    "description": "Guided multimodal assessment"
+  },
+  "engModalityAudio": "Listening or voice",
+  "@engModalityAudio": {
+    "description": "Guided multimodal assessment"
+  },
+  "engModalityVideo": "Video",
+  "@engModalityVideo": {
+    "description": "Guided multimodal assessment"
+  },
+  "engLayerValidated": "Standard questionnaire",
+  "@engLayerValidated": {
+    "description": "Guided multimodal assessment"
+  },
+  "engLayerCognitive": "Thinking task",
+  "@engLayerCognitive": {
+    "description": "Guided multimodal assessment"
+  },
+  "engLayerSelfReport": "How you feel now",
+  "@engLayerSelfReport": {
+    "description": "Guided multimodal assessment"
+  },
+  "engLayerExploratory": "Exploratory",
+  "@engLayerExploratory": {
+    "description": "Guided multimodal assessment"
+  },
+  "engWhatItLooksAt": "What it looks at",
+  "@engWhatItLooksAt": {
+    "description": "Guided multimodal assessment"
+  },
+  "engBeforeYouStart": "Before you start",
+  "@engBeforeYouStart": {
+    "description": "Guided multimodal assessment"
+  },
+  "engWhatItCannotDo": "What it cannot do",
+  "@engWhatItCannotDo": {
+    "description": "Guided multimodal assessment"
+  },
+  "engBeginPathway": "Begin",
+  "@engBeginPathway": {
+    "description": "Guided multimodal assessment"
+  },
+  "engBackToAssess": "Back to assessments",
+  "@engBackToAssess": {
+    "description": "Guided multimodal assessment"
+  },
+  "engPathwayMissing": "We couldn't load this assessment.",
+  "@engPathwayMissing": {
+    "description": "Guided multimodal assessment"
+  },
+  "engProTitle": "Part of Mettafy Pro",
+  "@engProTitle": {
+    "description": "Guided multimodal assessment"
+  },
+  "engProBody": "This guided assessment comes with Mettafy Pro. The single questionnaires and help in a crisis stay free.",
+  "@engProBody": {
+    "description": "Guided multimodal assessment"
+  },
+  "engSeePlans": "See plans",
+  "@engSeePlans": {
+    "description": "Guided multimodal assessment"
+  },
+  "engTryAgain": "Try again",
+  "@engTryAgain": {
+    "description": "Guided multimodal assessment"
+  },
+  "engClose": "Close",
+  "@engClose": {
+    "description": "Guided multimodal assessment"
+  },
+  "engPause": "Pause",
+  "@engPause": {
+    "description": "Guided multimodal assessment"
+  },
+  "engProgressLabel": "{percent}% done",
+  "@engProgressLabel": {
+    "description": "Guided multimodal assessment",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "engPausedToast": "Paused. Pick up where you left off from Assessments.",
+  "@engPausedToast": {
+    "description": "Guided multimodal assessment"
+  },
+  "engLeaveTitle": "Stop this assessment?",
+  "@engLeaveTitle": {
+    "description": "Guided multimodal assessment"
+  },
+  "engLeaveBody": "Your progress in this assessment and any recordings will be deleted. Questionnaire results you already finished stay in your history.",
+  "@engLeaveBody": {
+    "description": "Guided multimodal assessment"
+  },
+  "engKeepGoing": "Keep going",
+  "@engKeepGoing": {
+    "description": "Guided multimodal assessment"
+  },
+  "engLeaveAndDelete": "Stop and delete",
+  "@engLeaveAndDelete": {
+    "description": "Guided multimodal assessment"
+  },
+  "engPausedTitle": "Paused",
+  "@engPausedTitle": {
+    "description": "Guided multimodal assessment"
+  },
+  "engPausedBody": "{done} of {total} steps done. Carry on whenever you're ready.",
+  "@engPausedBody": {
+    "description": "Guided multimodal assessment",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "engResume": "Carry on",
+  "@engResume": {
+    "description": "Guided multimodal assessment"
+  },
+  "engProcessingTitle": "Putting your report together",
+  "@engProcessingTitle": {
+    "description": "Guided multimodal assessment"
+  },
+  "engProcessingBody": "We're measuring your recordings. This usually takes under a minute, and you can leave this screen: the report will be waiting.",
+  "@engProcessingBody": {
+    "description": "Guided multimodal assessment"
+  },
+  "engDoneTitle": "All done. Thank you.",
+  "@engDoneTitle": {
+    "description": "Guided multimodal assessment"
+  },
+  "engDoneBody": "Your report is ready.",
+  "@engDoneBody": {
+    "description": "Guided multimodal assessment"
+  },
+  "engDoneReview": "Your report is ready. Some of your answers are in a range where we suggest talking with a professional.",
+  "@engDoneReview": {
+    "description": "Guided multimodal assessment"
+  },
+  "engSeeReport": "See your report",
+  "@engSeeReport": {
+    "description": "Guided multimodal assessment"
+  },
+  "engEndedTitle": "This assessment has ended",
+  "@engEndedTitle": {
+    "description": "Guided multimodal assessment"
+  },
+  "engEndedBody": "You can start a new one any time from Assessments.",
+  "@engEndedBody": {
+    "description": "Guided multimodal assessment"
+  },
+  "engRetryTitle": "{task} may not have measured well",
+  "@engRetryTitle": {
+    "description": "Guided multimodal assessment",
+    "placeholders": {
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "engRetryBody": "Noise, an interruption or a short recording can affect it. You can try once more, or carry on: the report will say it may be less reliable.",
+  "@engRetryBody": {
+    "description": "Guided multimodal assessment"
+  },
+  "engCarryOn": "Carry on",
+  "@engCarryOn": {
+    "description": "Guided multimodal assessment"
+  },
+  "engSkipThisStep": "I can't do this step",
+  "@engSkipThisStep": {
+    "description": "Guided multimodal assessment"
+  },
+  "engStepNotSupported": "This step isn't available on this device.",
+  "@engStepNotSupported": {
+    "description": "Guided multimodal assessment"
+  },
+  "engConsentTitle": "Before you begin",
+  "@engConsentTitle": {
+    "description": "Guided multimodal assessment"
+  },
+  "engConsentIntro": "This assessment helps you understand how you've been. It can't diagnose anything, and it isn't a substitute for a professional.",
+  "@engConsentIntro": {
+    "description": "Guided multimodal assessment"
+  },
+  "engConsentAck": "I understand this is a check-in, not a diagnosis",
+  "@engConsentAck": {
+    "description": "Guided multimodal assessment"
+  },
+  "engConsentProcessing": "Mettafy may score my answers and tasks to build my report",
+  "@engConsentProcessing": {
+    "description": "Guided multimodal assessment"
+  },
+  "engConsentOptional": "Optional",
+  "@engConsentOptional": {
+    "description": "Guided multimodal assessment"
+  },
+  "engConsentAudio": "Record my voice for the speaking steps",
+  "@engConsentAudio": {
+    "description": "Guided multimodal assessment"
+  },
+  "engConsentAudioBody": "We measure timing and pauses, never who you are. Without this, the speaking steps are left out.",
+  "@engConsentAudioBody": {
+    "description": "Guided multimodal assessment"
+  },
+  "engConsentVideo": "Record video for the video conversation",
+  "@engConsentVideo": {
+    "description": "Guided multimodal assessment"
+  },
+  "engConsentVideoBody": "We check whether your face is visible and the lighting, never your emotions. Needs your voice too.",
+  "@engConsentVideoBody": {
+    "description": "Guided multimodal assessment"
+  },
+  "engConsentKeep": "Keep my recordings for 7 days",
+  "@engConsentKeep": {
+    "description": "Guided multimodal assessment"
+  },
+  "engConsentKeepBody": "Otherwise they are deleted as soon as they've been measured.",
+  "@engConsentKeepBody": {
+    "description": "Guided multimodal assessment"
+  },
+  "engConsentRevocable": "You can change these any time in Privacy, and delete recordings from your report.",
+  "@engConsentRevocable": {
+    "description": "Guided multimodal assessment"
+  },
+  "engAgreeContinue": "Agree and continue",
+  "@engAgreeContinue": {
+    "description": "Guided multimodal assessment"
+  },
+  "engReadyTitle": "A quick check",
+  "@engReadyTitle": {
+    "description": "Guided multimodal assessment"
+  },
+  "engReadyIntro": "Find a quiet spot where you won't be interrupted for a few minutes.",
+  "@engReadyIntro": {
+    "description": "Guided multimodal assessment"
+  },
+  "engReadyNothingNeeded": "Nothing to set up for this one.",
+  "@engReadyNothingNeeded": {
+    "description": "Guided multimodal assessment"
+  },
+  "engMicrophone": "Microphone",
+  "@engMicrophone": {
+    "description": "Guided multimodal assessment"
+  },
+  "engCamera": "Camera",
+  "@engCamera": {
+    "description": "Guided multimodal assessment"
+  },
+  "engDeviceReady": "Ready",
+  "@engDeviceReady": {
+    "description": "Guided multimodal assessment"
+  },
+  "engDeviceDenied": "Permission not given",
+  "@engDeviceDenied": {
+    "description": "Guided multimodal assessment"
+  },
+  "engDeviceUnsupported": "Not available on this device",
+  "@engDeviceUnsupported": {
+    "description": "Guided multimodal assessment"
+  },
+  "engDeviceChecking": "Checking…",
+  "@engDeviceChecking": {
+    "description": "Guided multimodal assessment"
+  },
+  "engDeniedNote": "Steps that need it will be left out. You can allow it in your device settings and come back.",
+  "@engDeniedNote": {
+    "description": "Guided multimodal assessment"
+  },
+  "engSoundQuestion": "Can you play sound right now?",
+  "@engSoundQuestion": {
+    "description": "Guided multimodal assessment"
+  },
+  "engSoundOn": "Yes, sound is on",
+  "@engSoundOn": {
+    "description": "Guided multimodal assessment"
+  },
+  "engSoundOff": "Not right now",
+  "@engSoundOff": {
+    "description": "Guided multimodal assessment"
+  },
+  "engStart": "Start",
+  "@engStart": {
+    "description": "Guided multimodal assessment"
+  },
+  "engBegin": "Begin",
+  "@engBegin": {
+    "description": "Guided multimodal assessment"
+  },
+  "engLeaveOut": "Leave this out",
+  "@engLeaveOut": {
+    "description": "Guided multimodal assessment"
+  },
+  "engNotNow": "Skip",
+  "@engNotNow": {
+    "description": "Guided multimodal assessment"
+  },
+  "engSkipNote": "Skipped steps are listed in your report so it's clear what it is based on.",
+  "@engSkipNote": {
+    "description": "Guided multimodal assessment"
+  },
+  "engContinue": "Continue",
+  "@engContinue": {
+    "description": "Guided multimodal assessment"
+  },
+  "engStartTask": "I'm ready",
+  "@engStartTask": {
+    "description": "Guided multimodal assessment"
+  },
+  "engDone": "Done",
+  "@engDone": {
+    "description": "Guided multimodal assessment"
+  },
+  "engSaving": "Saving",
+  "@engSaving": {
+    "description": "Guided multimodal assessment"
+  },
+  "engKeyboardHint": "On a computer you can press the space bar instead of tapping.",
+  "@engKeyboardHint": {
+    "description": "Guided multimodal assessment"
+  },
+  "engTargetIntro1": "Shapes will appear one at a time in the box.",
+  "@engTargetIntro1": {
+    "description": "Guided multimodal assessment"
+  },
+  "engTargetIntro2": "Tap as quickly as you can when you see this shape, and do nothing for any other.",
+  "@engTargetIntro2": {
+    "description": "Guided multimodal assessment"
+  },
+  "engToneIntro1": "You'll hear a high tone and a low tone, in random order.",
+  "@engToneIntro1": {
+    "description": "Guided multimodal assessment"
+  },
+  "engToneIntro2": "Tap as quickly as you can when you hear the high tone, and do nothing for the low one.",
+  "@engToneIntro2": {
+    "description": "Guided multimodal assessment"
+  },
+  "engTapLabel": "Response area. Tap or press space.",
+  "@engTapLabel": {
+    "description": "Guided multimodal assessment"
+  },
+  "engTapHint": "Tap only for the target. It's fine to miss a few.",
+  "@engTapHint": {
+    "description": "Guided multimodal assessment"
+  },
+  "engPlayHigh": "Play the high tone",
+  "@engPlayHigh": {
+    "description": "Guided multimodal assessment"
+  },
+  "engPlayLow": "Play the low tone",
+  "@engPlayLow": {
+    "description": "Guided multimodal assessment"
+  },
+  "engMemoryIntro1": "We'll show you some shapes, one at a time. Try to remember them.",
+  "@engMemoryIntro1": {
+    "description": "Guided multimodal assessment"
+  },
+  "engMemoryIntro2": "There are {count} shapes. Afterwards you'll pick them out from a larger set, and again a little later.",
+  "@engMemoryIntro2": {
+    "description": "Guided multimodal assessment",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "engMemoryShapeOf": "Shape {n} of {total}",
+  "@engMemoryShapeOf": {
+    "description": "Guided multimodal assessment",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "engMemoryPick": "Pick the shapes you saw.",
+  "@engMemoryPick": {
+    "description": "Guided multimodal assessment"
+  },
+  "engMemoryPickAgain": "One more time: pick the shapes you saw at the start.",
+  "@engMemoryPickAgain": {
+    "description": "Guided multimodal assessment"
+  },
+  "engMemoryWait": "Breathe slowly for a moment. {seconds} s",
+  "@engMemoryWait": {
+    "description": "Guided multimodal assessment",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "engPatternIntro1": "Each puzzle is a grid with one piece missing. Choose the piece that fits the pattern.",
+  "@engPatternIntro1": {
+    "description": "Guided multimodal assessment"
+  },
+  "engPatternIntro2": "You have up to {seconds} seconds for each. Take your time; there's no penalty for guessing.",
+  "@engPatternIntro2": {
+    "description": "Guided multimodal assessment",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "engPatternOf": "Puzzle {n} of {total}",
+  "@engPatternOf": {
+    "description": "Guided multimodal assessment",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "engSecondsLeft": "{seconds} s",
+  "@engSecondsLeft": {
+    "description": "Guided multimodal assessment",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "engPatternChoose": "Which piece completes it?",
+  "@engPatternChoose": {
+    "description": "Guided multimodal assessment"
+  },
+  "engOptionN": "Option {n}",
+  "@engOptionN": {
+    "description": "Guided multimodal assessment",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "engSwitchIntro1": "A shape appears with a rule above it: COLOUR or SHAPE.",
+  "@engSwitchIntro1": {
+    "description": "Guided multimodal assessment"
+  },
+  "engSwitchIntro2": "For COLOUR: blue goes left, orange goes right. For SHAPE: circle goes left, square goes right.",
+  "@engSwitchIntro2": {
+    "description": "Guided multimodal assessment"
+  },
+  "engSwitchKeys": "On a computer, use F or ← for left and J or → for right.",
+  "@engSwitchKeys": {
+    "description": "Guided multimodal assessment"
+  },
+  "engSwitchCueColour": "COLOUR",
+  "@engSwitchCueColour": {
+    "description": "Guided multimodal assessment"
+  },
+  "engSwitchCueShape": "SHAPE",
+  "@engSwitchCueShape": {
+    "description": "Guided multimodal assessment"
+  },
+  "engColourBlue": "Blue",
+  "@engColourBlue": {
+    "description": "Guided multimodal assessment"
+  },
+  "engColourOrange": "Orange",
+  "@engColourOrange": {
+    "description": "Guided multimodal assessment"
+  },
+  "engShapeCircle": "Circle",
+  "@engShapeCircle": {
+    "description": "Guided multimodal assessment"
+  },
+  "engShapeSquare": "Square",
+  "@engShapeSquare": {
+    "description": "Guided multimodal assessment"
+  },
+  "engFacesIntro1": "You'll see photos of faces. Choose the word that best fits each expression.",
+  "@engFacesIntro1": {
+    "description": "Guided multimodal assessment"
+  },
+  "engFacesIntro2": "Go with your first impression. There's no time limit.",
+  "@engFacesIntro2": {
+    "description": "Guided multimodal assessment"
+  },
+  "engFaceImage": "A face showing an expression",
+  "@engFaceImage": {
+    "description": "Guided multimodal assessment"
+  },
+  "engSliderUntouched": "Not answered yet: move the slider, or leave it blank.",
+  "@engSliderUntouched": {
+    "description": "Guided multimodal assessment"
+  },
+  "engMicOn": "Microphone on",
+  "@engMicOn": {
+    "description": "Guided multimodal assessment"
+  },
+  "engCameraAndMicOn": "Camera and microphone on",
+  "@engCameraAndMicOn": {
+    "description": "Guided multimodal assessment"
+  },
+  "engVoicePrivacyTitle": "Your voice stays private",
+  "@engVoicePrivacyTitle": {
+    "description": "Guided multimodal assessment"
+  },
+  "engVoicePrivacyBody": "We measure how you speak (pace and pauses), not who you are. The recording is deleted once measured unless you chose to keep it.",
+  "@engVoicePrivacyBody": {
+    "description": "Guided multimodal assessment"
+  },
+  "engStoryFirst": "First, you'll read a short story. Then you'll tell it back in your own words.",
+  "@engStoryFirst": {
+    "description": "Guided multimodal assessment"
+  },
+  "engSpeakFor": "Speak for up to {seconds} seconds (at least {min} if you can).",
+  "@engSpeakFor": {
+    "description": "Guided multimodal assessment",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      },
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "engReadStory": "Read the story",
+  "@engReadStory": {
+    "description": "Guided multimodal assessment"
+  },
+  "engStoryThen": "When you're ready, start recording and tell the story back in your own words. The text will be hidden.",
+  "@engStoryThen": {
+    "description": "Guided multimodal assessment"
+  },
+  "engStartRecording": "Start recording",
+  "@engStartRecording": {
+    "description": "Guided multimodal assessment"
+  },
+  "engRetellNow": "Tell the story back in your own words.",
+  "@engRetellNow": {
+    "description": "Guided multimodal assessment"
+  },
+  "engRecordingTime": "{elapsed} of {total} s",
+  "@engRecordingTime": {
+    "description": "Guided multimodal assessment",
+    "placeholders": {
+      "elapsed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "engStopRecording": "Stop",
+  "@engStopRecording": {
+    "description": "Guided multimodal assessment"
+  },
+  "engRecordedSeconds": "You recorded {seconds} seconds.",
+  "@engRecordedSeconds": {
+    "description": "Guided multimodal assessment",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "engRecordingShort": "That's a little short to measure well. You can record again, or send it as it is.",
+  "@engRecordingShort": {
+    "description": "Guided multimodal assessment"
+  },
+  "engSendRecording": "Use this recording",
+  "@engSendRecording": {
+    "description": "Guided multimodal assessment"
+  },
+  "engRecordAgain": "Record again",
+  "@engRecordAgain": {
+    "description": "Guided multimodal assessment"
+  },
+  "engUploading": "Sending securely…",
+  "@engUploading": {
+    "description": "Guided multimodal assessment"
+  },
+  "engMicUnavailable": "We couldn't use the microphone",
+  "@engMicUnavailable": {
+    "description": "Guided multimodal assessment"
+  },
+  "engMicUnavailableBody": "Check the permission in your device settings, or skip this step.",
+  "@engMicUnavailableBody": {
+    "description": "Guided multimodal assessment"
+  },
+  "engVideoPrivacyTitle": "Your video stays private",
+  "@engVideoPrivacyTitle": {
+    "description": "Guided multimodal assessment"
+  },
+  "engVideoPrivacyBody": "We check whether your face is visible, the lighting and the sound. We never read emotions from your face. The video is deleted once measured unless you chose to keep it.",
+  "@engVideoPrivacyBody": {
+    "description": "Guided multimodal assessment"
+  },
+  "engVideoHow": "We'll ask {count} short questions. Answer each for up to {seconds} seconds, or move on whenever you like.",
+  "@engVideoHow": {
+    "description": "Guided multimodal assessment",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "engTurnOnCamera": "Turn on camera",
+  "@engTurnOnCamera": {
+    "description": "Guided multimodal assessment"
+  },
+  "engPreviewNotRecording": "Preview, not recording",
+  "@engPreviewNotRecording": {
+    "description": "Guided multimodal assessment"
+  },
+  "engCheckFraming": "Make sure your face is in the frame and well lit.",
+  "@engCheckFraming": {
+    "description": "Guided multimodal assessment"
+  },
+  "engStartVideo": "Start recording",
+  "@engStartVideo": {
+    "description": "Guided multimodal assessment"
+  },
+  "engQuestionOf": "Question {n} of {total}",
+  "@engQuestionOf": {
+    "description": "Guided multimodal assessment",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "engNextQuestion": "Next question",
+  "@engNextQuestion": {
+    "description": "Guided multimodal assessment"
+  },
+  "engFinishVideo": "Finish",
+  "@engFinishVideo": {
+    "description": "Guided multimodal assessment"
+  },
+  "engCameraUnavailable": "We couldn't use the camera",
+  "@engCameraUnavailable": {
+    "description": "Guided multimodal assessment"
+  },
+  "engCameraUnavailableBody": "Check the permission in your device settings, or skip this step.",
+  "@engCameraUnavailableBody": {
+    "description": "Guided multimodal assessment"
+  },
+  "engReportTitle": "Your report",
+  "@engReportTitle": {
+    "description": "Guided multimodal assessment"
+  },
+  "engReportNotReady": "Your report isn't ready yet. Try again in a moment.",
+  "@engReportNotReady": {
+    "description": "Guided multimodal assessment"
+  },
+  "engSafetyTitle": "You don't have to handle this alone",
+  "@engSafetyTitle": {
+    "description": "Guided multimodal assessment"
+  },
+  "engSafetyBody": "Some of your answers suggest you may be going through something very hard. Talking to someone now can help.",
+  "@engSafetyBody": {
+    "description": "Guided multimodal assessment"
+  },
+  "engTalkNow": "Talk to someone now",
+  "@engTalkNow": {
+    "description": "Guided multimodal assessment"
+  },
+  "engReviewTitle": "A professional review is suggested",
+  "@engReviewTitle": {
+    "description": "Guided multimodal assessment"
+  },
+  "engReviewBody": "Some results are in a range where talking with a psychologist or psychiatrist could help.",
+  "@engReviewBody": {
+    "description": "Guided multimodal assessment"
+  },
+  "engSectionScreening": "Questionnaires",
+  "@engSectionScreening": {
+    "description": "Guided multimodal assessment"
+  },
+  "engSectionTasks": "Thinking tasks",
+  "@engSectionTasks": {
+    "description": "Guided multimodal assessment"
+  },
+  "engSectionSpeech": "Speaking (exploratory)",
+  "@engSectionSpeech": {
+    "description": "Guided multimodal assessment"
+  },
+  "engSectionVideo": "Video (exploratory)",
+  "@engSectionVideo": {
+    "description": "Guided multimodal assessment"
+  },
+  "engSectionNext": "What might help",
+  "@engSectionNext": {
+    "description": "Guided multimodal assessment"
+  },
+  "engSectionMissing": "What this report is based on",
+  "@engSectionMissing": {
+    "description": "Guided multimodal assessment"
+  },
+  "engSectionLimits": "Keep in mind",
+  "@engSectionLimits": {
+    "description": "Guided multimodal assessment"
+  },
+  "engSectionRecordings": "Your recordings",
+  "@engSectionRecordings": {
+    "description": "Guided multimodal assessment"
+  },
+  "engNotDone": "Not done",
+  "@engNotDone": {
+    "description": "Guided multimodal assessment"
+  },
+  "engLowQuality": "This may not have measured well (noise, interruption or a short recording).",
+  "@engLowQuality": {
+    "description": "Guided multimodal assessment"
+  },
+  "engPreviously": "Last time: {value} on {date}",
+  "@engPreviously": {
+    "description": "Guided multimodal assessment",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "engNothingMissing": "Every step was completed.",
+  "@engNothingMissing": {
+    "description": "Guided multimodal assessment"
+  },
+  "engQualityNote": "Steps marked as possibly less reliable are shown with a note.",
+  "@engQualityNote": {
+    "description": "Guided multimodal assessment"
+  },
+  "engNoCombinedScore": "We don't add these results into one score: they measure different things.",
+  "@engNoCombinedScore": {
+    "description": "Guided multimodal assessment"
+  },
+  "engRecordingsGone": "Your recordings were deleted after they were measured.",
+  "@engRecordingsGone": {
+    "description": "Guided multimodal assessment"
+  },
+  "engRecordingsKept": "{count, plural, =1{1 recording is kept for now.} other{{count} recordings are kept for now.}} They are deleted automatically after 7 days.",
+  "@engRecordingsKept": {
+    "description": "Guided multimodal assessment",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "engDeleteRecordings": "Delete recordings now",
+  "@engDeleteRecordings": {
+    "description": "Guided multimodal assessment"
+  },
+  "engDeleteRecordingsTitle": "Delete your recordings?",
+  "@engDeleteRecordingsTitle": {
+    "description": "Guided multimodal assessment"
+  },
+  "engDeleteRecordingsBody": "The recordings are removed for good. Your report stays as it is.",
+  "@engDeleteRecordingsBody": {
+    "description": "Guided multimodal assessment"
+  },
+  "engDelete": "Delete",
+  "@engDelete": {
+    "description": "Guided multimodal assessment"
+  },
+  "engRecordingsDeleted": "Recordings deleted",
+  "@engRecordingsDeleted": {
+    "description": "Guided multimodal assessment"
+  },
+  "engVersions": "Assessment v{pathway} · rules {rules} · report {report} · task scoring {scoring}",
+  "@engVersions": {
+    "description": "Guided multimodal assessment",
+    "placeholders": {
+      "pathway": {
+        "type": "String"
+      },
+      "rules": {
+        "type": "String"
+      },
+      "report": {
+        "type": "String"
+      },
+      "scoring": {
+        "type": "String"
+      }
+    }
+  }
+}

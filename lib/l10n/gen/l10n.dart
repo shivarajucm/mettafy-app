@@ -159,6 +159,1127 @@ abstract class L10n {
   /// **'Your account stays deleted. To have it erased for good, contact us.'**
   String get accountRestoreDeclined;
 
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Guided assessment'**
+  String get engTitle;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Guided assessments'**
+  String get engGuidedTitle;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Several short steps in one sitting: questions, simple games and, only if you choose, voice or video. You can leave out any step.'**
+  String get engGuidedIntro;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Continue · {done} of {total} steps done'**
+  String engContinueProgress(int done, int total);
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'From your professional · {done} of {total} steps done'**
+  String engAssignedContinue(int done, int total);
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'About {minutes} min'**
+  String engAboutMinutes(int minutes);
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String engMinShort(int minutes);
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Pro'**
+  String get engProBadge;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Preview: not yet reviewed'**
+  String get engDraftBadge;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'{what} (optional)'**
+  String engOptional(String what);
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Only if your answers call for it'**
+  String get engOnlyIfNeeded;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'You can leave this out'**
+  String get engYouCanLeaveOut;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Quick'**
+  String get engModeQuick;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Standard'**
+  String get engModeStandard;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'In depth'**
+  String get engModeComprehensive;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Questions'**
+  String get engModalityQuestions;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Games'**
+  String get engModalityVisual;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Listening or voice'**
+  String get engModalityAudio;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Video'**
+  String get engModalityVideo;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Standard questionnaire'**
+  String get engLayerValidated;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Thinking task'**
+  String get engLayerCognitive;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'How you feel now'**
+  String get engLayerSelfReport;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Exploratory'**
+  String get engLayerExploratory;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'What it looks at'**
+  String get engWhatItLooksAt;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Before you start'**
+  String get engBeforeYouStart;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'What it cannot do'**
+  String get engWhatItCannotDo;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Begin'**
+  String get engBeginPathway;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Back to assessments'**
+  String get engBackToAssess;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load this assessment.'**
+  String get engPathwayMissing;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Part of Mettafy Pro'**
+  String get engProTitle;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'This guided assessment comes with Mettafy Pro. The single questionnaires and help in a crisis stay free.'**
+  String get engProBody;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'See plans'**
+  String get engSeePlans;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get engTryAgain;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get engClose;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get engPause;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% done'**
+  String engProgressLabel(int percent);
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Paused. Pick up where you left off from Assessments.'**
+  String get engPausedToast;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Stop this assessment?'**
+  String get engLeaveTitle;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Your progress in this assessment and any recordings will be deleted. Questionnaire results you already finished stay in your history.'**
+  String get engLeaveBody;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Keep going'**
+  String get engKeepGoing;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Stop and delete'**
+  String get engLeaveAndDelete;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get engPausedTitle;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} steps done. Carry on whenever you\'re ready.'**
+  String engPausedBody(int done, int total);
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Carry on'**
+  String get engResume;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Putting your report together'**
+  String get engProcessingTitle;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'We\'re measuring your recordings. This usually takes under a minute, and you can leave this screen: the report will be waiting.'**
+  String get engProcessingBody;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'All done. Thank you.'**
+  String get engDoneTitle;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Your report is ready.'**
+  String get engDoneBody;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Your report is ready. Some of your answers are in a range where we suggest talking with a professional.'**
+  String get engDoneReview;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'See your report'**
+  String get engSeeReport;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'This assessment has ended'**
+  String get engEndedTitle;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'You can start a new one any time from Assessments.'**
+  String get engEndedBody;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'{task} may not have measured well'**
+  String engRetryTitle(String task);
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Noise, an interruption or a short recording can affect it. You can try once more, or carry on: the report will say it may be less reliable.'**
+  String get engRetryBody;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Carry on'**
+  String get engCarryOn;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'I can\'t do this step'**
+  String get engSkipThisStep;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'This step isn\'t available on this device.'**
+  String get engStepNotSupported;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Before you begin'**
+  String get engConsentTitle;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'This assessment helps you understand how you\'ve been. It can\'t diagnose anything, and it isn\'t a substitute for a professional.'**
+  String get engConsentIntro;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'I understand this is a check-in, not a diagnosis'**
+  String get engConsentAck;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Mettafy may score my answers and tasks to build my report'**
+  String get engConsentProcessing;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get engConsentOptional;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Record my voice for the speaking steps'**
+  String get engConsentAudio;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'We measure timing and pauses, never who you are. Without this, the speaking steps are left out.'**
+  String get engConsentAudioBody;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Record video for the video conversation'**
+  String get engConsentVideo;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'We check whether your face is visible and the lighting, never your emotions. Needs your voice too.'**
+  String get engConsentVideoBody;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Keep my recordings for 7 days'**
+  String get engConsentKeep;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Otherwise they are deleted as soon as they\'ve been measured.'**
+  String get engConsentKeepBody;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'You can change these any time in Privacy, and delete recordings from your report.'**
+  String get engConsentRevocable;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Agree and continue'**
+  String get engAgreeContinue;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'A quick check'**
+  String get engReadyTitle;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Find a quiet spot where you won\'t be interrupted for a few minutes.'**
+  String get engReadyIntro;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to set up for this one.'**
+  String get engReadyNothingNeeded;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Microphone'**
+  String get engMicrophone;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get engCamera;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get engDeviceReady;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Permission not given'**
+  String get engDeviceDenied;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Not available on this device'**
+  String get engDeviceUnsupported;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Checking…'**
+  String get engDeviceChecking;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Steps that need it will be left out. You can allow it in your device settings and come back.'**
+  String get engDeniedNote;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Can you play sound right now?'**
+  String get engSoundQuestion;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, sound is on'**
+  String get engSoundOn;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Not right now'**
+  String get engSoundOff;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get engStart;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Begin'**
+  String get engBegin;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Leave this out'**
+  String get engLeaveOut;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get engNotNow;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped steps are listed in your report so it\'s clear what it is based on.'**
+  String get engSkipNote;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get engContinue;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m ready'**
+  String get engStartTask;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get engDone;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Saving'**
+  String get engSaving;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'On a computer you can press the space bar instead of tapping.'**
+  String get engKeyboardHint;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Shapes will appear one at a time in the box.'**
+  String get engTargetIntro1;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Tap as quickly as you can when you see this shape, and do nothing for any other.'**
+  String get engTargetIntro2;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll hear a high tone and a low tone, in random order.'**
+  String get engToneIntro1;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Tap as quickly as you can when you hear the high tone, and do nothing for the low one.'**
+  String get engToneIntro2;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Response area. Tap or press space.'**
+  String get engTapLabel;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Tap only for the target. It\'s fine to miss a few.'**
+  String get engTapHint;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Play the high tone'**
+  String get engPlayHigh;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Play the low tone'**
+  String get engPlayLow;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll show you some shapes, one at a time. Try to remember them.'**
+  String get engMemoryIntro1;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'There are {count} shapes. Afterwards you\'ll pick them out from a larger set, and again a little later.'**
+  String engMemoryIntro2(int count);
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Shape {n} of {total}'**
+  String engMemoryShapeOf(int n, int total);
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the shapes you saw.'**
+  String get engMemoryPick;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'One more time: pick the shapes you saw at the start.'**
+  String get engMemoryPickAgain;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe slowly for a moment. {seconds} s'**
+  String engMemoryWait(int seconds);
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Each puzzle is a grid with one piece missing. Choose the piece that fits the pattern.'**
+  String get engPatternIntro1;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'You have up to {seconds} seconds for each. Take your time; there\'s no penalty for guessing.'**
+  String engPatternIntro2(int seconds);
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Puzzle {n} of {total}'**
+  String engPatternOf(int n, int total);
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds} s'**
+  String engSecondsLeft(int seconds);
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Which piece completes it?'**
+  String get engPatternChoose;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Option {n}'**
+  String engOptionN(int n);
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'A shape appears with a rule above it: COLOUR or SHAPE.'**
+  String get engSwitchIntro1;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'For COLOUR: blue goes left, orange goes right. For SHAPE: circle goes left, square goes right.'**
+  String get engSwitchIntro2;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'On a computer, use F or ← for left and J or → for right.'**
+  String get engSwitchKeys;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'COLOUR'**
+  String get engSwitchCueColour;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'SHAPE'**
+  String get engSwitchCueShape;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Blue'**
+  String get engColourBlue;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Orange'**
+  String get engColourOrange;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Circle'**
+  String get engShapeCircle;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Square'**
+  String get engShapeSquare;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll see photos of faces. Choose the word that best fits each expression.'**
+  String get engFacesIntro1;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Go with your first impression. There\'s no time limit.'**
+  String get engFacesIntro2;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'A face showing an expression'**
+  String get engFaceImage;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Not answered yet: move the slider, or leave it blank.'**
+  String get engSliderUntouched;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Microphone on'**
+  String get engMicOn;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Camera and microphone on'**
+  String get engCameraAndMicOn;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Your voice stays private'**
+  String get engVoicePrivacyTitle;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'We measure how you speak (pace and pauses), not who you are. The recording is deleted once measured unless you chose to keep it.'**
+  String get engVoicePrivacyBody;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'First, you\'ll read a short story. Then you\'ll tell it back in your own words.'**
+  String get engStoryFirst;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Speak for up to {seconds} seconds (at least {min} if you can).'**
+  String engSpeakFor(int seconds, int min);
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Read the story'**
+  String get engReadStory;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'When you\'re ready, start recording and tell the story back in your own words. The text will be hidden.'**
+  String get engStoryThen;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Start recording'**
+  String get engStartRecording;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Tell the story back in your own words.'**
+  String get engRetellNow;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'{elapsed} of {total} s'**
+  String engRecordingTime(int elapsed, int total);
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get engStopRecording;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'You recorded {seconds} seconds.'**
+  String engRecordedSeconds(int seconds);
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s a little short to measure well. You can record again, or send it as it is.'**
+  String get engRecordingShort;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Use this recording'**
+  String get engSendRecording;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Record again'**
+  String get engRecordAgain;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Sending securely…'**
+  String get engUploading;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t use the microphone'**
+  String get engMicUnavailable;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Check the permission in your device settings, or skip this step.'**
+  String get engMicUnavailableBody;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Your video stays private'**
+  String get engVideoPrivacyTitle;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'We check whether your face is visible, the lighting and the sound. We never read emotions from your face. The video is deleted once measured unless you chose to keep it.'**
+  String get engVideoPrivacyBody;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll ask {count} short questions. Answer each for up to {seconds} seconds, or move on whenever you like.'**
+  String engVideoHow(int count, int seconds);
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on camera'**
+  String get engTurnOnCamera;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Preview, not recording'**
+  String get engPreviewNotRecording;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Make sure your face is in the frame and well lit.'**
+  String get engCheckFraming;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Start recording'**
+  String get engStartVideo;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Question {n} of {total}'**
+  String engQuestionOf(int n, int total);
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Next question'**
+  String get engNextQuestion;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get engFinishVideo;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t use the camera'**
+  String get engCameraUnavailable;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Check the permission in your device settings, or skip this step.'**
+  String get engCameraUnavailableBody;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Your report'**
+  String get engReportTitle;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Your report isn\'t ready yet. Try again in a moment.'**
+  String get engReportNotReady;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t have to handle this alone'**
+  String get engSafetyTitle;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Some of your answers suggest you may be going through something very hard. Talking to someone now can help.'**
+  String get engSafetyBody;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Talk to someone now'**
+  String get engTalkNow;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'A professional review is suggested'**
+  String get engReviewTitle;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Some results are in a range where talking with a psychologist or psychiatrist could help.'**
+  String get engReviewBody;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Questionnaires'**
+  String get engSectionScreening;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Thinking tasks'**
+  String get engSectionTasks;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Speaking (exploratory)'**
+  String get engSectionSpeech;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Video (exploratory)'**
+  String get engSectionVideo;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'What might help'**
+  String get engSectionNext;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'What this report is based on'**
+  String get engSectionMissing;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Keep in mind'**
+  String get engSectionLimits;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Your recordings'**
+  String get engSectionRecordings;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Not done'**
+  String get engNotDone;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'This may not have measured well (noise, interruption or a short recording).'**
+  String get engLowQuality;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Last time: {value} on {date}'**
+  String engPreviously(String value, String date);
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Every step was completed.'**
+  String get engNothingMissing;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Steps marked as possibly less reliable are shown with a note.'**
+  String get engQualityNote;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'We don\'t add these results into one score: they measure different things.'**
+  String get engNoCombinedScore;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Your recordings were deleted after they were measured.'**
+  String get engRecordingsGone;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 recording is kept for now.} other{{count} recordings are kept for now.}} They are deleted automatically after 7 days.'**
+  String engRecordingsKept(int count);
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Delete recordings now'**
+  String get engDeleteRecordings;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your recordings?'**
+  String get engDeleteRecordingsTitle;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'The recordings are removed for good. Your report stays as it is.'**
+  String get engDeleteRecordingsBody;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get engDelete;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Recordings deleted'**
+  String get engRecordingsDeleted;
+
+  /// Guided multimodal assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Assessment v{pathway} · rules {rules} · report {report} · task scoring {scoring}'**
+  String engVersions(
+    String pathway,
+    String rules,
+    String report,
+    String scoring,
+  );
+
   /// VALIDATED TRANSLATION ONLY: wording of a licensed instrument's response scale
   ///
   /// In en, this message translates to:
@@ -3116,6 +4237,168 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Crisis help is always free, on any plan.'**
   String get billCrisisFreeAnyPlan;
+
+  /// No description provided for @billWhatProAdds.
+  ///
+  /// In en, this message translates to:
+  /// **'What Pro adds'**
+  String get billWhatProAdds;
+
+  /// No description provided for @billWhatProAddsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything on the free plan stays free. Pro adds deeper tools for the weeks you want to do more.'**
+  String get billWhatProAddsSub;
+
+  /// No description provided for @billBenefitAssessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'In-depth assessments'**
+  String get billBenefitAssessTitle;
+
+  /// No description provided for @billBenefitAssessBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The in-depth version of each guided check and the full picture, which adds short games and an optional speaking or video step, with a longer report you can compare over time.'**
+  String get billBenefitAssessBody;
+
+  /// No description provided for @billBenefitProgrammesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Guided programmes'**
+  String get billBenefitProgrammesTitle;
+
+  /// No description provided for @billBenefitProgrammesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Day-by-day programmes for sleep, a calmer mind and stress, a few minutes a day. Day 1 of each is free to try.'**
+  String get billBenefitProgrammesBody;
+
+  /// No description provided for @billBenefitLibraryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The full practice library'**
+  String get billBenefitLibraryTitle;
+
+  /// No description provided for @billBenefitLibraryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Longer yoga flows, sleep stories and deeper meditations. Breathing, grounding and the shorter sessions stay free.'**
+  String get billBenefitLibraryBody;
+
+  /// No description provided for @billBenefitConsultTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{pct}% off consultations'**
+  String billBenefitConsultTitle(int pct);
+
+  /// No description provided for @billBenefitConsultBody.
+  ///
+  /// In en, this message translates to:
+  /// **'On every session with a professional. Mettafy pays the difference from its own fee, so your professional still earns their full listed fee.'**
+  String get billBenefitConsultBody;
+
+  /// No description provided for @billBenefitInsightsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Long-term insights'**
+  String get billBenefitInsightsTitle;
+
+  /// No description provided for @billBenefitInsightsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The 3-month view and quarterly report, so you can see what has changed over a season, not just a week.'**
+  String get billBenefitInsightsBody;
+
+  /// No description provided for @billSheetAssessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The in-depth version is part of Mettafy Pro'**
+  String get billSheetAssessTitle;
+
+  /// No description provided for @billSheetAssessBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It adds more steps, such as short games, and a fuller report. The standard version stays free, and so do the mood and worry checks.'**
+  String get billSheetAssessBody;
+
+  /// No description provided for @billSheetProgrammeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The rest of this programme comes with Mettafy Pro'**
+  String get billSheetProgrammeTitle;
+
+  /// No description provided for @billSheetProgrammeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Day 1 is free so you can see whether it suits you. With Pro you carry on from where you are, at your own pace, and nothing you\'ve done is lost.'**
+  String get billSheetProgrammeBody;
+
+  /// No description provided for @billSheetLibraryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This session is part of Mettafy Pro'**
+  String get billSheetLibraryTitle;
+
+  /// No description provided for @billSheetLibraryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pro opens the longer yoga flows, sleep stories and deeper meditations. Breathing, grounding and the shorter sessions stay free.'**
+  String get billSheetLibraryBody;
+
+  /// No description provided for @billSheetAlsoInPro.
+  ///
+  /// In en, this message translates to:
+  /// **'Also in Pro'**
+  String get billSheetAlsoInPro;
+
+  /// No description provided for @billSheetFromPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'From {perMonth} a month on the yearly plan, or {monthly} month to month. Prepaid, no auto-renew.'**
+  String billSheetFromPrice(String perMonth, String monthly);
+
+  /// No description provided for @billSeeProPlans.
+  ///
+  /// In en, this message translates to:
+  /// **'See Pro plans'**
+  String get billSeeProPlans;
+
+  /// No description provided for @billAlwaysFreeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Crisis help, check-ins, breathing and grounding are always free.'**
+  String get billAlwaysFreeNote;
+
+  /// No description provided for @billLockedDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Comes with Pro'**
+  String get billLockedDay;
+
+  /// No description provided for @billProgrammeFreePreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Day 1 is free. The rest of the programme comes with Mettafy Pro.'**
+  String get billProgrammeFreePreview;
+
+  /// No description provided for @billContinueWithPro.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Pro'**
+  String get billContinueWithPro;
+
+  /// No description provided for @billUnlockWithPro.
+  ///
+  /// In en, this message translates to:
+  /// **'Open with Pro'**
+  String get billUnlockWithPro;
+
+  /// No description provided for @billInDepthPro.
+  ///
+  /// In en, this message translates to:
+  /// **'In depth is part of Pro'**
+  String get billInDepthPro;
 
   /// Guided voice check-in question, spoken aloud by the person.
   ///

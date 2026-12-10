@@ -13,6 +13,7 @@ GOOD = dict(
     razorpay_webhook_secret="w",
     cf_realtime_app_id="a",
     cf_realtime_app_token="t",
+    cloudinary_url="cloudinary://key:secret@mettafy",
 )
 
 
@@ -30,7 +31,8 @@ def test_the_development_defaults_are_all_refused(monkeypatch):
         monkeypatch.delenv(name.upper(), raising=False)
     p = Settings(_env_file=None, env="production").production_problems()
     text = " ".join(p)
-    for key in ("JWT_SECRET", "SEED_DEMO", "DATABASE_URL", "CORS_ORIGINS", "Razorpay", "CF_REALTIME"):
+    for key in ("JWT_SECRET", "SEED_DEMO", "DATABASE_URL", "CORS_ORIGINS", "Razorpay", "CF_REALTIME",
+                "CLOUDINARY_URL"):
         assert key in text
 
 

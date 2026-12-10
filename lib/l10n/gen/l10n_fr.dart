@@ -26,6 +26,669 @@ class L10nFr extends L10n {
       'Votre compte reste supprimé. Pour l’effacer définitivement, contactez-nous.';
 
   @override
+  String get engTitle => 'Guided assessment';
+
+  @override
+  String get engGuidedTitle => 'Guided assessments';
+
+  @override
+  String get engGuidedIntro =>
+      'Several short steps in one sitting: questions, simple games and, only if you choose, voice or video. You can leave out any step.';
+
+  @override
+  String engContinueProgress(int done, int total) {
+    return 'Continue · $done of $total steps done';
+  }
+
+  @override
+  String engAssignedContinue(int done, int total) {
+    return 'From your professional · $done of $total steps done';
+  }
+
+  @override
+  String engAboutMinutes(int minutes) {
+    return 'About $minutes min';
+  }
+
+  @override
+  String engMinShort(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get engProBadge => 'Pro';
+
+  @override
+  String get engDraftBadge => 'Preview: not yet reviewed';
+
+  @override
+  String engOptional(String what) {
+    return '$what (optional)';
+  }
+
+  @override
+  String get engOnlyIfNeeded => 'Only if your answers call for it';
+
+  @override
+  String get engYouCanLeaveOut => 'You can leave this out';
+
+  @override
+  String get engModeQuick => 'Quick';
+
+  @override
+  String get engModeStandard => 'Standard';
+
+  @override
+  String get engModeComprehensive => 'In depth';
+
+  @override
+  String get engModalityQuestions => 'Questions';
+
+  @override
+  String get engModalityVisual => 'Games';
+
+  @override
+  String get engModalityAudio => 'Listening or voice';
+
+  @override
+  String get engModalityVideo => 'Video';
+
+  @override
+  String get engLayerValidated => 'Standard questionnaire';
+
+  @override
+  String get engLayerCognitive => 'Thinking task';
+
+  @override
+  String get engLayerSelfReport => 'How you feel now';
+
+  @override
+  String get engLayerExploratory => 'Exploratory';
+
+  @override
+  String get engWhatItLooksAt => 'What it looks at';
+
+  @override
+  String get engBeforeYouStart => 'Before you start';
+
+  @override
+  String get engWhatItCannotDo => 'What it cannot do';
+
+  @override
+  String get engBeginPathway => 'Begin';
+
+  @override
+  String get engBackToAssess => 'Back to assessments';
+
+  @override
+  String get engPathwayMissing => 'We couldn\'t load this assessment.';
+
+  @override
+  String get engProTitle => 'Part of Mettafy Pro';
+
+  @override
+  String get engProBody =>
+      'This guided assessment comes with Mettafy Pro. The single questionnaires and help in a crisis stay free.';
+
+  @override
+  String get engSeePlans => 'See plans';
+
+  @override
+  String get engTryAgain => 'Try again';
+
+  @override
+  String get engClose => 'Close';
+
+  @override
+  String get engPause => 'Pause';
+
+  @override
+  String engProgressLabel(int percent) {
+    return '$percent% done';
+  }
+
+  @override
+  String get engPausedToast =>
+      'Paused. Pick up where you left off from Assessments.';
+
+  @override
+  String get engLeaveTitle => 'Stop this assessment?';
+
+  @override
+  String get engLeaveBody =>
+      'Your progress in this assessment and any recordings will be deleted. Questionnaire results you already finished stay in your history.';
+
+  @override
+  String get engKeepGoing => 'Keep going';
+
+  @override
+  String get engLeaveAndDelete => 'Stop and delete';
+
+  @override
+  String get engPausedTitle => 'Paused';
+
+  @override
+  String engPausedBody(int done, int total) {
+    return '$done of $total steps done. Carry on whenever you\'re ready.';
+  }
+
+  @override
+  String get engResume => 'Carry on';
+
+  @override
+  String get engProcessingTitle => 'Putting your report together';
+
+  @override
+  String get engProcessingBody =>
+      'We\'re measuring your recordings. This usually takes under a minute, and you can leave this screen: the report will be waiting.';
+
+  @override
+  String get engDoneTitle => 'All done. Thank you.';
+
+  @override
+  String get engDoneBody => 'Your report is ready.';
+
+  @override
+  String get engDoneReview =>
+      'Your report is ready. Some of your answers are in a range where we suggest talking with a professional.';
+
+  @override
+  String get engSeeReport => 'See your report';
+
+  @override
+  String get engEndedTitle => 'This assessment has ended';
+
+  @override
+  String get engEndedBody =>
+      'You can start a new one any time from Assessments.';
+
+  @override
+  String engRetryTitle(String task) {
+    return '$task may not have measured well';
+  }
+
+  @override
+  String get engRetryBody =>
+      'Noise, an interruption or a short recording can affect it. You can try once more, or carry on: the report will say it may be less reliable.';
+
+  @override
+  String get engCarryOn => 'Carry on';
+
+  @override
+  String get engSkipThisStep => 'I can\'t do this step';
+
+  @override
+  String get engStepNotSupported =>
+      'This step isn\'t available on this device.';
+
+  @override
+  String get engConsentTitle => 'Before you begin';
+
+  @override
+  String get engConsentIntro =>
+      'This assessment helps you understand how you\'ve been. It can\'t diagnose anything, and it isn\'t a substitute for a professional.';
+
+  @override
+  String get engConsentAck =>
+      'I understand this is a check-in, not a diagnosis';
+
+  @override
+  String get engConsentProcessing =>
+      'Mettafy may score my answers and tasks to build my report';
+
+  @override
+  String get engConsentOptional => 'Optional';
+
+  @override
+  String get engConsentAudio => 'Record my voice for the speaking steps';
+
+  @override
+  String get engConsentAudioBody =>
+      'We measure timing and pauses, never who you are. Without this, the speaking steps are left out.';
+
+  @override
+  String get engConsentVideo => 'Record video for the video conversation';
+
+  @override
+  String get engConsentVideoBody =>
+      'We check whether your face is visible and the lighting, never your emotions. Needs your voice too.';
+
+  @override
+  String get engConsentKeep => 'Keep my recordings for 7 days';
+
+  @override
+  String get engConsentKeepBody =>
+      'Otherwise they are deleted as soon as they\'ve been measured.';
+
+  @override
+  String get engConsentRevocable =>
+      'You can change these any time in Privacy, and delete recordings from your report.';
+
+  @override
+  String get engAgreeContinue => 'Agree and continue';
+
+  @override
+  String get engReadyTitle => 'A quick check';
+
+  @override
+  String get engReadyIntro =>
+      'Find a quiet spot where you won\'t be interrupted for a few minutes.';
+
+  @override
+  String get engReadyNothingNeeded => 'Nothing to set up for this one.';
+
+  @override
+  String get engMicrophone => 'Microphone';
+
+  @override
+  String get engCamera => 'Camera';
+
+  @override
+  String get engDeviceReady => 'Ready';
+
+  @override
+  String get engDeviceDenied => 'Permission not given';
+
+  @override
+  String get engDeviceUnsupported => 'Not available on this device';
+
+  @override
+  String get engDeviceChecking => 'Checking…';
+
+  @override
+  String get engDeniedNote =>
+      'Steps that need it will be left out. You can allow it in your device settings and come back.';
+
+  @override
+  String get engSoundQuestion => 'Can you play sound right now?';
+
+  @override
+  String get engSoundOn => 'Yes, sound is on';
+
+  @override
+  String get engSoundOff => 'Not right now';
+
+  @override
+  String get engStart => 'Start';
+
+  @override
+  String get engBegin => 'Begin';
+
+  @override
+  String get engLeaveOut => 'Leave this out';
+
+  @override
+  String get engNotNow => 'Skip';
+
+  @override
+  String get engSkipNote =>
+      'Skipped steps are listed in your report so it\'s clear what it is based on.';
+
+  @override
+  String get engContinue => 'Continue';
+
+  @override
+  String get engStartTask => 'I\'m ready';
+
+  @override
+  String get engDone => 'Done';
+
+  @override
+  String get engSaving => 'Saving';
+
+  @override
+  String get engKeyboardHint =>
+      'On a computer you can press the space bar instead of tapping.';
+
+  @override
+  String get engTargetIntro1 => 'Shapes will appear one at a time in the box.';
+
+  @override
+  String get engTargetIntro2 =>
+      'Tap as quickly as you can when you see this shape, and do nothing for any other.';
+
+  @override
+  String get engToneIntro1 =>
+      'You\'ll hear a high tone and a low tone, in random order.';
+
+  @override
+  String get engToneIntro2 =>
+      'Tap as quickly as you can when you hear the high tone, and do nothing for the low one.';
+
+  @override
+  String get engTapLabel => 'Response area. Tap or press space.';
+
+  @override
+  String get engTapHint => 'Tap only for the target. It\'s fine to miss a few.';
+
+  @override
+  String get engPlayHigh => 'Play the high tone';
+
+  @override
+  String get engPlayLow => 'Play the low tone';
+
+  @override
+  String get engMemoryIntro1 =>
+      'We\'ll show you some shapes, one at a time. Try to remember them.';
+
+  @override
+  String engMemoryIntro2(int count) {
+    return 'There are $count shapes. Afterwards you\'ll pick them out from a larger set, and again a little later.';
+  }
+
+  @override
+  String engMemoryShapeOf(int n, int total) {
+    return 'Shape $n of $total';
+  }
+
+  @override
+  String get engMemoryPick => 'Pick the shapes you saw.';
+
+  @override
+  String get engMemoryPickAgain =>
+      'One more time: pick the shapes you saw at the start.';
+
+  @override
+  String engMemoryWait(int seconds) {
+    return 'Breathe slowly for a moment. $seconds s';
+  }
+
+  @override
+  String get engPatternIntro1 =>
+      'Each puzzle is a grid with one piece missing. Choose the piece that fits the pattern.';
+
+  @override
+  String engPatternIntro2(int seconds) {
+    return 'You have up to $seconds seconds for each. Take your time; there\'s no penalty for guessing.';
+  }
+
+  @override
+  String engPatternOf(int n, int total) {
+    return 'Puzzle $n of $total';
+  }
+
+  @override
+  String engSecondsLeft(int seconds) {
+    return '$seconds s';
+  }
+
+  @override
+  String get engPatternChoose => 'Which piece completes it?';
+
+  @override
+  String engOptionN(int n) {
+    return 'Option $n';
+  }
+
+  @override
+  String get engSwitchIntro1 =>
+      'A shape appears with a rule above it: COLOUR or SHAPE.';
+
+  @override
+  String get engSwitchIntro2 =>
+      'For COLOUR: blue goes left, orange goes right. For SHAPE: circle goes left, square goes right.';
+
+  @override
+  String get engSwitchKeys =>
+      'On a computer, use F or ← for left and J or → for right.';
+
+  @override
+  String get engSwitchCueColour => 'COLOUR';
+
+  @override
+  String get engSwitchCueShape => 'SHAPE';
+
+  @override
+  String get engColourBlue => 'Blue';
+
+  @override
+  String get engColourOrange => 'Orange';
+
+  @override
+  String get engShapeCircle => 'Circle';
+
+  @override
+  String get engShapeSquare => 'Square';
+
+  @override
+  String get engFacesIntro1 =>
+      'You\'ll see photos of faces. Choose the word that best fits each expression.';
+
+  @override
+  String get engFacesIntro2 =>
+      'Go with your first impression. There\'s no time limit.';
+
+  @override
+  String get engFaceImage => 'A face showing an expression';
+
+  @override
+  String get engSliderUntouched =>
+      'Not answered yet: move the slider, or leave it blank.';
+
+  @override
+  String get engMicOn => 'Microphone on';
+
+  @override
+  String get engCameraAndMicOn => 'Camera and microphone on';
+
+  @override
+  String get engVoicePrivacyTitle => 'Your voice stays private';
+
+  @override
+  String get engVoicePrivacyBody =>
+      'We measure how you speak (pace and pauses), not who you are. The recording is deleted once measured unless you chose to keep it.';
+
+  @override
+  String get engStoryFirst =>
+      'First, you\'ll read a short story. Then you\'ll tell it back in your own words.';
+
+  @override
+  String engSpeakFor(int seconds, int min) {
+    return 'Speak for up to $seconds seconds (at least $min if you can).';
+  }
+
+  @override
+  String get engReadStory => 'Read the story';
+
+  @override
+  String get engStoryThen =>
+      'When you\'re ready, start recording and tell the story back in your own words. The text will be hidden.';
+
+  @override
+  String get engStartRecording => 'Start recording';
+
+  @override
+  String get engRetellNow => 'Tell the story back in your own words.';
+
+  @override
+  String engRecordingTime(int elapsed, int total) {
+    return '$elapsed of $total s';
+  }
+
+  @override
+  String get engStopRecording => 'Stop';
+
+  @override
+  String engRecordedSeconds(int seconds) {
+    return 'You recorded $seconds seconds.';
+  }
+
+  @override
+  String get engRecordingShort =>
+      'That\'s a little short to measure well. You can record again, or send it as it is.';
+
+  @override
+  String get engSendRecording => 'Use this recording';
+
+  @override
+  String get engRecordAgain => 'Record again';
+
+  @override
+  String get engUploading => 'Sending securely…';
+
+  @override
+  String get engMicUnavailable => 'We couldn\'t use the microphone';
+
+  @override
+  String get engMicUnavailableBody =>
+      'Check the permission in your device settings, or skip this step.';
+
+  @override
+  String get engVideoPrivacyTitle => 'Your video stays private';
+
+  @override
+  String get engVideoPrivacyBody =>
+      'We check whether your face is visible, the lighting and the sound. We never read emotions from your face. The video is deleted once measured unless you chose to keep it.';
+
+  @override
+  String engVideoHow(int count, int seconds) {
+    return 'We\'ll ask $count short questions. Answer each for up to $seconds seconds, or move on whenever you like.';
+  }
+
+  @override
+  String get engTurnOnCamera => 'Turn on camera';
+
+  @override
+  String get engPreviewNotRecording => 'Preview, not recording';
+
+  @override
+  String get engCheckFraming =>
+      'Make sure your face is in the frame and well lit.';
+
+  @override
+  String get engStartVideo => 'Start recording';
+
+  @override
+  String engQuestionOf(int n, int total) {
+    return 'Question $n of $total';
+  }
+
+  @override
+  String get engNextQuestion => 'Next question';
+
+  @override
+  String get engFinishVideo => 'Finish';
+
+  @override
+  String get engCameraUnavailable => 'We couldn\'t use the camera';
+
+  @override
+  String get engCameraUnavailableBody =>
+      'Check the permission in your device settings, or skip this step.';
+
+  @override
+  String get engReportTitle => 'Your report';
+
+  @override
+  String get engReportNotReady =>
+      'Your report isn\'t ready yet. Try again in a moment.';
+
+  @override
+  String get engSafetyTitle => 'You don\'t have to handle this alone';
+
+  @override
+  String get engSafetyBody =>
+      'Some of your answers suggest you may be going through something very hard. Talking to someone now can help.';
+
+  @override
+  String get engTalkNow => 'Talk to someone now';
+
+  @override
+  String get engReviewTitle => 'A professional review is suggested';
+
+  @override
+  String get engReviewBody =>
+      'Some results are in a range where talking with a psychologist or psychiatrist could help.';
+
+  @override
+  String get engSectionScreening => 'Questionnaires';
+
+  @override
+  String get engSectionTasks => 'Thinking tasks';
+
+  @override
+  String get engSectionSpeech => 'Speaking (exploratory)';
+
+  @override
+  String get engSectionVideo => 'Video (exploratory)';
+
+  @override
+  String get engSectionNext => 'What might help';
+
+  @override
+  String get engSectionMissing => 'What this report is based on';
+
+  @override
+  String get engSectionLimits => 'Keep in mind';
+
+  @override
+  String get engSectionRecordings => 'Your recordings';
+
+  @override
+  String get engNotDone => 'Not done';
+
+  @override
+  String get engLowQuality =>
+      'This may not have measured well (noise, interruption or a short recording).';
+
+  @override
+  String engPreviously(String value, String date) {
+    return 'Last time: $value on $date';
+  }
+
+  @override
+  String get engNothingMissing => 'Every step was completed.';
+
+  @override
+  String get engQualityNote =>
+      'Steps marked as possibly less reliable are shown with a note.';
+
+  @override
+  String get engNoCombinedScore =>
+      'We don\'t add these results into one score: they measure different things.';
+
+  @override
+  String get engRecordingsGone =>
+      'Your recordings were deleted after they were measured.';
+
+  @override
+  String engRecordingsKept(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count recordings are kept for now.',
+      one: '1 recording is kept for now.',
+    );
+    return '$_temp0 They are deleted automatically after 7 days.';
+  }
+
+  @override
+  String get engDeleteRecordings => 'Delete recordings now';
+
+  @override
+  String get engDeleteRecordingsTitle => 'Delete your recordings?';
+
+  @override
+  String get engDeleteRecordingsBody =>
+      'The recordings are removed for good. Your report stays as it is.';
+
+  @override
+  String get engDelete => 'Delete';
+
+  @override
+  String get engRecordingsDeleted => 'Recordings deleted';
+
+  @override
+  String engVersions(
+    String pathway,
+    String rules,
+    String report,
+    String scoring,
+  ) {
+    return 'Assessment v$pathway · rules $rules · report $report · task scoring $scoring';
+  }
+
+  @override
   String get assessScaleFreqNotAtAll => 'Not at all';
 
   @override
@@ -1883,6 +2546,104 @@ class L10nFr extends L10n {
   @override
   String get billCrisisFreeAnyPlan =>
       'L’aide en cas de crise est toujours gratuite, quelle que soit la formule.';
+
+  @override
+  String get billWhatProAdds => 'What Pro adds';
+
+  @override
+  String get billWhatProAddsSub =>
+      'Everything on the free plan stays free. Pro adds deeper tools for the weeks you want to do more.';
+
+  @override
+  String get billBenefitAssessTitle => 'In-depth assessments';
+
+  @override
+  String get billBenefitAssessBody =>
+      'The in-depth version of each guided check and the full picture, which adds short games and an optional speaking or video step, with a longer report you can compare over time.';
+
+  @override
+  String get billBenefitProgrammesTitle => 'Guided programmes';
+
+  @override
+  String get billBenefitProgrammesBody =>
+      'Day-by-day programmes for sleep, a calmer mind and stress, a few minutes a day. Day 1 of each is free to try.';
+
+  @override
+  String get billBenefitLibraryTitle => 'The full practice library';
+
+  @override
+  String get billBenefitLibraryBody =>
+      'Longer yoga flows, sleep stories and deeper meditations. Breathing, grounding and the shorter sessions stay free.';
+
+  @override
+  String billBenefitConsultTitle(int pct) {
+    return '$pct% off consultations';
+  }
+
+  @override
+  String get billBenefitConsultBody =>
+      'On every session with a professional. Mettafy pays the difference from its own fee, so your professional still earns their full listed fee.';
+
+  @override
+  String get billBenefitInsightsTitle => 'Long-term insights';
+
+  @override
+  String get billBenefitInsightsBody =>
+      'The 3-month view and quarterly report, so you can see what has changed over a season, not just a week.';
+
+  @override
+  String get billSheetAssessTitle =>
+      'The in-depth version is part of Mettafy Pro';
+
+  @override
+  String get billSheetAssessBody =>
+      'It adds more steps, such as short games, and a fuller report. The standard version stays free, and so do the mood and worry checks.';
+
+  @override
+  String get billSheetProgrammeTitle =>
+      'The rest of this programme comes with Mettafy Pro';
+
+  @override
+  String get billSheetProgrammeBody =>
+      'Day 1 is free so you can see whether it suits you. With Pro you carry on from where you are, at your own pace, and nothing you\'ve done is lost.';
+
+  @override
+  String get billSheetLibraryTitle => 'This session is part of Mettafy Pro';
+
+  @override
+  String get billSheetLibraryBody =>
+      'Pro opens the longer yoga flows, sleep stories and deeper meditations. Breathing, grounding and the shorter sessions stay free.';
+
+  @override
+  String get billSheetAlsoInPro => 'Also in Pro';
+
+  @override
+  String billSheetFromPrice(String perMonth, String monthly) {
+    return 'From $perMonth a month on the yearly plan, or $monthly month to month. Prepaid, no auto-renew.';
+  }
+
+  @override
+  String get billSeeProPlans => 'See Pro plans';
+
+  @override
+  String get billAlwaysFreeNote =>
+      'Crisis help, check-ins, breathing and grounding are always free.';
+
+  @override
+  String get billLockedDay => 'Comes with Pro';
+
+  @override
+  String get billProgrammeFreePreview =>
+      'Day 1 is free. The rest of the programme comes with Mettafy Pro.';
+
+  @override
+  String get billContinueWithPro => 'Continue with Pro';
+
+  @override
+  String get billUnlockWithPro => 'Open with Pro';
+
+  @override
+  String get billInDepthPro => 'In depth is part of Pro';
 
   @override
   String get capQuestionToday => 'Comment s’est passée votre journée ?';

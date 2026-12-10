@@ -151,8 +151,17 @@ async def test_reflection_after_check_in(client, make_user):
     assert not any("usual" in line for line in r["lines"])
 
 
-async def test_programme_days_in_order_then_finished(client, make_user):
-    _, h = await make_user()
+async def _pro(db, uid):
+    """Programmes past day 1 come with Mettafy Pro (see test_free_plan_*)."""
+    from app.modules.billing.service import activate
+
+    await activate(db, uid, "monthly")
+    await db.commit()
+
+
+async def test_programme_days_in_order_then_finished(client, make_user, db):
+    uid, h = await make_user()
+    await _pro(db, uid)
     items = (await client.get("/engage/programmes", headers=h)).json()["items"]
     assert {i["id"] for i in items} == {"better-sleep-7", "calm-mind-10", "stress-reset-5"}
 
@@ -189,8 +198,9 @@ async def test_only_one_programme_at_a_time(client, make_user):
     assert (await client.get("/engage/programmes/nope", headers=h)).status_code == 404
 
 
-async def test_programme_day_done_today_quiets_the_home_card(client, make_user):
-    _, h = await make_user()
+async def test_programme_day_done_today_quiets_the_home_card(client, make_user, db):
+    uid, h = await make_user()
+    await _pro(db, uid)
     await client.post("/engage/programmes/better-sleep-7/start", headers=h)
     before = (await client.get("/engage/home", headers=h)).json()
     assert before["programme"]["day"] == 1 and before["tomorrow"] is None
@@ -202,13 +212,38 @@ async def test_programme_day_done_today_quiets_the_home_card(client, make_user):
     assert home["tomorrow"]["title"] and home["tomorrow"]["programme"] == "better-sleep-7"
 
 
-async def test_no_tomorrow_after_the_last_day(client, make_user):
-    _, h = await make_user()
+async def test_no_tomorrow_after_the_last_day(client, make_user, db):
+    uid, h = await make_user()
+    await _pro(db, uid)
     await client.post("/engage/programmes/stress-reset-5/start", headers=h)
     for n in range(1, 6):
         await client.post("/engage/programmes/stress-reset-5/days", json={"day": n}, headers=h)
     home = (await client.get("/engage/home", headers=h)).json()
     assert home["programme"] is None and home["tomorrow"] is None
+
+
+async def test_free_plan_gets_day_one_then_an_honest_stop(client, make_user):
+    _, h = await make_user()
+    items = (await client.get("/engage/programmes", headers=h)).json()["items"]
+    assert all(i["pro"] and i["locked"] and i["free_days"] == 1 for i in items)
+    p = (await client.post("/engage/programmes/better-sleep-7/start", headers=h)).json()
+    day1, day2 = p["day_list"][0], p["day_list"][1]
+    assert day1["open"] and not day1["locked"] and day1["intro"]
+    assert day2["locked"] and day2["title"] and day2["intro"] is None and day2["activity"] is None
+    r = await client.post("/engage/programmes/better-sleep-7/days", json={"day": 1}, headers=h)
+    assert r.status_code == 200 and r.json()["enrolment"]["waiting_for_pro"] is True
+    r = await client.post("/engage/programmes/better-sleep-7/days", json={"day": 2}, headers=h)
+    assert r.status_code == 402 and "Day 1 is free" in r.json()["detail"]
+    # Home stays free of upgrade prompts: no card for a day they can't open.
+    home = (await client.get("/engage/home", headers=h)).json()
+    assert home["programme"] is None and home["tomorrow"] is None
+
+
+async def test_pro_opens_every_day(client, make_user, db):
+    uid, h = await make_user()
+    await _pro(db, uid)
+    p = (await client.post("/engage/programmes/better-sleep-7/start", headers=h)).json()
+    assert p["locked"] is False and not any(d["locked"] for d in p["day_list"])
 
 
 # ── reminders job ───────────────────────────────────────────────────────────

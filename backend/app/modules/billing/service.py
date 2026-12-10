@@ -42,12 +42,17 @@ DEFAULT_DISCOUNT_BPS = 1500
 DEMO_LABEL = "Demo payment — no money moves"
 
 PERKS = [
+    "In-depth assessments: the full picture and the in-depth version of each guided check",
+    "Guided programmes for sleep, a calmer mind and stress (day 1 of each is free)",
+    "The full practice library: longer yoga flows, sleep stories and deeper meditations",
     "15% off every consultation with a professional",
     "Long-term insights: the 3-month view and quarterly report",
 ]
 FREE_PERKS = [
     "Daily check-ins and mood tracking",
     "Weekly and monthly insights and reports",
+    "Mood and worry checks, and the standard guided assessments",
+    "Breathing, grounding and the shorter yoga, meditation and sleep sessions",
     "Booking professionals at their listed fee",
     "Help now, crisis lines and grounding exercises",
     "Export or delete your data at any time",
@@ -196,6 +201,9 @@ async def entitlements(db: AsyncSession, user_id: uuid.UUID) -> dict:
         "long_term_insights": pro,
         "insight_ranges": ["week", "month", "quarter"] if pro else ["week", "month"],
         "report_periods": ["week", "month", "quarter"] if pro else ["week", "month"],
+        "in_depth_assessments": pro,
+        "programmes": "all" if pro else "first_day",
+        "premium_library": pro,
         # Never gated, on any plan.
         "crisis_support": True,
         "check_ins": True,

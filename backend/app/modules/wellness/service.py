@@ -71,8 +71,29 @@ def as_dict(a: Activity) -> dict:
     }
 
 
-def summary(a: Activity) -> dict:
+def _premium() -> frozenset[str]:
+    from .catalog import PREMIUM
+
+    return PREMIUM
+
+
+def is_premium(slug: str) -> bool:
+    from .catalog import PREMIUM
+
+    return slug in PREMIUM
+
+
+async def user_is_pro(db: AsyncSession, user_id) -> bool:
+    from app.modules.billing import service as billing
+
+    return await billing.is_pro(db, user_id)
+
+
+def summary(a: Activity, *, pro: bool = True) -> dict:
+    premium = is_premium(a.slug)
     return {
+        "pro": premium,
+        "locked": premium and not pro,
         "id": a.slug,
         "slug": a.slug,
         "title": a.title,
@@ -99,8 +120,8 @@ def summary(a: Activity) -> dict:
     }
 
 
-def detail(a: Activity) -> dict:
-    return summary(a) | {
+def detail(a: Activity, *, pro: bool = True) -> dict:
+    out = summary(a, pro=pro) | {
         "stages": list(a.stages or []),
         "transcript": a.transcript,
         "contraindications": list(a.contraindications or []),
@@ -113,6 +134,9 @@ def detail(a: Activity) -> dict:
         "reviewed_at": a.reviewed_at.isoformat() if a.reviewed_at else None,
         "review_date": a.review_date.isoformat() if a.review_date else None,
     }
+    if out["locked"]:  # what it is and who made it, not the practice itself
+        out.update(steps=[], stages=[], transcript=None, breath=None)
+    return out
 
 
 async def catalog(db: AsyncSession) -> dict[str, Activity]:
@@ -310,7 +334,8 @@ async def planner_context(db: AsyncSession, user: User, day: date) -> rec.Contex
     return rec.Context.from_profile(
         user.profile,
         screening_goals=await _screening_goals(db, user, day),
-        suppressed=fb["suppressed"],
+        # Free members' routines only use what they can open.
+        suppressed=fb["suppressed"] | (set() if await user_is_pro(db, user.id) else set(_premium())),
         not_helpful=fb["not_helpful"],
         helpful=fb["helpful"],
         recent=recent,

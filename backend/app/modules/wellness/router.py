@@ -47,6 +47,7 @@ from .schemas import (
 
 router = APIRouter(prefix="/wellness", tags=["wellness"])
 
+PRO_PRACTICE = ("This session is part of Mettafy Pro. Breathing, grounding and the shorter sessions stay free.")
 DEFAULT_WIND_DOWN_STEPS = ["Dim the lights", "Set the phone to Do Not Disturb", "Body scan for sleep · 12 min"]
 
 
@@ -77,8 +78,9 @@ async def list_activities(
     if await svc.needs_embeddings(db):
         background.add_task(svc.embed_missing)  # after the response; never blocks it
     fb = await svc.feedback_state(db, user.id)
+    pro = await svc.user_is_pro(db, user.id)
     return {
-        "items": [svc.summary(a) | {"suppressed": a.slug in fb["suppressed"]} for a in rows],
+        "items": [svc.summary(a, pro=pro) | {"suppressed": a.slug in fb["suppressed"]} for a in rows],
         "count": len(rows),
     }
 
@@ -97,8 +99,11 @@ async def get_activity(slug: str, user: User = Depends(current_user), db: AsyncS
     saved = await db.scalar(
         select(SavedActivity.id).where(SavedActivity.user_id == user.id, SavedActivity.activity_slug == slug)
     )
-    return svc.detail(a) | {
-        "alternatives_detail": [svc.summary(x) for x in alts if x.slug not in fb["suppressed"]],
+    pro = await svc.user_is_pro(db, user.id)
+    if not pro and svc.is_premium(a.slug):  # a locked session points to free ones first
+        alts = sorted(alts, key=lambda x: svc.is_premium(x.slug))
+    return svc.detail(a, pro=pro) | {
+        "alternatives_detail": [svc.summary(x, pro=pro) for x in alts if x.slug not in fb["suppressed"]],
         "saved": saved is not None,
         "suppressed": slug in fb["suppressed"],
         "my_feedback": await db.scalar(
@@ -307,6 +312,8 @@ def _session_out(s: PracticeSession) -> dict:
 @router.post("/sessions", status_code=201)
 async def start_session(body: SessionStart, user: User = Depends(consumer_only), db: AsyncSession = Depends(get_db)):
     await svc.get_published(db, body.activity_slug)
+    if svc.is_premium(body.activity_slug) and not await svc.user_is_pro(db, user.id):
+        raise HTTPException(402, PRO_PRACTICE)
     s = PracticeSession(user_id=user.id, activity_slug=body.activity_slug, started_at=utcnow(),
                         day=svc.resolve_day(body.day))
     db.add(s)

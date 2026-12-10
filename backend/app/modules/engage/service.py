@@ -312,43 +312,67 @@ async def active_enrolment(db: AsyncSession, user_id: uuid.UUID) -> Enrolment | 
                                                      Enrolment.status == "active"))).scalar_one_or_none()
 
 
+# Programmes are part of Mettafy Pro; the first day is open to everyone as a
+# preview. Locked days keep their titles (so people can see what the
+# programme covers) but not their content.
+FREE_DAYS = 1
+
+
+async def is_pro(db: AsyncSession, user_id) -> bool:
+    from app.modules.billing import service as billing
+
+    return await billing.is_pro(db, user_id)
+
+
+def day_locked(n: int, pro: bool) -> bool:
+    return not pro and n > FREE_DAYS
+
+
 def programme_out(p: P.Programme, e: Enrolment | None = None, *, recommended: str | None = None,
-                  include_days: bool = True) -> dict:
+                  include_days: bool = True, pro: bool = True) -> dict:
     done = {d["day"] for d in (e.done if e else [])}
     next_day = next((n for n in range(1, p.length + 1) if n not in done), None)
     out = {"id": p.id, "title": p.title, "summary": p.summary, "goal": p.goal, "area": p.area,
            "days": p.length, "minutes_a_day": p.minutes_a_day, "version": p.version,
            "review_status": p.review_status, "recommended_because": recommended,
+           "pro": True, "free_days": FREE_DAYS, "locked": not pro,
            "enrolment": None if e is None else {"status": e.status, "started_on": e.started_on.isoformat(),
-                                                "done": len(done), "next_day": next_day}}
+                                                "done": len(done), "next_day": next_day,
+                                                "waiting_for_pro": next_day is not None
+                                                and day_locked(next_day, pro)}}
     if include_days:
-        out["day_list"] = [{"day": n, "title": d.title, "intro": d.intro, "activity": d.activity,
-                            "reflect": d.reflect, "done": n in done,
-                            "open": n in done or n == next_day} for n, d in enumerate(p.days, start=1)]
+        out["day_list"] = []
+        for n, d in enumerate(p.days, start=1):
+            lock = day_locked(n, pro)
+            out["day_list"].append({
+                "day": n, "title": d.title, "done": n in done, "locked": lock,
+                "intro": None if lock else d.intro, "activity": None if lock else d.activity,
+                "reflect": None if lock else d.reflect,
+                "open": not lock and (n in done or n == next_day)})
     return out
 
 
-def today_card(p: P.Programme, e: Enrolment, today: date, lang: str) -> dict | None:
+def today_card(p: P.Programme, e: Enrolment, today: date, lang: str, *, pro: bool = True) -> dict | None:
     """Home card for the next programme day; quiet once today's day is done."""
     done = e.done or []
     if any(d.get("on") == today.isoformat() for d in done):
         return None
     n = next((n for n in range(1, p.length + 1) if n not in {d["day"] for d in done}), None)
-    if n is None:
+    if n is None or day_locked(n, pro):  # Home stays free of upgrade prompts
         return None
     d = p.days[n - 1]
     return {"programme": p.id, "programme_title": p.title, "day": n, "of_days": p.length, "title": d.title,
             "intro": d.intro, "activity": d.activity, "label": t("engage.programme.day", lang, n=n, total=p.length)}
 
 
-def tomorrow_card(p: P.Programme, e: Enrolment, today: date, lang: str) -> dict | None:
+def tomorrow_card(p: P.Programme, e: Enrolment, today: date, lang: str, *, pro: bool = True) -> dict | None:
     """After today's programme day is done: a quiet look at the next one.
     It waits for the person; nothing is lost if they don't come."""
     done = e.done or []
     if not any(d.get("on") == today.isoformat() for d in done):
         return None
     n = next((n for n in range(1, p.length + 1) if n not in {d["day"] for d in done}), None)
-    if n is None:
+    if n is None or day_locked(n, pro):  # Home stays free of upgrade prompts
         return None
     d = p.days[n - 1]
     return {"programme": p.id, "programme_title": p.title, "day": n, "of_days": p.length, "title": d.title,
@@ -460,13 +484,14 @@ async def home(db: AsyncSession, user: User, today: date | None = None) -> dict:
     top = max(unseen, key=lambda m: _rank(m.key), default=None)
     e = await active_enrolment(db, user.id)
     p = P.get(e.programme) if e else None
+    pro = await is_pro(db, user.id) if p else True
     out = {
         "welcome": welcome(user, f, today, lang),
         "milestone": milestone_text(top.key, lang) if top else None,
         "recap": await recap(db, user, today, lang, trends=trends),
         "companion": await companion_prompt(db, user, lang),
-        "programme": today_card(p, e, today, lang) if p and P.offered(p) else None,
-        "tomorrow": tomorrow_card(p, e, today, lang) if p and P.offered(p) else None,
+        "programme": today_card(p, e, today, lang, pro=pro) if p and P.offered(p) else None,
+        "tomorrow": tomorrow_card(p, e, today, lang, pro=pro) if p and P.offered(p) else None,
         "sky": sky(f),
         "pattern": await pattern(db, user, trends=trends),
         "note": note(user, today),

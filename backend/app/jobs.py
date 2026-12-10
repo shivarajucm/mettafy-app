@@ -8,7 +8,8 @@ at the same time (the second one skips). Tasks, each in its own session:
 
     billing   expire ended Pro periods (audited) and send renewal reminders
     privacy   purge_due: deletions whose 30-day window has passed
-    assessment  recheck reminders and safety follow-ups (assessment/reminders.py)
+    assessment  recheck reminders and safety follow-ups (assessment/reminders.py),
+                expired assessment recordings (assessment/processing.sweep)
     engage      gentle daily reminders and the weekly recap (engage/nudges.py)
 
 A failing task is logged and never stops the other task or the loop."""
@@ -48,10 +49,14 @@ async def _privacy(at: datetime, dry_run: bool) -> dict | None:
 
 
 async def _assessment(at: datetime, dry_run: bool) -> dict:
-    from app.modules.assessment import reminders
+    from app.modules.assessment import processing, reminders
 
     async with SessionLocal() as db:
-        return await reminders.run(db, at, dry_run=dry_run)
+        out = await reminders.run(db, at, dry_run=dry_run)
+    if not dry_run:
+        async with SessionLocal() as db:  # kept recordings past their date
+            out = {**(out or {}), **await processing.sweep(db)}
+    return out
 
 
 async def _engage(at: datetime, dry_run: bool) -> dict:

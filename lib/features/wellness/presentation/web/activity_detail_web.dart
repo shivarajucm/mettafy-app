@@ -90,8 +90,8 @@ class ActivityDetailWeb extends ConsumerWidget {
               ),
               const SizedBox(height: 16),
               MfButton(
-                label: l.wellStartSession,
-                icon: Symbols.play_arrow,
+                label: a.locked ? l.billUnlockWithPro : l.wellStartSession,
+                icon: a.locked ? Symbols.workspace_premium : Symbols.play_arrow,
                 size: MfButtonSize.large,
                 expand: true,
                 onPressed: () => startActivity(context, a),

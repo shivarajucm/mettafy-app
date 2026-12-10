@@ -34,6 +34,9 @@ abstract final class Routes {
   static String questionnaire(String id) => '/assess/$id/run';
   static String result(String id) => '/assess/$id/result';
   static const assessHistory = '/assess/history';
+  static String pathway(String id) => '/assess/pathways/$id';
+  static String run(String id) => '/assess/runs/$id';
+  static String runReport(String id) => '/assess/runs/$id/report';
 
   static const companion = '/companion';
   static const companionVoice = '/companion/voice';

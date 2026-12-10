@@ -465,7 +465,14 @@ async def _has_check_ins(db: AsyncSession, user_id: uuid.UUID) -> bool:
 
 
 async def _remove_media(db: AsyncSession, user_id: uuid.UUID) -> None:
-    """Recording files live on disk, so they don't cascade with the row."""
+    """Recording files live on disk or in object storage, so they don't
+    cascade with the row."""
+    try:
+        from app.modules.assessment import processing as assessment_processing
+
+        await assessment_processing.delete_user_recordings(db, user_id)
+    except ImportError:
+        pass
     try:
         m = _attr("capture", "models", "CaptureCheckIn")
         remove_media = _attr("capture", "service", "remove_media")

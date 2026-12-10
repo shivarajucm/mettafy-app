@@ -378,3 +378,11 @@ async def overview(user: User = Depends(consumer_only), db: AsyncSession = Depen
     """Each check taken: newest result, change since the previous one,
     stepped-care support level and the suggested recheck day."""
     return await service.overview(db, user.id, offered=_offered_ids())
+
+
+# ── Multimodal engine: pathways, runs, media, clinician and admin routes ────
+from .admin_engine_router import router as _engine_admin  # noqa: E402
+from .engine_router import router as _engine  # noqa: E402
+
+router.include_router(_engine)
+router.include_router(_engine_admin)

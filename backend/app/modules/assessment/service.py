@@ -125,7 +125,9 @@ def build_result(user_id: uuid.UUID, ins: Instrument, answers: dict[int, int], s
         min_score=r.min_score,
         max_score=r.max_score,
         band=r.band,
-        domains=[{"name": d.name, "band": d.band, "answered": d.answered, "mean": d.mean} for d in r.domains],
+        domains=[{"name": d.name, "band": d.band, "answered": d.answered, "mean": d.mean,
+                  **({"score": d.score, "max_score": d.max_score} if d.score is not None else {})}
+                 for d in r.domains],
         reported=asdict(r.reported) if r.reported else None,
         criteria=list(r.criteria),
         review_recommended=r.review_recommended,

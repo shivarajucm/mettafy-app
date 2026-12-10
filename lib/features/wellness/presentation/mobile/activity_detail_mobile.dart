@@ -151,8 +151,12 @@ class ActivityDetailMobile extends ConsumerWidget {
                   ],
                   Expanded(
                     child: MfButton(
-                      label: l.wellStartSession,
-                      icon: Symbols.play_arrow,
+                      label: a.locked
+                          ? l.billUnlockWithPro
+                          : l.wellStartSession,
+                      icon: a.locked
+                          ? Symbols.workspace_premium
+                          : Symbols.play_arrow,
                       size: MfButtonSize.large,
                       expand: true,
                       onPressed: () => startActivity(context, a),

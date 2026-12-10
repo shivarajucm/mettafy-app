@@ -24,6 +24,9 @@ import '../../features/assessment/presentation/assess_history_screen.dart';
 import '../../features/assessment/presentation/instrument_intro_screen.dart';
 import '../../features/assessment/presentation/questionnaire_screen.dart';
 import '../../features/assessment/presentation/result_screen.dart';
+import '../../features/assessment/presentation/pathway_screen.dart';
+import '../../features/assessment/presentation/run_report_screen.dart';
+import '../../features/assessment/presentation/run_screen.dart';
 import '../../features/capture/presentation/capture_review_screen.dart';
 import '../../features/capture/presentation/capture_run_screen.dart';
 import '../../features/capture/presentation/capture_screen.dart';
@@ -234,6 +237,12 @@ final routerProvider = Provider<GoRouter>((ref) {
 
           _r(Routes.assess, (s) => const AssessCentreScreen(), tab: true),
           _r(Routes.assessHistory, (s) => const AssessHistoryScreen()),
+          _r('/assess/pathways/:id', (s) => PathwayScreen(id: _p(s, 'id'))),
+          _r('/assess/runs/:id', (s) => RunScreen(id: _p(s, 'id'))),
+          _r(
+            '/assess/runs/:id/report',
+            (s) => RunReportScreen(id: _p(s, 'id')),
+          ),
           _r('/assess/:id', (s) => InstrumentIntroScreen(id: _p(s, 'id'))),
           _r('/assess/:id/run', (s) => QuestionnaireScreen(id: _p(s, 'id'))),
           _r('/assess/:id/result', (s) => ResultScreen(id: _p(s, 'id'))),

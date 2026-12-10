@@ -12,6 +12,10 @@ pyotp==2.9.0
 httpx==0.28.1
 python-multipart==0.0.20
 
+# assessment engine: speech and video measurements
+numpy==2.2.6
+opencv-python-headless==4.11.0.86
+
 # tests
 pytest==8.3.4
 pytest-asyncio==0.25.0

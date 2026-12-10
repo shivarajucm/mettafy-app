@@ -10,12 +10,19 @@ import '../../../../shared/models/models.dart';
 import '../../../../shared/widgets/widgets.dart';
 import '../../data/wellness_catalog.dart';
 import '../../data/wellness_state.dart';
+import '../../../billing/presentation/pro_benefits.dart';
 import 'wellness_states.dart';
 
 /// Opens the right immersive room for an activity: guided breathing gets the
 /// breathing circle, the wind-down checklist lives on Sleep, everything else
 /// opens the player.
+///
+/// A Pro session a free member can't open explains what Pro adds instead.
 void startActivity(BuildContext context, Activity a) {
+  if (a.locked) {
+    showProSheet(context, ProFeature.library);
+    return;
+  }
   if (a.id == windDownChecklistId) {
     context.go(Routes.sleep);
   } else if (a.category == ActivityCategory.breathing &&
@@ -111,7 +118,20 @@ class ActivityRowCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(activity.title, style: context.type.cardTitle),
+                Row(
+                  children: [
+                    Flexible(
+                      child: Text(
+                        activity.title,
+                        style: context.type.cardTitle,
+                      ),
+                    ),
+                    if (activity.pro) ...[
+                      const SizedBox(width: 8),
+                      const ProBadge(),
+                    ],
+                  ],
+                ),
                 const SizedBox(height: 4),
                 Text(m, style: context.type.caption.copyWith(color: c.tx2)),
               ],
@@ -158,6 +178,14 @@ class ActivityCoverCard extends ConsumerWidget {
                   Row(
                     children: [
                       MfBadge(activity.category.label, onImage: true),
+                      if (activity.pro) ...[
+                        const SizedBox(width: 6),
+                        MfBadge(
+                          context.l10n.billProBadge,
+                          onImage: true,
+                          icon: Symbols.workspace_premium,
+                        ),
+                      ],
                       const Spacer(),
                       if (saved)
                         const MfIcon(
@@ -369,6 +397,7 @@ class ActivityBadges extends StatelessWidget {
       spacing: 8,
       runSpacing: 8,
       children: [
+        if (a.pro) const ProBadge(),
         MfBadge(l.wellMinutesShort(a.minutes)),
         MfBadge(a.level),
         if (a.chairFriendly)

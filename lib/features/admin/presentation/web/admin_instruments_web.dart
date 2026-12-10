@@ -6,18 +6,66 @@ import '../../../../core/design_system/design_system.dart';
 import '../../../../shared/widgets/widgets.dart';
 import '../../data/admin_models.dart';
 import '../../data/admin_providers.dart';
+import '../../data/assessment_admin_providers.dart';
 import '../shared/admin_async.dart';
 import '../shared/admin_layout.dart';
 import '../shared/admin_status.dart';
 import '../shared/admin_table.dart';
+import '../shared/assessment_admin_parts.dart';
+import 'assessment_media_tabs.dart';
+import 'assessment_more_tabs.dart';
+import 'assessment_pathways_tab.dart';
 
-/// WEB / Admin / Assessment Instruments — the check registry and each
-/// check's release status (licence, approved wording, clinical sign-off).
+/// WEB / Admin / Assessments — tabs for the check registry (each check's
+/// release status), pathways, the media library, collections, reviewers,
+/// the licensing register and analytics. Instruments: release status (licence, approved wording, clinical sign-off).
 /// The registry lives in code and is versioned there: every result records
 /// the instrument and scoring version that produced it, so nothing is
 /// edited here. See docs/ASSESSMENT_RELEASE.md.
 class AdminInstrumentsWeb extends ConsumerWidget {
   const AdminInstrumentsWeb({super.key});
+
+  static const _tabs = [
+    'Instruments',
+    'Pathways',
+    'Media library',
+    'Collections',
+    'Reviewers',
+    'Licensing register',
+    'Analytics',
+  ];
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final tab = ref.watch(assessmentTabProvider);
+    return AdminPage(
+      title: 'Assessments',
+      subtitle:
+          'Checks and pathways, their clinical sign-off, the stimulus '
+          'library and its licences, and how assessments are going.',
+      children: [
+        MfUnderlineTabs(
+          labels: _tabs,
+          index: tab,
+          onChanged: ref.read(assessmentTabProvider.notifier).set,
+        ),
+        switch (tab) {
+          0 => const InstrumentsTab(),
+          1 => const PathwaysTab(),
+          2 => const MediaLibraryTab(),
+          3 => const CollectionsTab(),
+          4 => const ReviewersTab(),
+          5 => const LicensingRegisterTab(),
+          _ => const AssessmentAnalyticsTab(),
+        },
+      ],
+    );
+  }
+}
+
+/// The check registry and each check's release status.
+class InstrumentsTab extends ConsumerWidget {
+  const InstrumentsTab({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -38,11 +86,7 @@ class AdminInstrumentsWeb extends ConsumerWidget {
       }
     }
 
-    return AdminPage(
-      title: 'Assessment instruments',
-      subtitle:
-          'Every check, its versions and whether it is cleared for release: '
-          'licence, approved wording and clinical sign-off.',
+    return AdminTabBody(
       actions: [
         MfButton.secondary(
           label: 'Refresh',
