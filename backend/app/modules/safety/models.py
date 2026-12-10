@@ -22,7 +22,7 @@ class SafetyEvent(IdMixin, Base):
     __tablename__ = "safety_events"
 
     user_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), index=True)
-    source: Mapped[str] = mapped_column(String(30))  # companion | assessment | check_in | capture
+    source: Mapped[str] = mapped_column(String(30))  # companion | assessment | check_in | capture | note
     tier: Mapped[int] = mapped_column(Integer)
     trigger: Mapped[str] = mapped_column(String(60))  # e.g. "keyword_screen", "phq9_item9"
     guidance_shown: Mapped[list] = mapped_column(JSONB, default=list)

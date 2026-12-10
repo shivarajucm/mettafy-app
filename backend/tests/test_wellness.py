@@ -403,6 +403,28 @@ async def test_feedback_session_must_be_own(client, make_user, catalog):
     assert r.status_code == 404
 
 
+async def test_session_mood_before_and_after(client, make_user, catalog):
+    h = await _member(client, make_user)
+    other = await _member(client, make_user)
+    s = (await client.post("/wellness/sessions", json={"activity_slug": "wind-down"}, headers=h)).json()
+    assert s["mood_before"] is None and s["mood_after"] is None
+    url = f"/wellness/sessions/{s['id']}/mood"
+
+    r = await client.put(url, json={"before": 2}, headers=h)
+    assert r.status_code == 200 and r.json()["mood_before"] == 2 and r.json()["mood_after"] is None
+    r = (await client.put(url, json={"before": None, "after": 4}, headers=h)).json()
+    assert r["mood_before"] == 2 and r["mood_after"] == 4  # null leaves it as it is
+    assert r["id"] == s["id"] and r["activity_slug"] == "wind-down"
+    done = (await client.post(f"/wellness/sessions/{s['id']}/complete", json={"seconds": 60}, headers=h)).json()
+    assert done["mood_before"] == 2 and done["mood_after"] == 4
+
+    for bad in ({"before": 0}, {"after": 6}):
+        assert (await client.put(url, json=bad, headers=h)).status_code == 422
+    assert (await client.put(url, json={"after": 3}, headers=other)).status_code == 404
+    missing = "00000000-0000-0000-0000-000000000000"
+    assert (await client.put(f"/wellness/sessions/{missing}/mood", json={"after": 3}, headers=h)).status_code == 404
+
+
 # ── wind-down and sleep ────────────────────────────────────────────────────
 async def test_wind_down_plan(client, make_user, catalog):
     h = await _member(client, make_user)

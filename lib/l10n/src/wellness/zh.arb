@@ -323,5 +323,13 @@
   "wellFindProfessionalSub": "本周有空的心理咨询师和心理学家",
   "wellNeedHelpNow": "现在就需要帮助？",
   "wellNeedHelpNowSub": "免费、即时的支持，随时可用",
-  "wellMettafyDisclaimer": "Mettafy 帮助你照顾身心健康，但不提供诊断或治疗。"
+  "wellMettafyDisclaimer": "Mettafy 帮助你照顾身心健康，但不提供诊断或治疗。",
+  "wellFeelNow": "你现在感觉怎么样？",
+  "wellFeelBefore": "之前你说的是：{mood}。",
+  "wellFeelUp": "从{before}到{after}。",
+  "wellFeelUpBody": "今天这几分钟带来了变化。这份收获属于你。",
+  "wellFeelSame": "你的状态很平稳。无论感受如何，花这点时间都是有意义的。",
+  "wellFeelLow": "谢谢你的坦诚。有些日子很沉重，你不必独自承受。",
+  "wellFeelThanks": "谢谢。这能帮 Mettafy 了解什么对你有用。",
+  "wellNewStar": "你的星空里多了一颗新星"
 }

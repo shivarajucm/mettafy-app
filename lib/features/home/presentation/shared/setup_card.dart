@@ -27,6 +27,20 @@ final _setupHiddenProvider = NotifierProvider<_Hidden, bool>(_Hidden.new);
 /// Home · "Make Mettafy yours": the parts of setting up that used to be a
 /// long onboarding, done in any order, each saved on its own. Turns into a
 /// short "You're all set" once everything is done, then goes away.
+/// Whether [SetupCard] shows (the web lays out its rows from this).
+bool setupCardShows(WidgetRef ref) {
+  if (ref.watch(_setupHiddenProvider)) return false;
+  final status = SetupStatus.of(ref.watch(sessionProvider).profile);
+  final offered = ref.read(onboardingProvider.notifier).checkOffered;
+  final parts = [
+    SetupPart.about,
+    if (offered || status.parts.containsKey(SetupPart.check.name))
+      SetupPart.check,
+    SetupPart.routine,
+  ];
+  return !(parts.every(status.done) && status.acknowledged);
+}
+
 class SetupCard extends ConsumerWidget {
   const SetupCard({super.key, this.wide = false});
   final bool wide;
@@ -53,6 +67,11 @@ class SetupCard extends ConsumerWidget {
     final t = context.type;
     final allDone = done == parts.length;
 
+    final notNow = MfButton.ghost(
+      label: l.setupNotNow,
+      onPressed: ref.read(_setupHiddenProvider.notifier).hide,
+    );
+
     final header = Row(
       children: [
         _Ring(value: done / parts.length, label: '$done/${parts.length}'),
@@ -76,6 +95,7 @@ class SetupCard extends ConsumerWidget {
             ],
           ),
         ),
+        if (wide && !allDone) notNow,
       ],
     );
 
@@ -110,18 +130,32 @@ class SetupCard extends ConsumerWidget {
             children: [
               Text(l.setupCardBody, style: t.bodySmall.copyWith(color: c.tx2)),
               const SizedBox(height: 12),
-              for (final (i, p) in parts.indexed) ...[
-                if (i > 0) const SizedBox(height: 8),
-                _PartRow(part: p, status: status.parts[p.name]),
+              if (wide)
+                IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      for (final (i, p) in parts.indexed) ...[
+                        if (i > 0) const SizedBox(width: 12),
+                        Expanded(
+                          child: _PartRow(
+                            part: p,
+                            status: status.parts[p.name],
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                )
+              else
+                for (final (i, p) in parts.indexed) ...[
+                  if (i > 0) const SizedBox(height: 8),
+                  _PartRow(part: p, status: status.parts[p.name]),
+                ],
+              if (!wide) ...[
+                const SizedBox(height: 4),
+                Align(alignment: AlignmentDirectional.centerEnd, child: notNow),
               ],
-              const SizedBox(height: 4),
-              Align(
-                alignment: AlignmentDirectional.centerEnd,
-                child: MfButton.ghost(
-                  label: l.setupNotNow,
-                  onPressed: ref.read(_setupHiddenProvider.notifier).hide,
-                ),
-              ),
             ],
           );
 

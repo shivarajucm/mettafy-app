@@ -41,6 +41,13 @@ class SessionComplete(BaseModel):
     count_it: bool | None = None  # default: counts when completed
 
 
+class SessionMood(BaseModel):
+    """Mood before / after a practice (1 rough … 5 great). Null leaves it as it is."""
+
+    before: int | None = Field(default=None, ge=1, le=5)
+    after: int | None = Field(default=None, ge=1, le=5)
+
+
 class FeedbackIn(BaseModel):
     rating: Rating
     session_id: uuid.UUID | None = None

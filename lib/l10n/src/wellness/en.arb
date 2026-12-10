@@ -948,5 +948,31 @@
   "wellMettafyDisclaimer": "Mettafy supports wellbeing. It does not diagnose or treat.",
   "@wellMettafyDisclaimer": {
     "description": "Keep the name Mettafy untranslated"
-  }
+  },
+  "wellFeelNow": "How do you feel now?",
+  "wellFeelBefore": "Before, you said {mood}.",
+  "@wellFeelBefore": {
+    "placeholders": {
+      "mood": {
+        "type": "String"
+      }
+    }
+  },
+  "wellFeelUp": "From {before} to {after}.",
+  "@wellFeelUp": {
+    "description": "Mood before and after a practice.",
+    "placeholders": {
+      "before": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      }
+    }
+  },
+  "wellFeelUpBody": "A few minutes made a difference today. That's yours to keep.",
+  "wellFeelSame": "You stayed steady. Taking the time counts, whatever the feeling.",
+  "wellFeelLow": "Thank you for being honest. Some days are heavy, and you don't have to carry it alone.",
+  "wellFeelThanks": "Thanks. That helps Mettafy learn what works for you.",
+  "wellNewStar": "A new star in your sky"
 }

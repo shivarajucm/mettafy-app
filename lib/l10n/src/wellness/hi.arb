@@ -323,5 +323,13 @@
   "wellFindProfessionalSub": "इस हफ़्ते समय वाले काउंसलर और साइकोलॉजिस्ट",
   "wellNeedHelpNow": "अभी मदद चाहिए?",
   "wellNeedHelpNowSub": "मुफ़्त, तुरंत सहायता, कभी भी",
-  "wellMettafyDisclaimer": "Mettafy मन की सेहत में साथ देता है। यह निदान या इलाज नहीं करता।"
+  "wellMettafyDisclaimer": "Mettafy मन की सेहत में साथ देता है। यह निदान या इलाज नहीं करता।",
+  "wellFeelNow": "अब आप कैसा महसूस कर रहे हैं?",
+  "wellFeelBefore": "पहले आपने बताया था: {mood}।",
+  "wellFeelUp": "{before} से {after} तक।",
+  "wellFeelUpBody": "कुछ मिनटों ने आज फ़र्क डाला। यह आपकी अपनी कमाई है।",
+  "wellFeelSame": "आप स्थिर रहे। समय निकालना मायने रखता है, एहसास जो भी हो।",
+  "wellFeelLow": "सच बताने के लिए शुक्रिया। कुछ दिन भारी होते हैं, और यह बोझ आपको अकेले नहीं उठाना है।",
+  "wellFeelThanks": "शुक्रिया। इससे Mettafy को समझ आता है कि आपके लिए क्या काम करता है।",
+  "wellNewStar": "आपके आसमान में एक नया सितारा"
 }

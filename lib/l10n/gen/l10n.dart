@@ -10287,6 +10287,450 @@ abstract class L10n {
   /// **'Yesterday'**
   String get homeYesterday;
 
+  /// No description provided for @homeSkyNoteWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'A note from last night\'s you is waiting below.'**
+  String get homeSkyNoteWaiting;
+
+  /// No description provided for @homeSkyPracticeWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes, plural, =1{1 minute} other{{minutes} minutes}} of practice this week. It all adds up.'**
+  String homeSkyPracticeWeek(int minutes);
+
+  /// No description provided for @homeSkyCheckInsWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'You checked in on {count, plural, =1{1 day} other{{count} days}} this week.'**
+  String homeSkyCheckInsWeek(int count);
+
+  /// No description provided for @homeSkyFresh.
+  ///
+  /// In en, this message translates to:
+  /// **'One small step is enough today.'**
+  String get homeSkyFresh;
+
+  /// No description provided for @homeSkyCaredToday.
+  ///
+  /// In en, this message translates to:
+  /// **'You have already made time for yourself today.'**
+  String get homeSkyCaredToday;
+
+  /// Shown after a low mood check-in on Home.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for telling me. Let\'s keep today small and kind.'**
+  String get homeMoodReplyLow;
+
+  /// Shown after an okay mood check-in on Home.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks for checking in. Here\'s something steady for you.'**
+  String get homeMoodReplyOkay;
+
+  /// Shown after a good or great mood check-in on Home.
+  ///
+  /// In en, this message translates to:
+  /// **'Lovely. Let\'s help that feeling last.'**
+  String get homeMoodReplyHigh;
+
+  /// No description provided for @homeSupportStripTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Want to talk to someone?'**
+  String get homeSupportStripTitle;
+
+  /// No description provided for @homeSupportStripBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Free, confidential support is there any time.'**
+  String get homeSupportStripBody;
+
+  /// Button that opens the help-now page.
+  ///
+  /// In en, this message translates to:
+  /// **'Support'**
+  String get homeSupportStripAction;
+
+  /// Label over the one practice suggested on Home.
+  ///
+  /// In en, this message translates to:
+  /// **'Your moment for today'**
+  String get homeMomentEyebrow;
+
+  /// No description provided for @homeMomentWhyLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Small and steady, for when things feel heavy. Nothing to get right.'**
+  String get homeMomentWhyLow;
+
+  /// No description provided for @homeMomentWhyHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Good moments last longer when you stop to notice them.'**
+  String get homeMomentWhyHigh;
+
+  /// No description provided for @homeMomentDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done today. Anything more is a bonus.'**
+  String get homeMomentDone;
+
+  /// Starts the suggested practice.
+  ///
+  /// In en, this message translates to:
+  /// **'Begin'**
+  String get homeMomentBegin;
+
+  /// No description provided for @homeMomentOtherIdeas.
+  ///
+  /// In en, this message translates to:
+  /// **'Other ideas'**
+  String get homeMomentOtherIdeas;
+
+  /// No description provided for @homeMomentFewerIdeas.
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer ideas'**
+  String get homeMomentFewerIdeas;
+
+  /// No description provided for @homeMomentOrIfYouPrefer.
+  ///
+  /// In en, this message translates to:
+  /// **'Or, if you prefer'**
+  String get homeMomentOrIfYouPrefer;
+
+  /// No description provided for @homeMomentAllDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s plan is done. Anything more is a bonus.'**
+  String get homeMomentAllDone;
+
+  /// No description provided for @homeMomentExplore.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore practices'**
+  String get homeMomentExplore;
+
+  /// Card where every practice and check-in adds a star.
+  ///
+  /// In en, this message translates to:
+  /// **'Your sky'**
+  String get homeSkyTitle;
+
+  /// No description provided for @homeSkyStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Stars stay. Always.'**
+  String get homeSkyStay;
+
+  /// No description provided for @homeSkyMoments.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Your first star is one moment away} =1{1 moment of care so far} other{{count} moments of care so far}}'**
+  String homeSkyMoments(int count);
+
+  /// No description provided for @homeSkyNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Every practice and check-in adds a star. A new constellation forms at {next}.'**
+  String homeSkyNext(int next);
+
+  /// Screen reader label for the star picture.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 star} other{{count} stars}}, one for each moment of care'**
+  String homeSkyLabel(int count);
+
+  /// Label over the companion's follow-up question.
+  ///
+  /// In en, this message translates to:
+  /// **'Picking up where you left off'**
+  String get homeFollowEyebrow;
+
+  /// Quick reply to the companion's follow-up.
+  ///
+  /// In en, this message translates to:
+  /// **'Better than I thought'**
+  String get homeFollowBetter;
+
+  /// Quick reply to the companion's follow-up.
+  ///
+  /// In en, this message translates to:
+  /// **'Still on my mind'**
+  String get homeFollowStill;
+
+  /// Quick reply that opens the companion.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk it through'**
+  String get homeFollowTalk;
+
+  /// No description provided for @homeFollowBetterReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Glad it went better than you feared. Worth remembering next time.'**
+  String get homeFollowBetterReply;
+
+  /// No description provided for @homeFollowStillReply.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s okay. Putting it down for a few minutes can help, or we can talk it through.'**
+  String get homeFollowStillReply;
+
+  /// No description provided for @homePatternEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pattern is taking shape'**
+  String get homePatternEyebrow;
+
+  /// No description provided for @homePatternBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'What helps you most · coming soon'**
+  String get homePatternBadge;
+
+  /// No description provided for @homePatternBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{One more check-in} other{{count} more check-ins}} and your first pattern appears here, like which practice lifts your evenings.'**
+  String homePatternBody(int count);
+
+  /// No description provided for @homePatternReadyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first pattern is ready'**
+  String get homePatternReadyTitle;
+
+  /// No description provided for @homePatternReadyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'See what tends to lift your days, from your own check-ins.'**
+  String get homePatternReadyBody;
+
+  /// No description provided for @homeThoughtEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s thought'**
+  String get homeThoughtEyebrow;
+
+  /// No description provided for @homeThoughtAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Another thought'**
+  String get homeThoughtAnother;
+
+  /// Daily thought. Content pending clinical review.
+  ///
+  /// In en, this message translates to:
+  /// **'Name it to tame it.'**
+  String get homeThought1Head;
+
+  /// No description provided for @homeThought1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Putting a feeling into words can make it feel a little smaller.'**
+  String get homeThought1Body;
+
+  /// No description provided for @homeThought2Head.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest is part of the work.'**
+  String get homeThought2Head;
+
+  /// No description provided for @homeThought2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'A pause now is how you keep going later.'**
+  String get homeThought2Body;
+
+  /// No description provided for @homeThought3Head.
+  ///
+  /// In en, this message translates to:
+  /// **'Your breath is always with you.'**
+  String get homeThought3Head;
+
+  /// No description provided for @homeThought3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'A slow out-breath helps your body settle.'**
+  String get homeThought3Body;
+
+  /// No description provided for @homeThought4Head.
+  ///
+  /// In en, this message translates to:
+  /// **'Small counts.'**
+  String get homeThought4Head;
+
+  /// No description provided for @homeThought4Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Two minutes of something kind is still something kind.'**
+  String get homeThought4Body;
+
+  /// No description provided for @homeThought5Head.
+  ///
+  /// In en, this message translates to:
+  /// **'Feelings are visitors.'**
+  String get homeThought5Head;
+
+  /// No description provided for @homeThought5Body.
+  ///
+  /// In en, this message translates to:
+  /// **'They arrive, they stay a while, and they move on.'**
+  String get homeThought5Body;
+
+  /// No description provided for @homeThought6Head.
+  ///
+  /// In en, this message translates to:
+  /// **'Be a friend to yourself.'**
+  String get homeThought6Head;
+
+  /// No description provided for @homeThought6Body.
+  ///
+  /// In en, this message translates to:
+  /// **'What would you say to a friend who had your day? Try saying it to you.'**
+  String get homeThought6Body;
+
+  /// No description provided for @homeThought7Head.
+  ///
+  /// In en, this message translates to:
+  /// **'Notice one good thing.'**
+  String get homeThought7Head;
+
+  /// No description provided for @homeThought7Body.
+  ///
+  /// In en, this message translates to:
+  /// **'It doesn\'t have to be big. A warm cup, a kind word, a bit of sky.'**
+  String get homeThought7Body;
+
+  /// No description provided for @homeNoteEyebrowWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'A note to tomorrow-you'**
+  String get homeNoteEyebrowWrite;
+
+  /// No description provided for @homeNoteEyebrowRead.
+  ///
+  /// In en, this message translates to:
+  /// **'A note from last night'**
+  String get homeNoteEyebrowRead;
+
+  /// No description provided for @homeNotePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave one kind line for the morning'**
+  String get homeNotePrompt;
+
+  /// Example text in the empty note field.
+  ///
+  /// In en, this message translates to:
+  /// **'You handled today. Go slow.'**
+  String get homeTomorrowNoteHint;
+
+  /// No description provided for @homeNoteSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it for tomorrow'**
+  String get homeNoteSave;
+
+  /// No description provided for @homeNoteSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. It will be waiting for you when you wake up.'**
+  String get homeNoteSaved;
+
+  /// No description provided for @homeNoteChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a new one'**
+  String get homeNoteChange;
+
+  /// Under a note the person wrote to themselves the night before.
+  ///
+  /// In en, this message translates to:
+  /// **'Written by you at {time}'**
+  String homeNoteWritten(String time);
+
+  /// No description provided for @homeNoteNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your note wasn\'t saved. Please try again.'**
+  String get homeNoteNotSaved;
+
+  /// No description provided for @homeRhythmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'When would you like a gentle check-in?'**
+  String get homeRhythmTitle;
+
+  /// No description provided for @homeRhythmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Only at times you pick, never more than twice a day. You can change it any time in Settings.'**
+  String get homeRhythmBody;
+
+  /// No description provided for @homeRhythmMornings.
+  ///
+  /// In en, this message translates to:
+  /// **'Mornings'**
+  String get homeRhythmMornings;
+
+  /// No description provided for @homeRhythmEvenings.
+  ///
+  /// In en, this message translates to:
+  /// **'Evenings'**
+  String get homeRhythmEvenings;
+
+  /// No description provided for @homeRhythmBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Both'**
+  String get homeRhythmBoth;
+
+  /// No description provided for @homeRhythmNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get homeRhythmNotNow;
+
+  /// No description provided for @homeRhythmSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Done. You can change the times any time in Settings.'**
+  String get homeRhythmSaved;
+
+  /// No description provided for @homeRhythmOff.
+  ///
+  /// In en, this message translates to:
+  /// **'No check-ins. Mettafy is here whenever you open it.'**
+  String get homeRhythmOff;
+
+  /// Real count, shown only when it is large.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} people took a calm moment with Mettafy in the last hour'**
+  String homeCompany(int count);
+
+  /// No description provided for @homeWeekMoodDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood on the days you checked in'**
+  String get homeWeekMoodDays;
+
+  /// Screen reader label for one day of the mood strip.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}: {mood}'**
+  String homeWeekDayMood(String day, String mood);
+
+  /// Screen reader text for a day without a check-in. Neutral, never 'missed'.
+  ///
+  /// In en, this message translates to:
+  /// **'no check-in'**
+  String get homeWeekNoCheckIn;
+
   /// Range selector option.
   ///
   /// In en, this message translates to:
@@ -17866,6 +18310,54 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Mettafy supports wellbeing. It does not diagnose or treat.'**
   String get wellMettafyDisclaimer;
+
+  /// No description provided for @wellFeelNow.
+  ///
+  /// In en, this message translates to:
+  /// **'How do you feel now?'**
+  String get wellFeelNow;
+
+  /// No description provided for @wellFeelBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Before, you said {mood}.'**
+  String wellFeelBefore(String mood);
+
+  /// Mood before and after a practice.
+  ///
+  /// In en, this message translates to:
+  /// **'From {before} to {after}.'**
+  String wellFeelUp(String before, String after);
+
+  /// No description provided for @wellFeelUpBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A few minutes made a difference today. That\'s yours to keep.'**
+  String get wellFeelUpBody;
+
+  /// No description provided for @wellFeelSame.
+  ///
+  /// In en, this message translates to:
+  /// **'You stayed steady. Taking the time counts, whatever the feeling.'**
+  String get wellFeelSame;
+
+  /// No description provided for @wellFeelLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for being honest. Some days are heavy, and you don\'t have to carry it alone.'**
+  String get wellFeelLow;
+
+  /// No description provided for @wellFeelThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks. That helps Mettafy learn what works for you.'**
+  String get wellFeelThanks;
+
+  /// No description provided for @wellNewStar.
+  ///
+  /// In en, this message translates to:
+  /// **'A new star in your sky'**
+  String get wellNewStar;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

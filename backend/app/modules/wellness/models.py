@@ -11,12 +11,14 @@ from datetime import date, datetime
 from pgvector.sqlalchemy import Vector
 from sqlalchemy import (
     Boolean,
+    CheckConstraint,
     Date,
     DateTime,
     Enum,
     Float,
     ForeignKey,
     Integer,
+    SmallInteger,
     String,
     Text,
     UniqueConstraint,
@@ -153,6 +155,10 @@ class PracticeSession(IdMixin, Base):
     failure: `count_it` decides whether it counts toward practice minutes."""
 
     __tablename__ = "wellness_sessions"
+    __table_args__ = (
+        CheckConstraint("mood_before BETWEEN 1 AND 5", name="ck_wellness_sessions_mood_before"),
+        CheckConstraint("mood_after BETWEEN 1 AND 5", name="ck_wellness_sessions_mood_after"),
+    )
 
     user_id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), index=True
@@ -164,6 +170,9 @@ class PracticeSession(IdMixin, Base):
     seconds: Mapped[int] = mapped_column(Integer, default=0)
     completed: Mapped[bool] = mapped_column(Boolean, default=False)
     count_it: Mapped[bool] = mapped_column(Boolean, default=False)
+    # How the person felt before and after (1 rough … 5 great); optional, never required.
+    mood_before: Mapped[int | None] = mapped_column(SmallInteger)
+    mood_after: Mapped[int | None] = mapped_column(SmallInteger)
 
 
 class Feedback(IdMixin, Base):

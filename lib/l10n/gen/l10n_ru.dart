@@ -6147,6 +6147,308 @@ class L10nRu extends L10n {
   String get homeYesterday => 'Вчера';
 
   @override
+  String get homeSkyNoteWaiting =>
+      'Ниже вас ждёт записка, которую вы оставили себе вчера вечером.';
+
+  @override
+  String homeSkyPracticeWeek(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes минуты',
+      many: '$minutes минут',
+      few: '$minutes минуты',
+      one: '$minutes минута',
+    );
+    return '$_temp0 практики на этой неделе. Всё складывается.';
+  }
+
+  @override
+  String homeSkyCheckInsWeek(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count дня',
+      many: '$count дней',
+      few: '$count дня',
+      one: '$count день',
+    );
+    return 'На этой неделе вы отмечались $_temp0.';
+  }
+
+  @override
+  String get homeSkyFresh => 'Сегодня достаточно одного маленького шага.';
+
+  @override
+  String get homeSkyCaredToday => 'Сегодня вы уже нашли время для себя.';
+
+  @override
+  String get homeMoodReplyLow =>
+      'Спасибо, что рассказали. Пусть сегодняшний день будет простым и бережным.';
+
+  @override
+  String get homeMoodReplyOkay =>
+      'Спасибо за отметку. Вот кое-что, чтобы почувствовать опору.';
+
+  @override
+  String get homeMoodReplyHigh =>
+      'Чудесно. Давайте поможем этому чувству задержаться.';
+
+  @override
+  String get homeSupportStripTitle => 'Хотите с кем-то поговорить?';
+
+  @override
+  String get homeSupportStripBody =>
+      'Бесплатная конфиденциальная поддержка доступна в любое время.';
+
+  @override
+  String get homeSupportStripAction => 'Поддержка';
+
+  @override
+  String get homeMomentEyebrow => 'Ваш момент на сегодня';
+
+  @override
+  String get homeMomentWhyLow =>
+      'Что-то небольшое и спокойное, когда на душе тяжело. Здесь нельзя ошибиться.';
+
+  @override
+  String get homeMomentWhyHigh =>
+      'Хорошие моменты длятся дольше, если остановиться и заметить их.';
+
+  @override
+  String get homeMomentDone =>
+      'На сегодня готово. Всё, что сверху, — приятный бонус.';
+
+  @override
+  String get homeMomentBegin => 'Начать';
+
+  @override
+  String get homeMomentOtherIdeas => 'Другие идеи';
+
+  @override
+  String get homeMomentFewerIdeas => 'Меньше идей';
+
+  @override
+  String get homeMomentOrIfYouPrefer => 'Или, если хотите';
+
+  @override
+  String get homeMomentAllDone =>
+      'План на сегодня выполнен. Всё, что сверху, — приятный бонус.';
+
+  @override
+  String get homeMomentExplore => 'Все практики';
+
+  @override
+  String get homeSkyTitle => 'Ваше небо';
+
+  @override
+  String get homeSkyStay => 'Звёзды остаются. Навсегда.';
+
+  @override
+  String homeSkyMoments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count момента заботы о себе',
+      many: '$count моментов заботы о себе',
+      few: '$count момента заботы о себе',
+      one: '$count момент заботы о себе',
+      zero: 'До первой звезды — всего один момент',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeSkyNext(int next) {
+    return 'Каждая практика и отметка добавляют звезду. Новое созвездие появится, когда звёзд станет $next.';
+  }
+
+  @override
+  String homeSkyLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count звезды',
+      many: '$count звёзд',
+      few: '$count звезды',
+      one: '$count звезда',
+    );
+    return '$_temp0, по одной на каждый момент заботы';
+  }
+
+  @override
+  String get homeFollowEyebrow => 'Возвращаемся к прошлому разговору';
+
+  @override
+  String get homeFollowBetter => 'Лучше, чем ожидалось';
+
+  @override
+  String get homeFollowStill => 'Всё ещё на душе';
+
+  @override
+  String get homeFollowTalk => 'Обсудить';
+
+  @override
+  String get homeFollowBetterReply =>
+      'Хорошо, что всё прошло лучше, чем вы опасались. Это стоит запомнить на следующий раз.';
+
+  @override
+  String get homeFollowStillReply =>
+      'Это нормально. Иногда помогает отложить это на несколько минут, а можно и поговорить об этом.';
+
+  @override
+  String get homePatternEyebrow => 'Ваша закономерность складывается';
+
+  @override
+  String get homePatternBadge => 'Что помогает вам больше всего · скоро';
+
+  @override
+  String homePatternBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count отметки',
+      many: '$count отметок',
+      few: '$count отметки',
+      one: '$count отметка',
+    );
+    return 'Ещё $_temp0 — и здесь появится ваша первая закономерность, например, какая практика делает ваши вечера лучше.';
+  }
+
+  @override
+  String get homePatternReadyTitle => 'Ваша первая закономерность готова';
+
+  @override
+  String get homePatternReadyBody =>
+      'Посмотрите, что обычно делает ваши дни лучше, по вашим собственным отметкам.';
+
+  @override
+  String get homeThoughtEyebrow => 'Мысль дня';
+
+  @override
+  String get homeThoughtAnother => 'Другая мысль';
+
+  @override
+  String get homeThought1Head => 'Назовите чувство — и станет легче.';
+
+  @override
+  String get homeThought1Body =>
+      'Когда чувство облечено в слова, оно может показаться чуть меньше.';
+
+  @override
+  String get homeThought2Head => 'Отдых — тоже часть пути.';
+
+  @override
+  String get homeThought2Body =>
+      'Пауза сейчас — это то, что позволяет идти дальше потом.';
+
+  @override
+  String get homeThought3Head => 'Дыхание всегда с вами.';
+
+  @override
+  String get homeThought3Body => 'Медленный выдох помогает телу успокоиться.';
+
+  @override
+  String get homeThought4Head => 'Малое тоже считается.';
+
+  @override
+  String get homeThought4Body =>
+      'Две минуты доброты к себе — это всё равно доброта.';
+
+  @override
+  String get homeThought5Head => 'Чувства — гости.';
+
+  @override
+  String get homeThought5Body => 'Они приходят, остаются ненадолго и уходят.';
+
+  @override
+  String get homeThought6Head => 'Будьте себе другом.';
+
+  @override
+  String get homeThought6Body =>
+      'Что бы вы сказали близкому человеку, у которого был такой же день? Попробуйте сказать это себе.';
+
+  @override
+  String get homeThought7Head => 'Заметьте что-то хорошее.';
+
+  @override
+  String get homeThought7Body =>
+      'Не обязательно большое. Тёплая чашка, доброе слово, кусочек неба.';
+
+  @override
+  String get homeNoteEyebrowWrite => 'Записка себе на завтра';
+
+  @override
+  String get homeNoteEyebrowRead => 'Записка со вчерашнего вечера';
+
+  @override
+  String get homeNotePrompt => 'Оставьте одну тёплую строчку на утро';
+
+  @override
+  String get homeTomorrowNoteHint => 'Сегодня всё получилось. Не торопитесь.';
+
+  @override
+  String get homeNoteSave => 'Сохранить на завтра';
+
+  @override
+  String get homeNoteSaved => 'Сохранено. Записка будет ждать вас утром.';
+
+  @override
+  String get homeNoteChange => 'Написать новую';
+
+  @override
+  String homeNoteWritten(String time) {
+    return 'Вы написали это в $time';
+  }
+
+  @override
+  String get homeNoteNotSaved =>
+      'Записку не удалось сохранить. Попробуйте ещё раз.';
+
+  @override
+  String get homeRhythmTitle => 'Когда вам удобно получать мягкое напоминание?';
+
+  @override
+  String get homeRhythmBody =>
+      'Только в выбранное вами время и не чаще двух раз в день. Это можно изменить в любой момент в Настройках.';
+
+  @override
+  String get homeRhythmMornings => 'Утром';
+
+  @override
+  String get homeRhythmEvenings => 'Вечером';
+
+  @override
+  String get homeRhythmBoth => 'Оба';
+
+  @override
+  String get homeRhythmNotNow => 'Не сейчас';
+
+  @override
+  String get homeRhythmSaved =>
+      'Готово. Время можно изменить в любой момент в Настройках.';
+
+  @override
+  String get homeRhythmOff =>
+      'Без напоминаний. Mettafy рядом, когда бы вы его ни открыли.';
+
+  @override
+  String homeCompany(int count) {
+    return 'За последний час людей, нашедших спокойную минуту с Mettafy: $count';
+  }
+
+  @override
+  String get homeWeekMoodDays => 'Настроение в дни отметок';
+
+  @override
+  String homeWeekDayMood(String day, String mood) {
+    return '$day: $mood';
+  }
+
+  @override
+  String get homeWeekNoCheckIn => 'без отметки';
+
+  @override
   String get insRangeWeek => 'Неделя';
 
   @override
@@ -10681,4 +10983,36 @@ class L10nRu extends L10n {
   @override
   String get wellMettafyDisclaimer =>
       'Mettafy поддерживает благополучие. Приложение не ставит диагнозы и не лечит.';
+
+  @override
+  String get wellFeelNow => 'Как вы себя чувствуете сейчас?';
+
+  @override
+  String wellFeelBefore(String mood) {
+    return 'До этого вы отметили: $mood.';
+  }
+
+  @override
+  String wellFeelUp(String before, String after) {
+    return 'Было: $before. Стало: $after.';
+  }
+
+  @override
+  String get wellFeelUpBody =>
+      'Сегодня несколько минут кое-что изменили. Это ваше.';
+
+  @override
+  String get wellFeelSame =>
+      'Ваше состояние осталось ровным. Время для себя важно, какое бы ни было чувство.';
+
+  @override
+  String get wellFeelLow =>
+      'Спасибо за честность. Бывают тяжёлые дни, и вам не нужно справляться с ними в одиночку.';
+
+  @override
+  String get wellFeelThanks =>
+      'Спасибо. Так Mettafy лучше понимает, что вам помогает.';
+
+  @override
+  String get wellNewStar => 'Новая звезда на вашем небе';
 }

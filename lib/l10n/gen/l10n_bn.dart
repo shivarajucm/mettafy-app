@@ -6056,6 +6056,299 @@ class L10nBn extends L10n {
   String get homeYesterday => 'গতকাল';
 
   @override
+  String get homeSkyNoteWaiting =>
+      'গত রাতে আপনি নিজের জন্য যে নোটটি লিখেছিলেন, সেটি নিচে আপনার অপেক্ষায় আছে।';
+
+  @override
+  String homeSkyPracticeWeek(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes মিনিট',
+      one: '1 মিনিট',
+    );
+    return 'এই সপ্তাহে $_temp0 অনুশীলন। প্রতিটি মুহূর্ত যোগ হয়ে চলেছে।';
+  }
+
+  @override
+  String homeSkyCheckInsWeek(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count দিন',
+      one: '1 দিন',
+    );
+    return 'এই সপ্তাহে আপনি $_temp0 চেক-ইন করেছেন।';
+  }
+
+  @override
+  String get homeSkyFresh => 'আজ একটা ছোট পদক্ষেপই যথেষ্ট।';
+
+  @override
+  String get homeSkyCaredToday => 'আজ আপনি নিজের জন্য সময় বের করেছেন।';
+
+  @override
+  String get homeMoodReplyLow =>
+      'জানানোর জন্য ধন্যবাদ। আজকের দিনটা ছোট আর কোমল রাখি।';
+
+  @override
+  String get homeMoodReplyOkay =>
+      'চেক-ইন করার জন্য ধন্যবাদ। আপনার জন্য রইল শান্ত, স্থির কিছু।';
+
+  @override
+  String get homeMoodReplyHigh =>
+      'খুব ভালো। চলুন, এই অনুভূতিটা আরেকটু ধরে রাখি।';
+
+  @override
+  String get homeSupportStripTitle => 'কারও সঙ্গে কথা বলতে চান?';
+
+  @override
+  String get homeSupportStripBody =>
+      'বিনামূল্যে, গোপনীয় সহায়তা যেকোনো সময় পাওয়া যায়।';
+
+  @override
+  String get homeSupportStripAction => 'সহায়তা';
+
+  @override
+  String get homeMomentEyebrow => 'আজ আপনার মুহূর্ত';
+
+  @override
+  String get homeMomentWhyLow =>
+      'ছোট আর স্থির, যখন মন ভারী লাগে। এখানে ঠিক-ভুল বলে কিছু নেই।';
+
+  @override
+  String get homeMomentWhyHigh =>
+      'থেমে খেয়াল করলে ভালো মুহূর্তগুলো আরও বেশিক্ষণ থাকে।';
+
+  @override
+  String get homeMomentDone =>
+      'আজকের জন্য হয়ে গেছে। এর বেশি যা হবে, তা বাড়তি পাওনা।';
+
+  @override
+  String get homeMomentBegin => 'শুরু করুন';
+
+  @override
+  String get homeMomentOtherIdeas => 'আরও আইডিয়া';
+
+  @override
+  String get homeMomentFewerIdeas => 'কম আইডিয়া';
+
+  @override
+  String get homeMomentOrIfYouPrefer => 'অথবা, আপনি চাইলে';
+
+  @override
+  String get homeMomentAllDone =>
+      'আজকের পরিকল্পনা শেষ। এর বেশি যা হবে, তা বাড়তি পাওনা।';
+
+  @override
+  String get homeMomentExplore => 'অনুশীলনগুলো দেখুন';
+
+  @override
+  String get homeSkyTitle => 'আপনার আকাশ';
+
+  @override
+  String get homeSkyStay => 'তারাগুলো থেকে যায়। সবসময়।';
+
+  @override
+  String homeSkyMoments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'এখন পর্যন্ত যত্নের $countটি মুহূর্ত',
+      one: 'এখন পর্যন্ত যত্নের 1টি মুহূর্ত',
+      zero: 'আপনার প্রথম তারা মাত্র এক মুহূর্ত দূরে',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeSkyNext(int next) {
+    return 'প্রতিটি অনুশীলন আর চেক-ইনে একটি করে তারা যোগ হয়। $nextটি তারা হলে একটি নতুন নক্ষত্রমণ্ডল তৈরি হবে।';
+  }
+
+  @override
+  String homeSkyLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countটি তারা',
+      one: '1টি তারা',
+    );
+    return '$_temp0, যত্নের প্রতিটি মুহূর্তের জন্য একটি';
+  }
+
+  @override
+  String get homeFollowEyebrow => 'আগের কথার সূত্র ধরে';
+
+  @override
+  String get homeFollowBetter => 'ভেবেছিলাম তার চেয়ে ভালো হয়েছে';
+
+  @override
+  String get homeFollowStill => 'এখনও মনে ঘুরছে';
+
+  @override
+  String get homeFollowTalk => 'এ নিয়ে কথা বলি';
+
+  @override
+  String get homeFollowBetterReply =>
+      'যতটা ভয় ছিল, তার চেয়ে ভালো হয়েছে জেনে ভালো লাগল। পরের বার মনে রাখার মতো।';
+
+  @override
+  String get homeFollowStillReply =>
+      'সেটা ঠিক আছে। কয়েক মিনিটের জন্য এটা সরিয়ে রাখলে সাহায্য হতে পারে, অথবা আমরা এ নিয়ে কথা বলতে পারি।';
+
+  @override
+  String get homePatternEyebrow => 'আপনার প্যাটার্ন তৈরি হচ্ছে';
+
+  @override
+  String get homePatternBadge =>
+      'আপনাকে সবচেয়ে বেশি কী সাহায্য করে · শিগগিরই আসছে';
+
+  @override
+  String homePatternBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countটি চেক-ইন',
+      one: 'একটি চেক-ইন',
+    );
+    return 'আর $_temp0 হলেই আপনার প্রথম প্যাটার্ন এখানে দেখা যাবে, যেমন কোন অনুশীলন আপনার সন্ধ্যাগুলো ভালো করে।';
+  }
+
+  @override
+  String get homePatternReadyTitle => 'আপনার প্রথম প্যাটার্ন তৈরি';
+
+  @override
+  String get homePatternReadyBody =>
+      'আপনার নিজের চেক-ইন থেকে দেখুন কোন জিনিসগুলো সাধারণত আপনার দিন ভালো করে।';
+
+  @override
+  String get homeThoughtEyebrow => 'আজকের ভাবনা';
+
+  @override
+  String get homeThoughtAnother => 'আরেকটি ভাবনা';
+
+  @override
+  String get homeThought1Head => 'নাম দিলে সামলানো সহজ।';
+
+  @override
+  String get homeThought1Body =>
+      'কোনো অনুভূতিকে কথায় প্রকাশ করলে সেটা একটু ছোট মনে হতে পারে।';
+
+  @override
+  String get homeThought2Head => 'বিশ্রামও কাজেরই অংশ।';
+
+  @override
+  String get homeThought2Body => 'এখন একটু থামলেই পরে এগিয়ে চলা যায়।';
+
+  @override
+  String get homeThought3Head => 'আপনার শ্বাস সবসময় আপনার সঙ্গে।';
+
+  @override
+  String get homeThought3Body =>
+      'ধীরে শ্বাস ছাড়লে শরীর শান্ত হতে সাহায্য পায়।';
+
+  @override
+  String get homeThought4Head => 'ছোটও গুরুত্বপূর্ণ।';
+
+  @override
+  String get homeThought4Body => 'নিজের প্রতি দুই মিনিটের যত্নও যত্নই।';
+
+  @override
+  String get homeThought5Head => 'অনুভূতিরা অতিথির মতো।';
+
+  @override
+  String get homeThought5Body => 'তারা আসে, কিছুক্ষণ থাকে, তারপর চলে যায়।';
+
+  @override
+  String get homeThought6Head => 'নিজের বন্ধু হয়ে উঠুন।';
+
+  @override
+  String get homeThought6Body =>
+      'আপনার মতো দিন কাটানো কোনো বন্ধুকে আপনি কী বলতেন? সেটাই নিজেকে বলে দেখুন।';
+
+  @override
+  String get homeThought7Head => 'একটা ভালো জিনিস খেয়াল করুন।';
+
+  @override
+  String get homeThought7Body =>
+      'বড় কিছু হতে হবে না। এক কাপ গরম চা, একটা মিষ্টি কথা, এক টুকরো আকাশ।';
+
+  @override
+  String get homeNoteEyebrowWrite => 'আগামীকালের আপনার জন্য একটি নোট';
+
+  @override
+  String get homeNoteEyebrowRead => 'গত রাতের একটি নোট';
+
+  @override
+  String get homeNotePrompt => 'সকালের জন্য একটা কোমল লাইন রেখে যান';
+
+  @override
+  String get homeTomorrowNoteHint =>
+      'আজকের দিনটা আপনি সামলে নিয়েছেন। ধীরে চলুন।';
+
+  @override
+  String get homeNoteSave => 'আগামীকালের জন্য রাখুন';
+
+  @override
+  String get homeNoteSaved =>
+      'সেভ হয়েছে। ঘুম থেকে উঠলে এটা আপনার অপেক্ষায় থাকবে।';
+
+  @override
+  String get homeNoteChange => 'নতুন একটা লিখুন';
+
+  @override
+  String homeNoteWritten(String time) {
+    return 'আপনি $time-এ লিখেছেন';
+  }
+
+  @override
+  String get homeNoteNotSaved => 'আপনার নোট সেভ হয়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String get homeRhythmTitle => 'কখন একটা আলতো চেক-ইন চান?';
+
+  @override
+  String get homeRhythmBody =>
+      'শুধু আপনার বেছে নেওয়া সময়ে, দিনে দুবারের বেশি কখনো নয়। সেটিংস-এ যেকোনো সময় বদলাতে পারবেন।';
+
+  @override
+  String get homeRhythmMornings => 'সকালে';
+
+  @override
+  String get homeRhythmEvenings => 'সন্ধ্যায়';
+
+  @override
+  String get homeRhythmBoth => 'দুটোই';
+
+  @override
+  String get homeRhythmNotNow => 'এখন নয়';
+
+  @override
+  String get homeRhythmSaved =>
+      'হয়ে গেছে। সেটিংস-এ যেকোনো সময় সময় বদলাতে পারবেন।';
+
+  @override
+  String get homeRhythmOff =>
+      'কোনো চেক-ইন নয়। যখনই খুলবেন, Mettafy এখানেই আছে।';
+
+  @override
+  String homeCompany(int count) {
+    return 'গত এক ঘণ্টায় $count জন Mettafy-র সঙ্গে একটি শান্ত মুহূর্ত কাটিয়েছেন';
+  }
+
+  @override
+  String get homeWeekMoodDays => 'যেদিনগুলো চেক-ইন করেছেন, সেদিনের মুড';
+
+  @override
+  String homeWeekDayMood(String day, String mood) {
+    return '$day: $mood';
+  }
+
+  @override
+  String get homeWeekNoCheckIn => 'চেক-ইন নেই';
+
+  @override
   String get insRangeWeek => 'সপ্তাহ';
 
   @override
@@ -10547,4 +10840,36 @@ class L10nBn extends L10n {
   @override
   String get wellMettafyDisclaimer =>
       'Mettafy ভালো থাকায় সাহায্য করে। এটা রোগনির্ণয় বা চিকিৎসা করে না।';
+
+  @override
+  String get wellFeelNow => 'এখন কেমন লাগছে?';
+
+  @override
+  String wellFeelBefore(String mood) {
+    return 'আগে আপনি বলেছিলেন: $mood।';
+  }
+
+  @override
+  String wellFeelUp(String before, String after) {
+    return '$before থেকে $after।';
+  }
+
+  @override
+  String get wellFeelUpBody =>
+      'আজ কয়েক মিনিট একটা পার্থক্য এনেছে। এটা আপনার নিজের।';
+
+  @override
+  String get wellFeelSame =>
+      'আপনি স্থির ছিলেন। সময় দেওয়াটাই গুরুত্বপূর্ণ, অনুভূতি যা-ই হোক।';
+
+  @override
+  String get wellFeelLow =>
+      'সৎভাবে জানানোর জন্য ধন্যবাদ। কিছু দিন ভারী হয়, আর সেটা আপনাকে একা বইতে হবে না।';
+
+  @override
+  String get wellFeelThanks =>
+      'ধন্যবাদ। এতে Mettafy বুঝতে পারে আপনার জন্য কী কাজ করে।';
+
+  @override
+  String get wellNewStar => 'আপনার আকাশে একটি নতুন তারা';
 }
