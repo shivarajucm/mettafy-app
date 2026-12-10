@@ -7603,6 +7603,18 @@ class L10nTe extends L10n {
   String get onbGoHome => 'హోమ్‌కు వెళ్లండి';
 
   @override
+  String get onbChapterAccount => 'ఖాతా';
+
+  @override
+  String get onbChapterAboutYou => 'మీ గురించి';
+
+  @override
+  String get onbChapterCheck => 'చెక్-ఇన్';
+
+  @override
+  String get onbChapterPlan => 'మీ ప్రణాళిక';
+
+  @override
   String get profSlotMorning => 'ఉదయం';
 
   @override

@@ -7682,6 +7682,18 @@ class L10nTa extends L10n {
   String get onbGoHome => 'முகப்புக்குச் செல்';
 
   @override
+  String get onbChapterAccount => 'கணக்கு';
+
+  @override
+  String get onbChapterAboutYou => 'உங்களைப் பற்றி';
+
+  @override
+  String get onbChapterCheck => 'சரிபார்ப்பு';
+
+  @override
+  String get onbChapterPlan => 'உங்கள் திட்டம்';
+
+  @override
   String get profSlotMorning => 'காலை';
 
   @override

@@ -7644,6 +7644,18 @@ class L10nPt extends L10n {
   String get onbGoHome => 'Ir para o início';
 
   @override
+  String get onbChapterAccount => 'Conta';
+
+  @override
+  String get onbChapterAboutYou => 'Sobre você';
+
+  @override
+  String get onbChapterCheck => 'Check-in';
+
+  @override
+  String get onbChapterPlan => 'Seu plano';
+
+  @override
   String get profSlotMorning => 'Manhã';
 
   @override

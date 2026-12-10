@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/design_system/design_system.dart';
 import '../../../../shared/widgets/widgets.dart';
+import 'aurora.dart';
 import 'onboarding_parts.dart';
 import '../../../../core/i18n/i18n.dart';
 
@@ -23,39 +24,50 @@ class WelcomeHero extends StatelessWidget {
   final VoidCallback onProSignIn;
   final VoidCallback onAdminSignIn;
 
-  /// Inside the web card: less top room.
+  /// Inside the web card: hug the content.
   final bool compact;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      NightStage(child: Builder(builder: _build));
+
+  Widget _build(BuildContext context) {
     final c = context.mf;
     final t = context.type;
     final l = context.l10n;
-    // Short browser windows: a smaller orb and less air, so the whole card
+    final card = compact || (AuroraStage.of(context)?.card ?? false);
+    // Short windows: a smaller orb and less air, so the whole card
     // (including the workspace links) fits without scrolling.
-    final short = compact && MediaQuery.sizeOf(context).height < 820;
+    final short = MediaQuery.sizeOf(context).height < (card ? 820 : 700);
+    final orb = short ? 84.0 : (card ? 104.0 : 128.0);
 
     final top = Column(
       children: [
-        MfRise(
-          child: MfOrb(
-            size: short ? 96 : (compact ? 132 : 156),
-            label: l.onbWelcomeOrbLabel,
+        // On the web the orb lives on the story side; one is enough.
+        if (!card)
+          MfRise(
+            child: OrbitRings(
+              size: orb,
+              child: ReactiveOrb(
+                size: orb,
+                draggable: true,
+                label: l.onbWelcomeOrbLabel,
+              ),
+            ),
           ),
-        ),
-        const SizedBox(height: 32),
+        if (!card) SizedBox(height: short ? 12 : 20),
         MfRise(
           index: 1,
           child: Column(
             children: [
               const MfLockup(markSize: 28),
-              const SizedBox(height: 12),
+              const SizedBox(height: 16),
               Semantics(
                 header: true,
-                child: Text(
+                child: AuroraText(
                   l.onbTagline,
-                  textAlign: TextAlign.center,
-                  style: t.d2.copyWith(fontSize: 36, height: 42 / 36),
+                  align: TextAlign.center,
+                  style: t.d2.copyWith(fontSize: card ? 32 : 36, height: 1.15),
                 ),
               ),
               const SizedBox(height: 12),
@@ -75,26 +87,18 @@ class WelcomeHero extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          MfButton(
-            label: l.onbCreateAccount,
-            size: MfButtonSize.large,
-            expand: true,
-            onPressed: onCreate,
-          ),
+          GlowButton(label: l.onbCreateAccount, onPressed: onCreate),
           const SizedBox(height: 8),
           MfButton.ghost(
             label: l.onbHaveAccount,
             expand: true,
             onPressed: onSignIn,
           ),
-          const SizedBox(height: 4),
-          Padding(
-            padding: const EdgeInsetsDirectional.only(top: 4),
-            child: Text(
-              l.onbWelcomeAdultsNote,
-              textAlign: TextAlign.center,
-              style: t.caption.copyWith(color: c.tx2),
-            ),
+          const SizedBox(height: 8),
+          Text(
+            l.onbWelcomeAdultsNote,
+            textAlign: TextAlign.center,
+            style: t.caption.copyWith(color: c.tx2),
           ),
           const SizedBox(height: 4),
           // One line, so neither link drops below a fixed-height frame.
@@ -120,50 +124,52 @@ class WelcomeHero extends StatelessWidget {
       ),
     );
 
-    return Material(
-      color: c.bg,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          gradient: RadialGradient(
-            center: const Alignment(0, -.52),
-            radius: .9,
-            colors: [c.vio.withValues(alpha: .26), c.vio.withValues(alpha: 0)],
-            stops: const [0, .62],
-          ),
+    if (card) {
+      // Inside the web glass card: hug the content.
+      return SingleChildScrollView(
+        padding: EdgeInsets.fromLTRB(28, short ? 20 : 32, 28, 20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            top,
+            SizedBox(height: short ? 20 : 32),
+            bottom,
+          ],
         ),
-        child: SafeArea(
-          child: LayoutBuilder(
-            builder: (context, box) {
-              return SingleChildScrollView(
-                padding: EdgeInsetsDirectional.fromSTEB(
-                  24,
-                  short ? 24 : (compact ? 48 : 72),
-                  24,
-                  short ? 12 : 24,
+      );
+    }
+
+    return SafeArea(
+      child: LayoutBuilder(
+        builder: (context, box) {
+          return SingleChildScrollView(
+            padding: EdgeInsetsDirectional.fromSTEB(
+              24,
+              short ? 16 : 40,
+              24,
+              16,
+            ),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                minHeight: (box.maxHeight - (short ? 32 : 56)).clamp(
+                  0,
+                  double.infinity,
                 ),
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(
-                    minHeight: (box.maxHeight - (compact ? 72 : 96)).clamp(
-                      0,
-                      double.infinity,
-                    ),
-                  ),
-                  child: IntrinsicHeight(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        top,
-                        const Spacer(),
-                        SizedBox(height: short ? 16 : 32),
-                        bottom,
-                      ],
-                    ),
-                  ),
+              ),
+              child: IntrinsicHeight(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    top,
+                    const Spacer(),
+                    SizedBox(height: short ? 16 : 32),
+                    bottom,
+                  ],
                 ),
-              );
-            },
-          ),
-        ),
+              ),
+            ),
+          );
+        },
       ),
     );
   }

@@ -231,5 +231,9 @@
   "onbDoneTitleShort": "നിങ്ങൾ തയ്യാറാണ്",
   "onbDoneTitle": "നിങ്ങൾ തയ്യാറാണ്, {name}",
   "onbDoneBody": "നിങ്ങളുടെ ദിനചര്യ ഇന്ന് തുടങ്ങുന്നു, സംസാരിക്കണമെന്ന് തോന്നുമ്പോഴെല്ലാം കമ്പാനിയൻ ഇവിടെയുണ്ട്.",
-  "onbGoHome": "ഹോമിലേക്ക് പോകുക"
+  "onbGoHome": "ഹോമിലേക്ക് പോകുക",
+  "onbChapterAccount": "അക്കൗണ്ട്",
+  "onbChapterAboutYou": "നിങ്ങളെക്കുറിച്ച്",
+  "onbChapterCheck": "പരിശോധന",
+  "onbChapterPlan": "നിങ്ങളുടെ പദ്ധതി"
 }

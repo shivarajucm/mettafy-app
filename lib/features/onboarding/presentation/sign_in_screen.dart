@@ -11,6 +11,7 @@ import '../../../core/session/app_session.dart';
 import '../../../core/session/return_to.dart';
 import '../../../shared/widgets/widgets.dart';
 import '../data/onboarding_steps.dart';
+import 'shared/aurora.dart';
 import 'shared/onboarding_parts.dart';
 import 'web/onboarding_split.dart';
 import '../../../core/i18n/i18n.dart';
@@ -42,6 +43,11 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
   bool _recovery = false;
   bool _busy = false;
 
+  /// Bumped on every refused attempt; the form shakes when it changes.
+  int _fails = 0;
+  Object? get _shake => _fails == 0 ? null : _fails;
+  final _typed = <TextEditingController, String>{};
+
   AppRole get _role => switch (widget.role) {
     'professional' => AppRole.professional,
     'admin' => AppRole.admin,
@@ -58,6 +64,13 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
   }
 
   void _changed() {
+    // The orb answers typing (not cursor moves).
+    for (final c in [_email, _password, _code]) {
+      if (_typed[c] != c.text) {
+        _typed[c] = c.text;
+        pulseOrb(soft: true);
+      }
+    }
     if (_attempted || _codeAttempted) setState(() {});
   }
 
@@ -100,7 +113,10 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
       _attempted = true;
       _serverError = null;
     });
-    if (_emailError != null || _passwordError != null) return;
+    if (_emailError != null || _passwordError != null) {
+      setState(() => _fails++);
+      return;
+    }
     setState(() => _busy = true);
     try {
       final outcome = await ref
@@ -109,7 +125,12 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
       if (!mounted) return;
       await _handle(outcome);
     } on ApiException catch (e) {
-      if (mounted) setState(() => _serverError = e.message);
+      if (mounted) {
+        setState(() {
+          _serverError = e.message;
+          _fails++;
+        });
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -150,14 +171,20 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
       _codeAttempted = true;
       _serverError = null;
     });
-    if (_codeError != null || _ticket == null) return;
+    if (_codeError != null || _ticket == null) {
+      setState(() => _fails++);
+      return;
+    }
     setState(() => _busy = true);
     try {
       await ref.read(sessionProvider.notifier).verifyCode(_ticket!, _code.text);
       if (mounted) _finish();
     } on ApiException catch (e) {
       if (!mounted) return;
-      setState(() => _serverError = e.message);
+      setState(() {
+        _serverError = e.message;
+        _fails++;
+      });
       if (e.unauthorised && e.message.contains('timed out')) _back();
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -251,6 +278,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
     };
 
     return OnboardingFrame(
+      orb: false,
       // Signing in is not part of the new-member flow, so no "Step x of y"
       // progress; the body heading already says "Log in".
       title: _workspace
@@ -259,16 +287,22 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
       onBack: _back,
       contentKey: 'credentials',
       footer: [
-        MfButton(
+        StepCta(
           label: _workspace ? l.onbContinue : def.cta,
-          size: MfButtonSize.large,
-          expand: true,
           loading: _busy,
           onPressed: _submitCredentials,
         ),
         MfButton.ghost(label: def.alt!, expand: true, onPressed: _forgot),
       ],
       children: [
+        if (!context.isWide)
+          Center(
+            child: ReactiveOrb(
+              size: 96,
+              state: _busy ? MfOrbState.thinking : MfOrbState.idle,
+              draggable: true,
+            ),
+          ),
         StepHeading(eye: eye, title: title, body: body),
         if (_serverError != null)
           Semantics(
@@ -279,31 +313,34 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
               icon: Symbols.error,
             ),
           ),
-        AutofillGroup(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              MfTextField(
-                label: _workspace ? l.onbWorkEmailLabel : l.onbEmailLabel,
-                hint: l.onbEmailHint,
-                controller: _email,
-                error: _emailError,
-                keyboardType: TextInputType.emailAddress,
-                textInputAction: TextInputAction.next,
-                autofillHints: const [AutofillHints.email],
-              ),
-              const SizedBox(height: 16),
-              MfTextField(
-                label: l.onbPasswordLabel,
-                hint: l.onbSignInPasswordHint,
-                controller: _password,
-                error: _passwordError,
-                obscure: true,
-                textInputAction: TextInputAction.done,
-                onSubmitted: (_) => _submitCredentials(),
-                autofillHints: const [AutofillHints.password],
-              ),
-            ],
+        ShakeOnChange(
+          trigger: _shake,
+          child: AutofillGroup(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                MfTextField(
+                  label: _workspace ? l.onbWorkEmailLabel : l.onbEmailLabel,
+                  hint: l.onbEmailHint,
+                  controller: _email,
+                  error: _emailError,
+                  keyboardType: TextInputType.emailAddress,
+                  textInputAction: TextInputAction.next,
+                  autofillHints: const [AutofillHints.email],
+                ),
+                const SizedBox(height: 16),
+                MfTextField(
+                  label: l.onbPasswordLabel,
+                  hint: l.onbSignInPasswordHint,
+                  controller: _password,
+                  error: _passwordError,
+                  obscure: true,
+                  textInputAction: TextInputAction.done,
+                  onSubmitted: (_) => _submitCredentials(),
+                  autofillHints: const [AutofillHints.password],
+                ),
+              ],
+            ),
           ),
         ),
         if (!_workspace)
@@ -313,7 +350,9 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
               Flexible(
                 child: Text(
                   l.onbNewToMettafy,
-                  style: context.type.bodySmall.copyWith(color: context.mf.tx2),
+                  style: context.type.bodySmall.copyWith(
+                    color: MfColors.dark.tx2,
+                  ),
                 ),
               ),
               const SizedBox(width: 4),
@@ -333,14 +372,13 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
   Widget _verify() {
     final l = context.l10n;
     return OnboardingFrame(
+      orb: false,
       title: l.onbTwoStepTitle,
       onBack: _back,
       contentKey: _recovery ? 'recovery' : 'verify',
       footer: [
-        MfButton(
+        StepCta(
           label: l.onbVerifyAndSignIn,
-          size: MfButtonSize.large,
-          expand: true,
           loading: _busy,
           onPressed: _submitCode,
         ),
@@ -355,9 +393,13 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
         ),
       ],
       children: [
-        const Center(
-          child: MfIconTile(Symbols.verified_user, size: MfTileSize.large),
-        ),
+        if (!context.isWide)
+          Center(
+            child: ReactiveOrb(
+              size: 84,
+              state: _busy ? MfOrbState.thinking : MfOrbState.listening,
+            ),
+          ),
         if (_serverError != null)
           Semantics(
             liveRegion: true,
@@ -372,17 +414,20 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
           title: _recovery ? l.onbRecoveryTitle : l.onbCodeTitle,
           body: _recovery ? l.onbRecoveryBody : l.onbCodeBody,
         ),
-        MfTextField(
-          key: ValueKey(_recovery),
-          label: _recovery ? l.onbRecoveryCodeLabel : l.onbCodeLabel,
-          hint: _recovery ? 'xxxx-xxxx' : '000000',
-          controller: _code,
-          error: _codeError,
-          autofocus: true,
-          keyboardType: _recovery ? TextInputType.text : TextInputType.number,
-          textInputAction: TextInputAction.done,
-          onSubmitted: (_) => _submitCode(),
-          autofillHints: _recovery ? null : const [AutofillHints.oneTimeCode],
+        ShakeOnChange(
+          trigger: _shake,
+          child: MfTextField(
+            key: ValueKey(_recovery),
+            label: _recovery ? l.onbRecoveryCodeLabel : l.onbCodeLabel,
+            hint: _recovery ? 'xxxx-xxxx' : '000000',
+            controller: _code,
+            error: _codeError,
+            autofocus: true,
+            keyboardType: _recovery ? TextInputType.text : TextInputType.number,
+            textInputAction: TextInputAction.done,
+            onSubmitted: (_) => _submitCode(),
+            autofillHints: _recovery ? null : const [AutofillHints.oneTimeCode],
+          ),
         ),
         WhyCard(
           _role == AppRole.admin ? l.onbAdminTwoStepNote : l.onbProTwoStepNote,

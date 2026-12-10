@@ -7582,6 +7582,18 @@ class L10nAr extends L10n {
   String get onbGoHome => 'الذهاب إلى الرئيسية';
 
   @override
+  String get onbChapterAccount => 'الحساب';
+
+  @override
+  String get onbChapterAboutYou => 'عنك';
+
+  @override
+  String get onbChapterCheck => 'التقييم';
+
+  @override
+  String get onbChapterPlan => 'خطتك';
+
+  @override
   String get profSlotMorning => 'الصباح';
 
   @override

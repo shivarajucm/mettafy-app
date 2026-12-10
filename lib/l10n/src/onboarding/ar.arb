@@ -231,5 +231,9 @@
   "onbDoneTitleShort": "كل شيء جاهز لك",
   "onbDoneTitle": "كل شيء جاهز لك، {name}",
   "onbDoneBody": "يبدأ روتينك اليوم، والرفيق هنا متى أردت التحدث.",
-  "onbGoHome": "الذهاب إلى الرئيسية"
+  "onbGoHome": "الذهاب إلى الرئيسية",
+  "onbChapterAccount": "الحساب",
+  "onbChapterAboutYou": "عنك",
+  "onbChapterCheck": "التقييم",
+  "onbChapterPlan": "خطتك"
 }

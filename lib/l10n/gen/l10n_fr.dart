@@ -7685,6 +7685,18 @@ class L10nFr extends L10n {
   String get onbGoHome => 'Aller à l’accueil';
 
   @override
+  String get onbChapterAccount => 'Compte';
+
+  @override
+  String get onbChapterAboutYou => 'À propos de vous';
+
+  @override
+  String get onbChapterCheck => 'Bilan';
+
+  @override
+  String get onbChapterPlan => 'Votre plan';
+
+  @override
   String get profSlotMorning => 'Matin';
 
   @override

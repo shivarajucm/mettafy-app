@@ -7582,6 +7582,18 @@ class L10nHi extends L10n {
   String get onbGoHome => 'होम पर जाएँ';
 
   @override
+  String get onbChapterAccount => 'खाता';
+
+  @override
+  String get onbChapterAboutYou => 'आपके बारे में';
+
+  @override
+  String get onbChapterCheck => 'जाँच';
+
+  @override
+  String get onbChapterPlan => 'आपकी योजना';
+
+  @override
   String get profSlotMorning => 'सुबह';
 
   @override

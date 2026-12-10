@@ -7584,6 +7584,18 @@ class L10nMr extends L10n {
   String get onbGoHome => 'होमवर जा';
 
   @override
+  String get onbChapterAccount => 'खाते';
+
+  @override
+  String get onbChapterAboutYou => 'तुमच्याबद्दल';
+
+  @override
+  String get onbChapterCheck => 'तपासणी';
+
+  @override
+  String get onbChapterPlan => 'तुमची योजना';
+
+  @override
   String get profSlotMorning => 'सकाळ';
 
   @override

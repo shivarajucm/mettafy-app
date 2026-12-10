@@ -7609,6 +7609,18 @@ class L10nSw extends L10n {
   String get onbGoHome => 'Nenda Nyumbani';
 
   @override
+  String get onbChapterAccount => 'Akaunti';
+
+  @override
+  String get onbChapterAboutYou => 'Kukuhusu';
+
+  @override
+  String get onbChapterCheck => 'Tathmini';
+
+  @override
+  String get onbChapterPlan => 'Mpango wako';
+
+  @override
   String get profSlotMorning => 'Asubuhi';
 
   @override

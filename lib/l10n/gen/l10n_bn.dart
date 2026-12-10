@@ -7554,6 +7554,18 @@ class L10nBn extends L10n {
   String get onbGoHome => 'হোমে যান';
 
   @override
+  String get onbChapterAccount => 'অ্যাকাউন্ট';
+
+  @override
+  String get onbChapterAboutYou => 'আপনার সম্পর্কে';
+
+  @override
+  String get onbChapterCheck => 'চেক-ইন';
+
+  @override
+  String get onbChapterPlan => 'আপনার পরিকল্পনা';
+
+  @override
   String get profSlotMorning => 'সকাল';
 
   @override

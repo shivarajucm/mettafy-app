@@ -7559,6 +7559,18 @@ class L10nGu extends L10n {
   String get onbGoHome => 'હોમ પર જાઓ';
 
   @override
+  String get onbChapterAccount => 'ખાતું';
+
+  @override
+  String get onbChapterAboutYou => 'તમારા વિશે';
+
+  @override
+  String get onbChapterCheck => 'ચેક-ઇન';
+
+  @override
+  String get onbChapterPlan => 'તમારી યોજના';
+
+  @override
   String get profSlotMorning => 'સવાર';
 
   @override

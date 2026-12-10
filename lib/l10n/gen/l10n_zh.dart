@@ -7203,6 +7203,18 @@ class L10nZh extends L10n {
   String get onbGoHome => '前往首页';
 
   @override
+  String get onbChapterAccount => '账户';
+
+  @override
+  String get onbChapterAboutYou => '关于你';
+
+  @override
+  String get onbChapterCheck => '自我检查';
+
+  @override
+  String get onbChapterPlan => '你的计划';
+
+  @override
   String get profSlotMorning => '早上';
 
   @override

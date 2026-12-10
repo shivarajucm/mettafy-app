@@ -7624,6 +7624,18 @@ class L10nEs extends L10n {
   String get onbGoHome => 'Ir al inicio';
 
   @override
+  String get onbChapterAccount => 'Cuenta';
+
+  @override
+  String get onbChapterAboutYou => 'Sobre ti';
+
+  @override
+  String get onbChapterCheck => 'Chequeo';
+
+  @override
+  String get onbChapterPlan => 'Tu plan';
+
+  @override
   String get profSlotMorning => 'Mañana';
 
   @override

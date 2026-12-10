@@ -7455,6 +7455,22 @@
   },
   "onbDoneBody": "Your routine starts today, and the companion is here whenever you want to talk.",
   "onbGoHome": "Go to Home",
+  "onbChapterAccount": "Account",
+  "@onbChapterAccount": {
+    "description": "Onboarding progress chapter name (one of four)."
+  },
+  "onbChapterAboutYou": "About you",
+  "@onbChapterAboutYou": {
+    "description": "Onboarding progress chapter name (one of four)."
+  },
+  "onbChapterCheck": "Check-in",
+  "@onbChapterCheck": {
+    "description": "Onboarding progress chapter name (one of four)."
+  },
+  "onbChapterPlan": "Your plan",
+  "@onbChapterPlan": {
+    "description": "Onboarding progress chapter name (one of four)."
+  },
   "profSlotMorning": "Morning",
   "@profSlotMorning": {
     "description": "Reminder time slot name"

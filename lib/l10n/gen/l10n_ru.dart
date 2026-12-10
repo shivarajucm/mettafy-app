@@ -7664,6 +7664,18 @@ class L10nRu extends L10n {
   String get onbGoHome => 'На главную';
 
   @override
+  String get onbChapterAccount => 'Аккаунт';
+
+  @override
+  String get onbChapterAboutYou => 'О вас';
+
+  @override
+  String get onbChapterCheck => 'Проверка';
+
+  @override
+  String get onbChapterPlan => 'Ваш план';
+
+  @override
   String get profSlotMorning => 'Утро';
 
   @override

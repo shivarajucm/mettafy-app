@@ -10,6 +10,7 @@ import '../../assessment/data/assessment_repository.dart'
 import '../../assessment/data/instrument_registry.dart';
 import '../../assessment/domain/assessment_models.dart';
 import 'onboarding_api.dart';
+import '../../../core/flags/build_flags.dart';
 import 'onboarding_steps.dart';
 
 /// Everything the person has told us during onboarding. The account is
@@ -517,6 +518,11 @@ class OnboardingNotifier extends Notifier<OnboardingState> {
       await ref.read(sessionProvider.notifier).signOut();
     }
     if (ref.mounted) state = state.copyWith(underage: true);
+  }
+
+  /// Design review only (`/onboarding?step=N` with [designPreviews]).
+  void previewStep(int step) {
+    if (designPreviews) _go(step);
   }
 
   void _go(int step) => state = state.copyWith(step: step.clamp(2, 20));
