@@ -1,11 +1,19 @@
-"""Approved instrument wording, loaded from files kept outside the code.
+"""Approved instrument wording, kept outside the code.
 
 Third-party questionnaires are only valid with their exact wording and
-validated translations, and most rights holders do not allow that text to be
-redistributed in source code. The approved text therefore lives in
-`settings.licensed_text_dir`, one file per instrument and language:
+validated translations, and some rights holders do not allow that text to be
+redistributed in source code. The approved text lives in the database
+(`assessment_wording`, one row per instrument, language and instrument
+version), managed with `python -m app.modules.assessment.wording_admin`.
+A row counts toward release only once a named person has checked it against
+the rights holder's official form (`verified_by`).
+
+Files in `settings.licensed_text_dir` are still read, for wording that has
+not been imported yet (a database row for the same check and language wins):
 
     <licensed_text_dir>/<instrument_id>/<language>.json
+
+The import format and the file format are the same:
 
     {
       "instrument_version": "2026.1",        # must match the registry
@@ -25,8 +33,12 @@ validated: never a machine or in-house translation of a licensed instrument."""
 
 import json
 import logging
+import time
 from dataclasses import dataclass
 from pathlib import Path
+
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
 from app.core.i18n import LANGUAGES
@@ -52,6 +64,10 @@ class Wording:
     items: tuple[str, ...]
     scale: tuple[str, ...] | None
     item_options: dict[int, tuple[str, ...]]
+    # Checked against the official form by a named person. Files placed in
+    # the licensed folder by hand count as checked.
+    verified: bool = True
+    origin: str = "file"  # file | db
 
 
 def _strings(v, what: str) -> tuple[str, ...]:
@@ -60,7 +76,7 @@ def _strings(v, what: str) -> tuple[str, ...]:
     return tuple(v)
 
 
-def parse(ins: Instrument, language: str, data: dict) -> Wording:
+def parse(ins: Instrument, language: str, data: dict, *, verified: bool = True, origin: str = "file") -> Wording:
     """Checks a wording file against the registry entry."""
     if language not in LANGUAGES:
         raise WordingError(f"'{language}' is not a language the app offers")
@@ -104,21 +120,44 @@ def parse(ins: Instrument, language: str, data: dict) -> Wording:
         item_options[n] = labels
     return Wording(instrument_id=ins.id, language=language, instrument_version=ins.version,
                    source=source.strip(), attribution=attribution.strip(), stem=stem, items=items,
-                   scale=scale, item_options=item_options)
+                   scale=scale, item_options=item_options, verified=verified, origin=origin)
+
+
+def row_data(row) -> dict:
+    """An `AssessmentWording` row in the import/file format."""
+    return {"instrument_version": row.instrument_version, "source": row.source,
+            "attribution": row.attribution or "", "stem": row.stem, "items": row.items,
+            "scale": row.scale, "item_options": row.item_options or {}}
 
 
 class WordingStore:
-    """All approved wording found in one directory, checked on load."""
+    """All approved wording: database rows (for the registry's current
+    instrument versions) plus files in one directory, checked on load."""
 
-    def __init__(self, root: str | Path | None):
+    def __init__(self, root: str | Path | None, rows=()):
         self.root = Path(root) if root else None
+        self.rows = list(rows)
         self._by: dict[tuple[str, str], Wording] = {}
         self.errors: list[str] = []
         self.reload()
 
     def reload(self) -> None:
         self._by, self.errors = {}, []
+        for row in self.rows:
+            ins = registry.BY_ID.get(row.instrument_id)
+            if ins is None:
+                self.errors.append(f"db {row.instrument_id}/{row.language}: unknown instrument")
+                continue
+            if row.instrument_version != ins.version:
+                continue  # wording of an earlier version, kept for the record
+            try:
+                w = parse(ins, row.language, row_data(row), verified=row.verified_by is not None, origin="db")
+            except WordingError as e:
+                self.errors.append(f"db {row.instrument_id}/{row.language}: {e}")
+                continue
+            self._by[(ins.id, w.language)] = w
         if self.root is None or not self.root.is_dir():
+            self._log_errors()
             return
         for path in sorted(self.root.glob("*/*.json")):
             ins = registry.BY_ID.get(path.parent.name)
@@ -130,7 +169,10 @@ class WordingStore:
             except (WordingError, json.JSONDecodeError, UnicodeDecodeError) as e:
                 self.errors.append(f"{path}: {e}")
                 continue
-            self._by[(ins.id, w.language)] = w
+            self._by.setdefault((ins.id, w.language), w)  # a database row wins
+        self._log_errors()
+
+    def _log_errors(self) -> None:
         for e in self.errors:
             log.error("assessment wording refused: %s", e)
 
@@ -147,7 +189,15 @@ class WordingStore:
         return self.get(ins.id, language) or self.get(ins.id, "en")
 
 
+    def verified(self, instrument_id: str, language: str) -> bool:
+        w = self.get(instrument_id, language)
+        return w is not None and w.verified
+
+
 _store: WordingStore | None = None
+_loaded_at = 0.0
+_pinned = False  # tests set a store of their own
+REFRESH_SECONDS = 60
 
 
 def store() -> WordingStore:
@@ -158,13 +208,34 @@ def store() -> WordingStore:
 
 
 def set_store(s: WordingStore | None) -> None:
-    """Tests: use another directory (None → reload from settings)."""
-    global _store
-    _store = s
+    """Tests: use another store (None → back to the database and files)."""
+    global _store, _pinned, _loaded_at
+    _store, _pinned, _loaded_at = s, s is not None, 0.0
+
+
+async def load(db: AsyncSession) -> WordingStore:
+    """Reads every wording row and rebuilds the store."""
+    from .models import AssessmentWording
+
+    global _store, _loaded_at
+    rows = (await db.execute(select(AssessmentWording))).scalars().all()
+    _store, _loaded_at = WordingStore(settings.licensed_text_dir, rows), time.monotonic()
+    return _store
+
+
+async def refresh(db: AsyncSession) -> None:
+    """Request dependency: picks up wording changed by the admin command
+    within a minute, without a restart."""
+    if not _pinned and time.monotonic() - _loaded_at > REFRESH_SECONDS:
+        await load(db)
 
 
 def release_blockers(ins: Instrument) -> list[str]:
-    return registry.release_blockers(ins, store().languages(ins.id))
+    s = store()
+    out = registry.release_blockers(ins, s.languages(ins.id))
+    if ins.licensed and s.get(ins.id, "en") is not None and not s.verified(ins.id, "en"):
+        out.append("wording_not_verified")
+    return out
 
 
 def gate_enabled() -> bool:

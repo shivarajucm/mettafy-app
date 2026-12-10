@@ -55,6 +55,7 @@ async def run(db: AsyncSession, at: datetime, *, dry_run: bool = False) -> dict:
             latest.setdefault(r.user_id, {})[ins.id] = r
 
     sent = {"recheck": 0, "safety_followup": 0}
+    await wording.refresh(db)  # the release gate reads the current wording
     for user_id, by_check in latest.items():
         user = await db.get(User, user_id)
         if user is None or not await has_consent(db, user_id, Purpose.reminders):

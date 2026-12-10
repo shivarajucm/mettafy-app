@@ -16,7 +16,8 @@ from app.ai import llm
 from app.core import media
 from app.core.config import settings
 from app.core.i18n import LanguageMiddleware
-from app.core.db import engine, init_db
+from app.core.db import SessionLocal, engine, init_db
+from app.modules.assessment import wording as assessment_wording
 from app.seed import run_seed
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
@@ -28,6 +29,8 @@ async def lifespan(_: FastAPI):
         raise RuntimeError("Refusing to start with ENV=production:\n  - " + "\n  - ".join(problems))
     await init_db()
     await run_seed()
+    async with SessionLocal() as db:  # approved questionnaire wording
+        await assessment_wording.load(db)
     job = jobs.start()
     yield
     await jobs.stop(job)

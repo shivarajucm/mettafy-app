@@ -23,7 +23,7 @@ confirmation in `reference`.
 | Check | Rights holder | Our understanding (to confirm) |
 |---|---|---|
 | PHQ-9, GAD-7 | Pfizer (PHQ Screeners) | Free to use, no permission needed. Use only the official translations. |
-| WHO-5 | Psychiatric Centre North Zealand | Free to use. Use only the official translations. |
+| WHO-5 | World Health Organization (since 2024) | CC BY-NC-SA 3.0 IGO: non-commercial only. **A paid app needs WHO permission.** |
 | BRS | Bruce W. Smith | Free with citation. Confirm commercial use. |
 | UCLA-3 | Hughes et al. / Russell | Free with citation. Confirm commercial use. |
 | PC-PTSD-5 | U.S. VA National Center for PTSD | Public domain (U.S. government work). |
@@ -38,18 +38,69 @@ no longer the validated questionnaire.
 
 ## 2. Approved wording and validated translations
 
-Questionnaires are only valid with their exact wording, so the code never
-contains it. Put the approved text in `backend/licensed/<id>/<language>.json`.
-This folder is git-ignored and mounted read-only at `/srv/licensed`. The file
-format is in `app/modules/assessment/wording.py`. A file that doesn't match
-the registry (version, number of questions or options) is refused. The
-readiness report lists any refused file.
+Questionnaires are only valid with their exact wording, so the scoring code
+never contains it. The approved text is kept in the database table
+`assessment_wording`: one row per check, language and instrument version,
+holding the stem, the items and the answer labels in registry order. Values
+and scoring always come from the registry. A row that doesn't match the
+registry (version, number of questions or options) is refused, and the
+readiness report lists it.
 
-* `en.json` is required, and it must include the `attribution` credit line.
+What is in the database now (2026-12-10):
+
+| Check | English wording | How it got there | Checked against |
+|---|---|---|---|
+| PHQ-9 | loaded | migration `0008_assessment_wording` (public domain) | official PHQ-9 form and PHQ/GAD-7 manual, phqscreeners.com |
+| GAD-7 | loaded | migration 0008 (public domain) | official GAD-7 form, phqscreeners.com |
+| PC-PTSD-5 | loaded | migration 0008 (public domain, U.S. VA) | official 2022 form, ptsd.va.gov |
+| WHO-5 | file ready | `licensed/who5/en.json`, import below | WHO 2024 English original |
+| BRS | file ready | `licensed/brs/en.json`, import below | developer's translation guide (2020) |
+| UCLA-3 | file ready | `licensed/ucla3/en.json`, import below | UK ONS self-completion wording |
+| PSS-10, ISI, ASRS, MDQ | **not added** | needs a licence or written permission first | — |
+
+Only public-domain wording is written into a migration, because migrations
+are in source control. The other files sit in `backend/licensed/`, which is
+git-ignored, and are imported into each database:
+
+```
+docker compose exec api python -m app.modules.assessment.wording_admin import-dir /srv/licensed
+docker compose exec api python -m app.modules.assessment.wording_admin list
+docker compose exec api python -m app.modules.assessment.wording_admin show phq9 en
+```
+
+**Verification.** Every row starts unverified: engineering transcribed it.
+Before release, a named person (clinical lead or legal) compares it line by
+line with the official form named in the row's `source`, then records it:
+
+```
+docker compose exec api python -m app.modules.assessment.wording_admin verify phq9 en --by "Name, role"
+```
+
+Until then the release gate reports `wording_not_verified`. Importing
+changed text clears the verification. The API picks up changes within a
+minute. Files left in `/srv/licensed` that were never imported are still
+read (a database row wins) and count as verified, as before.
+
+* English must have the `attribution` credit line.
 * Add a language only when the rights holder lists that translation as
-  validated. People whose language has no validated translation see the
+  validated (for PHQ-9 and GAD-7, the official translations on
+  phqscreeners.com; WHO's disclaimer goes with any WHO-5 translation not made
+  by WHO). People whose language has no validated translation see the
   approved English. Never machine-translate a licensed questionnaire.
 * Each result records the language its wording was shown in.
+
+Decisions for clinical sign-off that came out of checking the sources:
+
+* **PC-PTSD-5 cut-point.** The VA now notes that 4 "Yes" answers balanced
+  false positives and negatives in VA primary care (a lower cut-point may suit
+  women). The registry uses 3. The VA also says the screen is intended for
+  qualified health professionals and researchers; in Mettafy it stays locked
+  until a professional opens it.
+* **GAD-7 daily-life question.** Pfizer's GAD-7 form doesn't print it; we ask
+  the PHQ's question after the GAD-7, unscored and skippable. Keep or drop.
+* **Adapted instructions.** WHO-5 and BRS instructions refer to numbered
+  boxes and circling numbers; the stored stems use the on-screen part only
+  (recorded in each row's `source`).
 
 ## 3. Clinical sign-off
 
